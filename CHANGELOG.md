@@ -11,6 +11,7 @@ All notable changes. Dates are UTC.
 - **Scalp corner cites Table 5.** After the v1 holding-horizon study landed, the scalp section loads `backtest/backtest.json` and, when a 1h row is present, quotes the main signal's 1-hour hit rate and average net (before/after costs labelled). If the file is missing, it says so and invents nothing. This is a backtest of the main signal held for one hour, not of the scalp lean.
 - **Scalp corner.** A short-term lean per metal (SCALP LONG, SCALP SHORT or SIT OUT) with a confidence word and up to three plain reasons, from last-hour wallet flow, the 1h price move and funding. Labelled short-term, not advice and not the main signal; weights are not fitted and no hit rate is claimed.
 - `python -m app.enrich` adds the v2 readings to an existing `signal.json` offline.
+- **Docs and search (2026-12-01).** README title and summary in plain words, Windows PowerShell setup, the current test result and a limit on the hand-refreshed site; the page gets a canonical URL, Open Graph and Twitter tags, `robots.txt` and `sitemap.xml`.
 
 ## v1.0.0 (2026-11-25)
 
