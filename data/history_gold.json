@@ -120,5 +120,6 @@
 {"ts_utc":"2026-12-01T14:27:12Z","mark":3644.2,"p_long":0.374476,"ci_low":0.174315,"ci_high":0.608135,"verdict":"SHORT","n_long":18,"n_short":26,"n_flat":456,"notional_long":18350464.95579,"notional_short":71846580.02786,"oi":75646.828,"funding":1.38256e-05},
 {"ts_utc":"2026-12-01T16:49:35Z","mark":3611.1,"p_long":0.384982,"ci_low":0.189188,"ci_high":0.617812,"verdict":"SHORT","n_long":19,"n_short":25,"n_flat":456,"notional_long":20321545.75863,"notional_short":72390050.16067,"oi":77101.5972,"funding":2.21922e-05},
 {"ts_utc":"2026-12-01T18:51:33Z","mark":3611.0,"p_long":0.38453,"ci_low":0.187276,"ci_high":0.609346,"verdict":"SHORT","n_long":19,"n_short":25,"n_flat":456,"notional_long":20317323.99056,"notional_short":72575758.66069,"oi":77041.9556,"funding":1.53359e-05},
-{"ts_utc":"2026-12-01T21:04:42Z","mark":3613.1,"p_long":0.386638,"ci_low":0.193743,"ci_high":0.616918,"verdict":"SHORT","n_long":19,"n_short":24,"n_flat":457,"notional_long":20324849.96095,"notional_short":72496318.78261,"oi":77484.1564,"funding":2.70597e-05}
+{"ts_utc":"2026-12-01T21:04:42Z","mark":3613.1,"p_long":0.386638,"ci_low":0.193743,"ci_high":0.616918,"verdict":"SHORT","n_long":19,"n_short":24,"n_flat":457,"notional_long":20324849.96095,"notional_short":72496318.78261,"oi":77484.1564,"funding":2.70597e-05},
+{"ts_utc":"2026-12-01T23:03:44Z","mark":3607.8,"p_long":0.388417,"ci_low":0.190245,"ci_high":0.62315,"verdict":"SHORT","n_long":20,"n_short":23,"n_flat":457,"notional_long":20574356.69058,"notional_short":70243388.32721,"oi":73055.132,"funding":-1.40823e-05}
 ]
