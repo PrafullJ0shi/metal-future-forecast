@@ -6,8 +6,8 @@
   </picture>
 </p>
 
-<h3 align="center">Where the top 500 Hyperliquid wallets park their gold and silver.</h3>
-<p align="center">Long, short, or just vibing. One formula, two metals, refreshed every 30 minutes.</p>
+<h1 align="center">Metal Future Forecast: a Hyperliquid gold and silver positioning signal from the top 500 traders</h1>
+<p align="center">Reads how the 500 most profitable Hyperliquid wallets are positioned in the gold and silver perpetuals (<code>xyz:GOLD</code>, <code>xyz:SILVER</code>) and turns it into one LONG, SHORT or NEUTRAL reading per metal, with a 95% interval, flows and a backtest. Public data only, Python and a static site.</p>
 
 <p align="center">
   <a href="https://prafullj0shi.github.io/metal-future-forecast/"><img alt="Live site" src="https://img.shields.io/badge/live-site-F5B700?style=for-the-badge&labelColor=140D08"></a>
@@ -174,6 +174,21 @@ python -m pytest                       # includes the node test for the browser 
 
 ## Run it locally
 
+On Windows (PowerShell), with Python 3.11 or newer:
+
+```powershell
+git clone https://github.com/PrafullJ0shi/metal-future-forecast
+cd metal-future-forecast
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt pytest
+python -m app                      # one sweep: writes data/ and site/data/
+python -m pytest -q
+python -m http.server -d site 8000 # then open http://localhost:8000
+```
+
+On macOS or Linux:
+
 ```bash
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
@@ -181,6 +196,8 @@ python -m app                     # one sweep: writes data/ and site/data/
 python -m pytest
 python -m http.server -d site 8000
 ```
+
+Tests: `python -m pytest -q` on 1 Dec 2026 gave 108 passed, 1 failed (`tests/test_alerts.py::test_enrich_apply_adds_crowding_tilt_and_alert_summary`, which expects a gold flip alert that the current snapshot does not contain).
 
 Rebuild the backtest (about an hour of polite API calls, then seconds of maths):
 
@@ -213,6 +230,8 @@ tests/          pytest suite
 - The cohort is ranked on the last month, so a winner today can be a bag holder tomorrow.
 - The metal books are small next to BTC: a handful of wallets can swing a call. The interval says how much; read it.
 - Positions are a snapshot every 30 minutes. Anything opened and closed in between is invisible.
+- Out of sample, neither metal's signal beat simply staying short: gold -7.6% and silver -4.7% against always short (see [Backtest](#backtest)). There is no shown edge.
+- The live site on the `gh-pages` branch is refreshed by hand, so it can lag the snapshots committed to `main`.
 - The backtest applies today's cohort, PnL and equity to the past (survivorship), and older positions exist only as daily figures. See the [write-up](research/backtest/README.md).
 
 ## Roadmap
@@ -238,6 +257,6 @@ The [v2 plan](docs/ROADMAP.md) covers the forecast research. This track lists te
 
 ## Credits and licence
 
-Code under the [MIT licence](LICENSE). Fonts are self-hosted: [Luckiest Guy](https://fonts.google.com/specimen/Luckiest+Guy) by Astigmatic (Apache License 2.0, see [`site/fonts/LuckiestGuy-LICENSE.txt`](site/fonts/LuckiestGuy-LICENSE.txt)) and [Nunito](https://fonts.google.com/specimen/Nunito) by Vernon Adams and contributors (SIL Open Font License 1.1, see [`site/fonts/OFL.txt`](site/fonts/OFL.txt)). Market data from the public Hyperliquid API. Design notes in [DESIGN.md](DESIGN.md), history in [CHANGELOG.md](CHANGELOG.md), house rules in [CONTRIBUTING.md](CONTRIBUTING.md).
+Code under the [MIT licence](LICENSE). Fonts are self-hosted: [Luckiest Guy](https://fonts.google.com/specimen/Luckiest+Guy) by Astigmatic (Apache License 2.0, see [`site/fonts/LuckiestGuy-LICENSE.txt`](site/fonts/LuckiestGuy-LICENSE.txt)) and [Nunito](https://fonts.google.com/specimen/Nunito) by Vernon Adams and contributors (SIL Open Font License 1.1, see [`site/fonts/OFL.txt`](site/fonts/OFL.txt)). Market data from the public Hyperliquid API. Design notes in [DESIGN.md](DESIGN.md), history in [CHANGELOG.md](CHANGELOG.md), house rules in [CONTRIBUTING.md](CONTRIBUTING.md). This project was built with AI-assisted coding; every figure comes from a script or data file in this repository.
 
-<p align="center"><sub>Not financial advice. If the blobs disagree with you, touch grass, then check the interval.</sub></p>
+<p align="center"><sub>Not financial advice. The reading describes public positions; it does not predict prices.</sub></p>
