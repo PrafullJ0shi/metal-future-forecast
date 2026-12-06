@@ -2,7 +2,6 @@
 import { px, pct, num, p2, cls, esc, when, ago, day, usd, short } from "./fmt.js";
 import { lineChart } from "./charts.js";
 import { PREF_KEY, parsePrefs, pickToNotify, newestMs, permissionLine, eventTag } from "./alertlogic.js";
-import { oneHourCites, citeLine } from "./horizon.js";
 
 const METALS = ["gold", "silver"];
 const COLOR = { gold: "#F5B700", silver: "#C0C6CC" };
@@ -194,35 +193,6 @@ export function renderSplit(d) {
   }
 }
 
-/* ---------------------------------------------------------------- scalp corner */
-
-const LEAN_CLS = { "SCALP LONG": "LONG", "SCALP SHORT": "SHORT", "SIT OUT": "NEUTRAL" };
-
-function partBar(label, v, used) {
-  const w = Math.abs(v) * 50;
-  return `<div class="part ${used ? "" : "off"}"><span class="pl">${label}</span>
-    <span class="pbar" role="img" aria-label="${label} ${used ? v.toFixed(2) : "not used"}"><i class="mid"></i>${used ? `<i class="fill ${v >= 0 ? "up" : "down"}" style="${v >= 0 ? "left:50%" : `right:50%`};width:${w}%"></i>` : ""}</span>
-    <span class="pv">${used ? (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2) : "n/a"}</span></div>`;
-}
-
-export function renderScalp(d) {
-  const wrap = document.getElementById("scalp");
-  if (!wrap) return;
-  for (const k of METALS) {
-    const el = document.getElementById("scalp-" + k);
-    if (!el) continue;
-    const s = d.metals?.[k]?.scalp;
-    if (!s) { el.innerHTML = `<h3 class="ptitle sub">${NAME[k]}</h3>${empty("The scalp read shows up with the next sweep.")}`; continue; }
-    const c = LEAN_CLS[s.lean] || "NEUTRAL";
-    el.innerHTML = `<div class="scalp-head"><h3 class="ptitle sub">${NAME[k]}</h3>
-        <div class="scalp-stamp ${c}" aria-label="Short-term lean ${esc(s.lean)}, confidence ${esc(s.confidence)}">${esc(s.lean)}</div>
-        <span class="conf">confidence: <b>${esc(s.confidence)}</b></span></div>
-      <ul class="why">${s.reasons.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
-      <div class="parts">${partBar("Wallet flow", s.parts.flow, s.used.flow)}${partBar("1h price", s.parts.momentum, s.used.momentum)}${partBar("Funding fade", s.parts.funding, s.used.funding)}</div>
-      <p class="note">1h move ${pct(s.price_move_1h, 2)} &middot; funding ${pct(s.funding_hourly, 4)} an hour &middot; blended score ${num(s.score, 2)} (lean at &plusmn;0.25)${s.window_min ? ` &middot; window ${s.window_min} min` : ""}</p>`;
-  }
-}
-
 /* ---------------------------------------------------------------- alerts */
 
 const supported = typeof Notification !== "undefined";
@@ -310,22 +280,6 @@ export async function initAlerts(d) {
 }
 
 
-export async function renderHorizonCite() {
-  const el = document.getElementById("scalp-bt");
-  if (!el) return;
-  let cites = null;
-  try {
-    const r = await fetch("backtest/backtest.json", { cache: "no-store" });
-    if (r.ok) cites = oneHourCites(await r.json());
-  } catch { /* file not on this copy of the site */ }
-  if (!cites) {
-    el.innerHTML = `<p class="note">A 1-hour holding test of the <b>main signal</b> (not this scalp lean) lives in <a href="#backtest">Table 5 on the Backtest tab</a>. No hit rate is shown here because those numbers are not in the live files yet, and none will be invented.</p>`;
-    return;
-  }
-  const lines = METALS.map(k => citeLine(cites[k], NAME[k], day)).filter(Boolean);
-  el.innerHTML = `<p class="note scalp-cite"><b>Not a backtest of this lean.</b> The figures below are the main signal held for one hour, from Table 5. That study refreshes the call once a day, so it tests timing inside the day, not a faster signal. Hit rate is the share of trades whose direction was right <em>before costs</em>. Average net is after fees and funding. <a href="#backtest">Open Table 5</a>.</p>
-    <ul class="why cite">${lines.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
-}
 
-export function initV2(d) { renderTilt(d); renderCrowd(d); renderSplit(d); renderScalp(d); renderHorizonCite(); initAlerts(d); }
+export function initV2(d) { renderTilt(d); renderCrowd(d); renderSplit(d); initAlerts(d); }
 export function redrawV2(d) { drawTilt(d); }

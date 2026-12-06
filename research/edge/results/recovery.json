@@ -1,0 +1,153 @@
+{
+ "rules": "risk $25, stop 1.5 ATR, half off at +1 ATR then stop to entry, rest +3 ATR, flat by night (04:00-17:00 UTC)",
+ "yahoo_gold_E5": {
+  "from": "2024-07-16",
+  "to": "2026-12-04",
+  "trades": 262,
+  "win_rate": 0.458,
+  "expectancy_R": -0.053,
+  "expectancy_R_ci95": [
+   -0.098,
+   -0.008
+  ],
+  "total_R": -13.77,
+  "pnl_usd": -344.37,
+  "max_dd": -0.3724,
+  "final_equity": 655.63
+ },
+ "yahoo_gold_E5_no_half": {
+  "from": "2024-07-16",
+  "to": "2026-12-04",
+  "trades": 262,
+  "win_rate": 0.458,
+  "expectancy_R": -0.051,
+  "expectancy_R_ci95": [
+   -0.097,
+   -0.007
+  ],
+  "total_R": -13.41,
+  "pnl_usd": -335.13,
+  "max_dd": -0.3632,
+  "final_equity": 664.87
+ },
+ "yahoo_gold_momentum": {
+  "from": "2024-07-16",
+  "to": "2026-12-04",
+  "trades": 425,
+  "win_rate": 0.388,
+  "expectancy_R": -0.093,
+  "expectancy_R_ci95": [
+   -0.126,
+   -0.06
+  ],
+  "total_R": -39.67,
+  "pnl_usd": -991.86,
+  "max_dd": -0.9919,
+  "final_equity": 8.14
+ },
+ "yahoo_silver_E5": {
+  "from": "2024-07-16",
+  "to": "2026-12-04",
+  "trades": 252,
+  "win_rate": 0.516,
+  "expectancy_R": -0.01,
+  "expectancy_R_ci95": [
+   -0.072,
+   0.053
+  ],
+  "total_R": -2.44,
+  "pnl_usd": -61.06,
+  "max_dd": -0.2218,
+  "final_equity": 938.94
+ },
+ "yahoo_silver_E5_no_half": {
+  "from": "2024-07-16",
+  "to": "2026-12-04",
+  "trades": 252,
+  "win_rate": 0.508,
+  "expectancy_R": -0.001,
+  "expectancy_R_ci95": [
+   -0.067,
+   0.066
+  ],
+  "total_R": -0.33,
+  "pnl_usd": -8.2,
+  "max_dd": -0.1912,
+  "final_equity": 991.8
+ },
+ "yahoo_silver_momentum": {
+  "from": "2024-07-16",
+  "to": "2026-12-04",
+  "trades": 593,
+  "win_rate": 0.499,
+  "expectancy_R": -0.007,
+  "expectancy_R_ci95": [
+   -0.044,
+   0.031
+  ],
+  "total_R": -4.1,
+  "pnl_usd": -102.52,
+  "max_dd": -0.3992,
+  "final_equity": 897.48
+ },
+ "hl_gold_E5": {
+  "from": "2026-05-11",
+  "to": "2026-12-06",
+  "trades": 78,
+  "win_rate": 0.295,
+  "expectancy_R": -0.109,
+  "expectancy_R_ci95": [
+   -0.189,
+   -0.029
+  ],
+  "total_R": -8.5,
+  "pnl_usd": -212.42,
+  "max_dd": -0.2138,
+  "final_equity": 787.58
+ },
+ "hl_gold_momentum": {
+  "from": "2026-05-11",
+  "to": "2026-12-06",
+  "trades": 209,
+  "win_rate": 0.359,
+  "expectancy_R": -0.063,
+  "expectancy_R_ci95": [
+   -0.117,
+   -0.017
+  ],
+  "total_R": -13.24,
+  "pnl_usd": -330.96,
+  "max_dd": -0.3482,
+  "final_equity": 669.04
+ },
+ "hl_silver_E5": {
+  "from": "2026-05-11",
+  "to": "2026-12-06",
+  "trades": 29,
+  "win_rate": 0.552,
+  "expectancy_R": 0.001,
+  "expectancy_R_ci95": [
+   -0.146,
+   0.147
+  ],
+  "total_R": 0.02,
+  "pnl_usd": 0.54,
+  "max_dd": -0.0487,
+  "final_equity": 1000.54
+ },
+ "hl_silver_momentum": {
+  "from": "2026-05-11",
+  "to": "2026-12-06",
+  "trades": 209,
+  "win_rate": 0.469,
+  "expectancy_R": 0.011,
+  "expectancy_R_ci95": [
+   -0.035,
+   0.055
+  ],
+  "total_R": 2.25,
+  "pnl_usd": 56.27,
+  "max_dd": -0.1247,
+  "final_equity": 1056.27
+ }
+}

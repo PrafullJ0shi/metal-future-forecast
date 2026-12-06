@@ -72,6 +72,34 @@ def filter_leaderboard(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return kept
 
 
+def load_screen() -> tuple[set[str], list[str]]:
+    """v3 wallet audit: addresses to drop (market makers, bots, hedgers, wash) and verified metal traders to add."""
+    try:
+        d = json.loads(config.WALLET_SCREEN_JSON.read_text())
+    except (OSError, ValueError):
+        return set(), []
+    return {a.lower() for a in d.get("exclude", {})}, [r["address"].lower() for r in d.get("include", [])][: config.MAX_ADDED]
+
+
+def added_rows(rows: list[dict[str, Any]], include: list[str], exclude: set[str]) -> list[dict[str, Any]]:
+    """Leaderboard rows for the verified metal traders; same equity floor and positive month as everyone else."""
+    want = set(include) - exclude
+    out = []
+    for row in rows:
+        a = str(row.get("ethAddress") or "").lower()
+        if a not in want:
+            continue
+        equity = _float(row.get("accountValue"))
+        month = window_from_row(row, "month")
+        pnl, vlm = _float(month.get("pnl")), _float(month.get("vlm"))
+        if equity < config.MIN_EQUITY or pnl <= config.MIN_MONTH_PNL:
+            continue
+        out.append({"address": a, "display_name": row.get("displayName"), "leaderboard_equity": equity,
+                    "leaderboard_month_pnl": pnl, "leaderboard_month_roi": _float(month.get("roi")),
+                    "leaderboard_month_vlm": vlm, "turnover": (vlm / equity) if equity > 0 else None, "added": True})
+    return out
+
+
 async def _map_progress(label: str, items: list[Any], worker) -> list[Any]:
     total = len(items)
     results: list[Any] = [None] * total
@@ -97,8 +125,11 @@ def cohort_is_fresh(cohort: Optional[dict[str, Any]]) -> bool:
     return (time.time() - float(cohort["built_at_unix"])) < config.PORTFOLIO_TTL_SEC
 
 
-async def build_cohort(client: HyperliquidClient, candidates: list[dict[str, Any]]) -> dict[str, Any]:
+async def build_cohort(client: HyperliquidClient, candidates: list[dict[str, Any]],
+                       extra: Optional[list[dict[str, Any]]] = None) -> dict[str, Any]:
     pool = candidates[: config.CANDIDATE_POOL]
+    seen = {r["address"] for r in pool}
+    pool = pool + [r for r in (extra or []) if r["address"] not in seen]
     log.info("Scoring %s candidates with portfolio (perpMonth)", len(pool))
 
     async def one(row: dict[str, Any]) -> dict[str, Any]:
@@ -113,6 +144,9 @@ async def build_cohort(client: HyperliquidClient, candidates: list[dict[str, Any
     eligible = [r for r in scored if r.get("portfolio_ok") and r.get("perp_month_pnl") is not None
                 and r["perp_month_pnl"] > config.MIN_MONTH_PNL]
     eligible.sort(key=lambda r: r["perp_month_pnl"], reverse=True)
+    top = [r for r in eligible if not r.get("added")][: config.TOP_N]
+    top_set = {r["address"] for r in top}
+    traders = top + [r for r in eligible if r.get("added") and r["address"] not in top_set]
     built = now_utc()
     return {
         "built_at_unix": built.timestamp(),
@@ -120,7 +154,8 @@ async def build_cohort(client: HyperliquidClient, candidates: list[dict[str, Any
         "source": "portfolio.perpMonth",
         "candidate_count": len(pool),
         "eligible_count": len(eligible),
-        "traders": eligible[: config.TOP_N],
+        "traders": traders,
+        "n_added": sum(1 for r in traders if r.get("added")),
         "filters": {"min_equity": config.MIN_EQUITY, "min_month_pnl": config.MIN_MONTH_PNL,
                     "max_turnover": config.MAX_TURNOVER, "candidate_pool": config.CANDIDATE_POOL,
                     "top_n": config.TOP_N},
@@ -240,7 +275,12 @@ async def run_sweep(*, force_portfolio: bool = False) -> dict[str, Any]:
         rows, lb_meta = await client.fetch_leaderboard()
         timings["leaderboard_sec"] = round(time.monotonic() - t0, 2)
         filtered = filter_leaderboard(rows)
-        log.info("Leaderboard: %s rows, %s after filters", len(rows), len(filtered))
+        exclude, include = load_screen()
+        n_before = len(filtered)
+        filtered = [r for r in filtered if r["address"] not in exclude]
+        extra = added_rows(rows, include, exclude)
+        log.info("Leaderboard: %s rows, %s after filters, %s dropped by the wallet audit, %s verified metal traders to add",
+                 len(rows), n_before, n_before - len(filtered), len(extra))
 
         cohort = None if force_portfolio else previous
         if cohort_is_fresh(cohort):
@@ -248,9 +288,9 @@ async def run_sweep(*, force_portfolio: bool = False) -> dict[str, Any]:
             timings["portfolio_sec"] = 0.0
         else:
             t1 = time.monotonic()
-            cohort = await build_cohort(client, filtered)
+            cohort = await build_cohort(client, filtered, extra)
             timings["portfolio_sec"] = round(time.monotonic() - t1, 2)
-        traders = cohort["traders"]
+        traders = [t for t in cohort["traders"] if t["address"] not in exclude]
 
         # Asset contexts for each dex we need.
         ctxs: dict[str, Any] = {}
@@ -374,6 +414,9 @@ async def run_sweep(*, force_portfolio: bool = False) -> dict[str, Any]:
             "eligible_count": cohort.get("eligible_count"),
             "filters": cohort.get("filters"),
             "n_top": len(traders),
+            "n_added": sum(1 for t in traders if t.get("added")),
+            "wallet_audit": {"excluded": len(exclude), "include_list": len(include),
+                             "file": "data/wallet_screen.json", "rules": "research/PREREGISTRATION.md"},
             "n_contrast": len(contrast),
         },
         "method": {

@@ -2,7 +2,15 @@
 
 All notable changes. Dates are UTC.
 
-## Unreleased (v2 branch)
+## v3 (2026-12-06)
+
+Paper / untested, not financial advice; read-only public data.
+
+- **Research tab and preregistered study.** `research/PREREGISTRATION.md` (commit 85947be) fixed the data, costs, baselines, edges and pass bar before any result. 13 tests: gold/silver ratio mean-reversion, funding carry, dollar / real-yield proxy, session effect, and zero-shot Chronos-Bolt small plus walk-forward LightGBM; the recovery rules in `backtesting.py`; the herd lean as a filter. Result: nothing beat buy-and-hold, flat and momentum after costs.
+- **Wallet audit.** 6,121 wallets screened, 160 of the live 500 removed (market makers, bots, hedgers, API-like or sub-second traders), 9 verified profitable gold/silver traders added. The sweep reads `data/wallet_screen.json`. Before/after backtest on the Research tab. Full list: `research/wallets/WALLET_LIST.md`.
+- **Decluttered site.** Removed the scalp corner (untested, weakest in the herd scorecard), the "Who moved since the last sweep" plate (duplicate of the last-hour view), the long flip-alert copy and `horizon.js`. README roadmap and stale preview removed.
+
+## v2 (unreleased branch)
 
 - **Pair check.** Gold and silver side by side: a see-saw tipped by the gap between the two P(long) readings, both leans on one -1 to +1 scale, the gold/silver price ratio over 180 daily closes with its percentile, and a one-line read. Positioning only, never a ratio forecast.
 - **Crowd check.** Per metal: how much of the vote the biggest wallets hold, the number of equal voters it is worth, how many wallets must close to change the call, and four plain soft-spot flags that make a four-step jelly meter (STURDY, SOLID, WOBBLY, JELLY). The sweep now stores each voter's side, weight and notional so this is exact.

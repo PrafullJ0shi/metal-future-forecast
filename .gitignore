@@ -7,3 +7,5 @@ data/cache/
 *.log
 research/backtest/raw/
 research/wallets/raw/
+research/edge/raw/
+research/edge/results/_signals.pkl

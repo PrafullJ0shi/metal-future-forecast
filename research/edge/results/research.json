@@ -1,0 +1,1717 @@
+{
+ "label": "Paper / untested, not financial advice; read-only public data",
+ "headline": "No edge beat the baselines after costs.",
+ "summary": "13 preregistered tests across four edge ideas and an AI forecast, on 26 years of Yahoo futures history and about a year of Hyperliquid data. None cleared the pass bar. Gold and silver mostly went up over the test span, and buy-and-hold was the number to beat.",
+ "prereg_url": "https://github.com/PrafullJ0shi/metal-future-forecast/blob/main/research/PREREGISTRATION.md",
+ "prereg_commit": "85947be",
+ "costs": {
+  "gold": 0.0011,
+  "silver": 0.00029
+ },
+ "pipeline_alt": "How every edge was tested: public data, preregistered rules, walk-forward signals, fees and slippage, then a verdict against buy-and-hold, flat and momentum.",
+ "edges": [
+  {
+   "edge": "E1 Gold/silver ratio mean-reversion",
+   "market": "SI=F / GC=F pair",
+   "span": "2016-01-04 to 2026-12-03",
+   "ret": -0.2412,
+   "sharpe": -0.012,
+   "dd": -0.501,
+   "trades": 31,
+   "hold_ret": -0.0056,
+   "best_base_sharpe": 0.139,
+   "best_base": "hold",
+   "ci": [
+    -0.943,
+    0.569
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E2 Funding carry",
+   "market": "xyz:GOLD (Hyperliquid)",
+   "span": "2026-01-16 to 2026-12-04",
+   "ret": -0.0651,
+   "sharpe": -0.26,
+   "dd": -0.26,
+   "trades": 112,
+   "hold_ret": -0.232,
+   "best_base_sharpe": 1.067,
+   "best_base": "momentum",
+   "ci": [
+    -2.645,
+    3.514
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E2 Funding carry",
+   "market": "xyz:SILVER (Hyperliquid)",
+   "span": "2026-01-20 to 2026-12-04",
+   "ret": 0.44,
+   "sharpe": 1.024,
+   "dd": -0.3276,
+   "trades": 116,
+   "hold_ret": -0.5519,
+   "best_base_sharpe": 0.349,
+   "best_base": "momentum",
+   "ci": [
+    -1.062,
+    4.695
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E3 Dollar / real-yield proxy",
+   "market": "GC=F",
+   "span": "2016-01-04 to 2026-12-03",
+   "ret": -0.1762,
+   "sharpe": -0.036,
+   "dd": -0.4987,
+   "trades": 509,
+   "hold_ret": 2.4911,
+   "best_base_sharpe": 0.746,
+   "best_base": "hold",
+   "ci": [
+    -1.642,
+    0.009
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E3 Dollar / real-yield proxy",
+   "market": "SI=F",
+   "span": "2016-01-04 to 2026-12-03",
+   "ret": 0.2158,
+   "sharpe": 0.215,
+   "dd": -0.6536,
+   "trades": 509,
+   "hold_ret": 2.3086,
+   "best_base_sharpe": 0.498,
+   "best_base": "hold",
+   "ci": [
+    -1.112,
+    0.464
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E4 Session effect",
+   "market": "GC=F hourly",
+   "span": "2024-10-01 to 2026-12-04",
+   "ret": -0.6466,
+   "sharpe": -1.993,
+   "dd": -0.655,
+   "trades": 1269,
+   "hold_ret": 0.4325,
+   "best_base_sharpe": 0.698,
+   "best_base": "hold",
+   "ci": [
+    -4.594,
+    -1.478
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E4 Session effect",
+   "market": "SI=F hourly",
+   "span": "2024-10-01 to 2026-12-04",
+   "ret": -0.4651,
+   "sharpe": -0.499,
+   "dd": -0.4776,
+   "trades": 735,
+   "hold_ret": 0.4708,
+   "best_base_sharpe": 0.559,
+   "best_base": "hold",
+   "ci": [
+    -2.314,
+    -0.236
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E4 Session effect",
+   "market": "xyz:GOLD hourly",
+   "span": "2026-08-01 to 2026-12-06",
+   "ret": -0.0892,
+   "sharpe": -2.025,
+   "dd": -0.1087,
+   "trades": 132,
+   "hold_ret": -0.0657,
+   "best_base_sharpe": 0.0,
+   "best_base": "flat",
+   "ci": [
+    -8.253,
+    5.49
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E4 Session effect",
+   "market": "xyz:SILVER hourly",
+   "span": "2026-08-01 to 2026-12-06",
+   "ret": -0.0396,
+   "sharpe": -0.127,
+   "dd": -0.1553,
+   "trades": 443,
+   "hold_ret": -0.2013,
+   "best_base_sharpe": 0.0,
+   "best_base": "flat",
+   "ci": [
+    -6.118,
+    7.358
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E5 Chronos-Bolt + LightGBM",
+   "market": "GC=F",
+   "span": "2016-01-04 to 2026-12-03",
+   "ret": -0.0627,
+   "sharpe": 0.01,
+   "dd": -0.3292,
+   "trades": 808,
+   "hold_ret": 2.4911,
+   "best_base_sharpe": 0.746,
+   "best_base": "hold",
+   "ci": [
+    -1.304,
+    -0.183
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E5 Chronos-Bolt + LightGBM",
+   "market": "SI=F",
+   "span": "2016-01-04 to 2026-12-03",
+   "ret": -0.3225,
+   "sharpe": -0.082,
+   "dd": -0.6006,
+   "trades": 774,
+   "hold_ret": 2.3086,
+   "best_base_sharpe": 0.498,
+   "best_base": "hold",
+   "ci": [
+    -1.223,
+    0.028
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E5 on Hyperliquid closes",
+   "market": "xyz:GOLD",
+   "span": "2026-01-16 to 2026-12-04",
+   "ret": -0.0936,
+   "sharpe": -0.679,
+   "dd": -0.1818,
+   "trades": 70,
+   "hold_ret": -0.232,
+   "best_base_sharpe": 1.067,
+   "best_base": "momentum",
+   "ci": [
+    -2.252,
+    2.517
+   ],
+   "beats": false
+  },
+  {
+   "edge": "E5 on Hyperliquid closes",
+   "market": "xyz:SILVER",
+   "span": "2026-01-20 to 2026-12-04",
+   "ret": -0.0401,
+   "sharpe": -0.092,
+   "dd": -0.1649,
+   "trades": 45,
+   "hold_ret": -0.5519,
+   "best_base_sharpe": 0.349,
+   "best_base": "momentum",
+   "ci": [
+    -1.275,
+    3.016
+   ],
+   "beats": false
+  }
+ ],
+ "edge_notes": [
+  "E1 ratio: also lost in the development years 2001 to 2015 (-18.6%), so this is not a test-period accident.",
+  "E2 funding carry on silver made +44.0% while silver fell -55.2%, but on about 319 days the Sharpe-gap interval still crosses zero. Worth a forward test, not a claim.",
+  "E4 sessions: before costs gold made +42.7%; 1,269 position changes at 11 bp each turned that into -64.7%. Costs, not direction, kill it.",
+  "E5 ablations, gold: LightGBM alone -38.4%, Chronos alone +86.6% (Sharpe 0.42, still below buy-and-hold). Silver: -77.5% and -42.0%.",
+  "Yahoo GC=F / SI=F are continuous front-month futures with unadjusted roll jumps; funding is not modelled on them."
+ ],
+ "ai": {
+  "rows": 5482,
+  "auc_lgbm": 0.5124,
+  "hit_lgbm": 0.5212,
+  "auc_chronos": 0.503,
+  "hit_chronos": 0.5294,
+  "base_rate_up": 0.5471,
+  "text": "Out of sample (2016 to 2026, gold and silver pooled), the five-day direction call is close to a coin flip: LightGBM AUC 0.512, Chronos AUC 0.503. Saying 'up' every time would have been right 54.7% of the time, more often than either model."
+ },
+ "herd": [
+  {
+   "metal": "Gold",
+   "name": "AI signal, no filter",
+   "ret": -0.0936,
+   "sharpe": -0.69,
+   "trades": 70,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Gold",
+   "name": "AI signal + herd filter, old list",
+   "ret": 0.0428,
+   "sharpe": 0.548,
+   "trades": 24,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Gold",
+   "name": "AI signal + herd filter, cleaned list",
+   "ret": 0.0224,
+   "sharpe": 0.383,
+   "trades": 14,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Gold",
+   "name": "Momentum, no filter",
+   "ret": 0.3695,
+   "sharpe": 1.33,
+   "trades": 30,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Gold",
+   "name": "Momentum + herd filter, old list",
+   "ret": 0.1407,
+   "sharpe": 1.148,
+   "trades": 29,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Gold",
+   "name": "Momentum + herd filter, cleaned list",
+   "ret": 0.2197,
+   "sharpe": 1.286,
+   "trades": 37,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Gold",
+   "name": "Herd lean alone, old list",
+   "ret": 0.1443,
+   "sharpe": 0.699,
+   "trades": 37,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Gold",
+   "name": "Herd lean alone, cleaned list",
+   "ret": -0.0313,
+   "sharpe": 0.033,
+   "trades": 12,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Gold",
+   "name": "Buy and hold",
+   "ret": -0.2789,
+   "sharpe": -1.061,
+   "trades": 1,
+   "span": "2026-01-16 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "AI signal, no filter",
+   "ret": -0.0401,
+   "sharpe": -0.094,
+   "trades": 45,
+   "span": "2026-01-20 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "AI signal + herd filter, old list",
+   "ret": 0.1643,
+   "sharpe": 1.532,
+   "trades": 16,
+   "span": "2026-01-20 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "AI signal + herd filter, cleaned list",
+   "ret": -0.0568,
+   "sharpe": -0.374,
+   "trades": 16,
+   "span": "2026-01-20 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "Momentum, no filter",
+   "ret": 0.1277,
+   "sharpe": 0.559,
+   "trades": 26,
+   "span": "2026-01-20 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "Momentum + herd filter, old list",
+   "ret": -0.0339,
+   "sharpe": 0.138,
+   "trades": 34,
+   "span": "2026-01-20 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "Momentum + herd filter, cleaned list",
+   "ret": 0.509,
+   "sharpe": 1.208,
+   "trades": 43,
+   "span": "2026-01-20 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "Herd lean alone, old list",
+   "ret": -0.0433,
+   "sharpe": 0.22,
+   "trades": 26,
+   "span": "2026-01-20 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "Herd lean alone, cleaned list",
+   "ret": 0.4014,
+   "sharpe": 0.914,
+   "trades": 25,
+   "span": "2026-01-20 to 2026-11-24"
+  },
+  {
+   "metal": "Silver",
+   "name": "Buy and hold",
+   "ret": -0.5961,
+   "sharpe": -1.178,
+   "trades": 1,
+   "span": "2026-01-20 to 2026-11-24"
+  }
+ ],
+ "herd_text": "Hyperliquid daily, Dec 2025 to 25 Nov 2026; funding charged; short sample, descriptive only. The filter keeps a trade only when the cohort's P(long) agrees (0.60 / 0.40).",
+ "recovery_rules": "risk $25, stop 1.5 ATR, half off at +1 ATR then stop to entry, rest +3 ATR, flat by night (04:00-17:00 UTC). Costs per side as above. $1,000 start per metal.",
+ "recovery": [
+  {
+   "name": "Gold: E5 AI signal",
+   "bars": "Yahoo 1h",
+   "span": "2024-07-16 to 2026-12-04",
+   "trades": 262,
+   "win_rate": 0.458,
+   "expectancy_R": -0.053,
+   "ci": [
+    -0.098,
+    -0.008
+   ],
+   "total_R": -13.77,
+   "max_dd": -0.3724
+  },
+  {
+   "name": "Gold: E5, no half-off (full size to +3 ATR)",
+   "bars": "Yahoo 1h",
+   "span": "2024-07-16 to 2026-12-04",
+   "trades": 262,
+   "win_rate": 0.458,
+   "expectancy_R": -0.051,
+   "ci": [
+    -0.097,
+    -0.007
+   ],
+   "total_R": -13.41,
+   "max_dd": -0.3632
+  },
+  {
+   "name": "Gold: 20-day momentum",
+   "bars": "Yahoo 1h",
+   "span": "2024-07-16 to 2026-12-04",
+   "trades": 425,
+   "win_rate": 0.388,
+   "expectancy_R": -0.093,
+   "ci": [
+    -0.126,
+    -0.06
+   ],
+   "total_R": -39.67,
+   "max_dd": -0.9919
+  },
+  {
+   "name": "Silver: E5 AI signal",
+   "bars": "Yahoo 1h",
+   "span": "2024-07-16 to 2026-12-04",
+   "trades": 252,
+   "win_rate": 0.516,
+   "expectancy_R": -0.01,
+   "ci": [
+    -0.072,
+    0.053
+   ],
+   "total_R": -2.44,
+   "max_dd": -0.2218
+  },
+  {
+   "name": "Silver: E5, no half-off (full size to +3 ATR)",
+   "bars": "Yahoo 1h",
+   "span": "2024-07-16 to 2026-12-04",
+   "trades": 252,
+   "win_rate": 0.508,
+   "expectancy_R": -0.001,
+   "ci": [
+    -0.067,
+    0.066
+   ],
+   "total_R": -0.33,
+   "max_dd": -0.1912
+  },
+  {
+   "name": "Silver: 20-day momentum",
+   "bars": "Yahoo 1h",
+   "span": "2024-07-16 to 2026-12-04",
+   "trades": 593,
+   "win_rate": 0.499,
+   "expectancy_R": -0.007,
+   "ci": [
+    -0.044,
+    0.031
+   ],
+   "total_R": -4.1,
+   "max_dd": -0.3992
+  },
+  {
+   "name": "Gold: E5 AI signal",
+   "bars": "Hyperliquid 1h",
+   "span": "2026-05-11 to 2026-12-06",
+   "trades": 78,
+   "win_rate": 0.295,
+   "expectancy_R": -0.109,
+   "ci": [
+    -0.189,
+    -0.029
+   ],
+   "total_R": -8.5,
+   "max_dd": -0.2138
+  },
+  {
+   "name": "Gold: 20-day momentum",
+   "bars": "Hyperliquid 1h",
+   "span": "2026-05-11 to 2026-12-06",
+   "trades": 209,
+   "win_rate": 0.359,
+   "expectancy_R": -0.063,
+   "ci": [
+    -0.117,
+    -0.017
+   ],
+   "total_R": -13.24,
+   "max_dd": -0.3482
+  },
+  {
+   "name": "Silver: E5 AI signal",
+   "bars": "Hyperliquid 1h",
+   "span": "2026-05-11 to 2026-12-06",
+   "trades": 29,
+   "win_rate": 0.552,
+   "expectancy_R": 0.001,
+   "ci": [
+    -0.146,
+    0.147
+   ],
+   "total_R": 0.02,
+   "max_dd": -0.0487
+  },
+  {
+   "name": "Silver: 20-day momentum",
+   "bars": "Hyperliquid 1h",
+   "span": "2026-05-11 to 2026-12-06",
+   "trades": 209,
+   "win_rate": 0.469,
+   "expectancy_R": 0.011,
+   "ci": [
+    -0.035,
+    0.055
+   ],
+   "total_R": 2.25,
+   "max_dd": -0.1247
+  }
+ ],
+ "wallets": {
+  "counts": {
+   "pool_screened": 6121,
+   "metal_active_with_fills": 443,
+   "live_cohort": 500,
+   "live_removed": 160,
+   "live_removed_by_reason": {
+    "fill rate > 100/day": 40,
+    "two-sided quoting": 24,
+    "herd screen: low_human_prob": 22,
+    "herd screen: fill rate": 18,
+    "sub-second fills": 12,
+    "herd screen: hedger": 11,
+    "no sleep gap": 10,
+    "API-like sizes": 5,
+    "herd screen: market_maker": 4,
+    "herd screen: scheduled_bot": 4,
+    "herd screen: mm_two_sided": 4,
+    "herd screen: no sleep gap": 3,
+    "herd screen: bot_sizes": 1,
+    "herd screen: mm_tiny_edge": 1,
+    "herd screen: API-like sizes": 1
+   },
+   "live_removed_metal_voters": 114,
+   "backtest_cohort": 500,
+   "backtest_removed": 170,
+   "backtest_removed_metal_voters": 142,
+   "added": 9,
+   "kept_unverified_flagged": 297,
+   "kept_verified": 43
+  },
+  "removed": [
+   {
+    "address": "0x484bc1608211d0604bf70bae72792a56884562f8",
+    "name": null,
+    "reason": "API-like sizes",
+    "voted": true
+   },
+   {
+    "address": "0x844b6ab0079fb36e6a99cba877574acd8f1e7f42",
+    "name": null,
+    "reason": "API-like sizes",
+    "voted": true
+   },
+   {
+    "address": "0xafd2fedf8615a073f1cd80884e91e1c4ef1ad797",
+    "name": null,
+    "reason": "API-like sizes",
+    "voted": true
+   },
+   {
+    "address": "0xf3eb9dc9626800f5c2157a14adfaba2177e1f7b5",
+    "name": null,
+    "reason": "API-like sizes",
+    "voted": true
+   },
+   {
+    "address": "0xfeec88b13fc0be31695069f02bac18538a154e9c",
+    "name": null,
+    "reason": "API-like sizes",
+    "voted": true
+   },
+   {
+    "address": "0x007d76eec0ba411ce873a8819df50dd443d967a0",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x1116b5fcc070945062e8879841c29807db373d0d",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x30dbbc4fdc1fbb481e3fa7350bbbb68c17edba46",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x34ea1e25034eb9d49f23c5c55483c84a9d642f47",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x3d89bcea338f35edfaeb313b1c713978c6dceb14",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x3dc908374e11623d8eb9f07dfc7a2e5e803a54b0",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x3ed46593ed1fd21f1ca11dd45541d51076957039",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x3fc56e944aa7b1594c85861b2d46a07f82a2c0c1",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x436c9c7c0eb3611565591eedee51ad149b76b3d1",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x45d26f28196d226497130c4bac709d808fed4029",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x4b563051258ade30122940b80f575363baa4445b",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x4c926934f5d1b42e2226c2fe3b516890886c4f17",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x5647249079e257329ecb6f46ed41821d3c69e7de",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x60a8c761f39696b3b419f31dcda20b405cb685f6",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x617eb09d7869de4ea8a9768c5c657ff7c2d80f97",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x6788e111b25a244e7168847fe19bb1456a8398d4",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x67fcc46ed2a63971697dad2fc7bb0091fe89e51d",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x6859da14835424957a1e6b397d8026b1d9ff7e1e",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x6c00ba1a0840b99dfb4f6d1bc7a68cd462a21261",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x74c8b2b012b161c3f2b52ebb2b142944c79b86af",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x77375a8c9d13bf79afb2a87f1b0ac1dfd5f5bf66",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x781e95fdc049433565cf8e05265361b8402196b7",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x7d5c17cddaabc227c7d1a34ac7f6cdfda6985d48",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x7fdafde5cfb5465924316eced2d3715494c517d1",
+    "name": "BobbyBigSize",
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x856c35038594767646266bc7fd68dc26480e910d",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x888e000c78b8f1aada5b3c99f880794907b76d77",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x936cf4fb95c30ce83f658b5bbb247e4bb381bb0f",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x9aa589355bf745db9784c8ef3c646360f11b58af",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x9fb470376f12af151c9ce88bf7b4acaa13bad02b",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xaea8e3bd369217cc6e3e6abddf0da318fba8e59b",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xb45f5c538dd6573cae750d29b22117e45e0f9a6d",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xbd334a55db91617545e8d1b09941e036ad8e4200",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xc5682e404f3d68ea4b461f0a22dfe8d7155de86a",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xc7f94fb3b3ba614b9b2bf80697ab5a31917005a2",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xd1dd6d99c5fb5d31ff52eacce5046c7158859e85",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xdc519874071cca5457fdf8b3c31760ac1ca16ef7",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xdf954bbe619273a56e0cfa90dad8382195dc7d72",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xfc27136e42af1732ddc9ce2605ea9bff1b959d9d",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xfc667adba8d4837586078f4fdcdc29804337ca06",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
+    "name": null,
+    "reason": "fill rate > 100/day",
+    "voted": true
+   },
+   {
+    "address": "0x0fd6f65d35cf13ae51795036d0ae9af42f3cbcb4",
+    "name": null,
+    "reason": "herd screen: API-like sizes",
+    "voted": true
+   },
+   {
+    "address": "0x1338a67b37aeaf796357d78501a0c3695c51c48e",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": true
+   },
+   {
+    "address": "0x523852be2db1a76a0e088ecbff32e849544054e5",
+    "name": "perpfumbler",
+    "reason": "herd screen: fill rate",
+    "voted": true
+   },
+   {
+    "address": "0x77435010f5e34e2fa04f5ce7d49e57a8bd8de4fe",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": true
+   },
+   {
+    "address": "0x8bcf7a888c66f635ac4a2caf42a8dd12a3b20b14",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": true
+   },
+   {
+    "address": "0xa96e8f0b9e6592b77d567c712beac79f956a2d7d",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": true
+   },
+   {
+    "address": "0xb3e475368ed0fa0ad23c04de0423d48a0758806f",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": true
+   },
+   {
+    "address": "0xec85bc052ec5b6d6cb2b40f5caa45e39b61a77fe",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": true
+   },
+   {
+    "address": "0xf220c9b7b4c0e5e785ebe4b40b17576ce24473e0",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": true
+   },
+   {
+    "address": "0x0d438ba1817d0958ae3bf70b23faaf1d0117c930",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": true
+   },
+   {
+    "address": "0x123dbca6a27005a3c4ce10cb66ee8ece8fc13bff",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": true
+   },
+   {
+    "address": "0x3440f23a87f1950e7a88cd248fd270e92d1132c5",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": true
+   },
+   {
+    "address": "0x9c68cd0568eb47bad36ecd8090e6c1d1396a7783",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": true
+   },
+   {
+    "address": "0x38290f7572e993fe3eecb8073e23ea7c0c3d06ab",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": true
+   },
+   {
+    "address": "0x44c9c226cdfae773002b3f86d3966af3cd8f277c",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": true
+   },
+   {
+    "address": "0x6dd3146cead144385974e958305d7e4c352846b7",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": true
+   },
+   {
+    "address": "0x77eeda199553e33b246e4b4666849b9ad0972902",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": true
+   },
+   {
+    "address": "0x7a6d5fc57f6906f337c48fe2763c3a501304f79c",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": true
+   },
+   {
+    "address": "0xbd49d787655919f7ccf051d372a15e4363dd3d01",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": true
+   },
+   {
+    "address": "0xf2c57c681d6104244e8a029e4dd555031ec24503",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": true
+   },
+   {
+    "address": "0x880ac484a1743862989a441d6d867238c7aa311c",
+    "name": "x.com/SilkBtc",
+    "reason": "herd screen: market_maker",
+    "voted": true
+   },
+   {
+    "address": "0xbcd420d13362532756c968f663f96ba95e240dd2",
+    "name": null,
+    "reason": "herd screen: market_maker",
+    "voted": true
+   },
+   {
+    "address": "0x18a794ea0363e75ab119d0392f172edc19625df3",
+    "name": null,
+    "reason": "herd screen: mm_two_sided",
+    "voted": true
+   },
+   {
+    "address": "0x08f85d5d9292b14b0aa0bd096606cfb24c6e8ca1",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0x14142a8e6538b9eeaa6687f6f7439180c379b062",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0x4fe260d11bf48ba3a94459771259c910a398ac59",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0x572ab033a7f2e964e8984e278be20a9131fcd475",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0x6921352064dc79139dad8b5b7ed2c982ce0fda21",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0x7f1e97d8eb3ddb8659cb59d611becc438f89b7a2",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0x87a73f5f93a59553dfdf03292e627b9196809fa2",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0xb2b7e6563c2eba9113979aa04ad1b77313701a8c",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0xbf5a73e783866d34db7d76f07fda07daf22488ba",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0xebcda26432c1e2a46898d9920759438f86c8fcf4",
+    "name": null,
+    "reason": "no sleep gap",
+    "voted": true
+   },
+   {
+    "address": "0x0c7aafb0a737a800b2e908974be6a1c9f9892f50",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0x28bbaaa5b431ed61ea6a9b3394f76616e00cfca6",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0x2de373887b9742162c9a5885ddb5debea8e4486d",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0x4f12b217aa59e6d3e1f91ca2dc96f9543576618b",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0x5ad18f6dafe70b7cee5fcc299a9a12f59cad1725",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0x94b60c2a5db13689bb06a73657ac1216424de5b3",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0xbbcb0c0aef0b28125af2f719f81d6a5b76f56f30",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0xc2ba3e0583f0ea1b9c81eee804c1e3dcd16d0b69",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0xc4643e390f49d1616b5108bf0eac309f7c0eb868",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0xccf135ab352d561a15eb7be2a243cc4fcb7f0ab1",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0xe9ec1d90652e13521623fb048f1c77883c597859",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0xeae359d81a2f265aac3fb613000b42fcf6cce8ad",
+    "name": null,
+    "reason": "sub-second fills",
+    "voted": true
+   },
+   {
+    "address": "0x05936f6a5ea9abfbfcc690f1a6140d97e80640f9",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x05a42708e46733da056d09e0a355bfd2c3054eba",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x14c624428f50785e26d94779769e3b0f3340b280",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x1f887fd93c17a970819895978da55628d7658609",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x2fcb6898d5a0623de19c3691904927685014c4d8",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x321f7193eadbacb67eff00f76b975a487e5b1c84",
+    "name": "\u70c2\u756a\u8304",
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x36fbd89b5aa130b53708a98e729ad726daaf1f86",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x413c2724b62975c18b1415650f998a8f0a67886c",
+    "name": "TRUMP PUMP",
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x47f5a6397b79deaaca5c456503e7c1a49357b942",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x5db22b067c3ec6a8435ec37555abeab44cd58a21",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x5df2fed8188902f86f2074b70fd36ed3a39a1256",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x7facb3ec0415d6605e0cf5dff744f1108224ff4d",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x8505b64e66e1efd7129eb9b364b2c73abdd01821",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0x9bdce4593af401d8d62b69441d03768a02449ac5",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xa1d4fc32f21d9d77a4c20a6ac4b748815912c07c",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xa4c3a8e640e220a0ab999af2f4da1e658d05b8a9",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xacb66d1996501bcc82a0e7819c9e041599f5efbd",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xad59ed47c226987cf458a63428ca10887773ba81",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xb27bbaadcdfeab937069b4d966ee6bf5a32c999b",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xc84b3f4b3fa29d38e60b318e5d8a84802ef7cbeb",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xccaeb98ce9ca54f76bf0029cf9f12c894e253dd6",
+    "name": "BoobsAreFantastic",
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xcf5343ba750a6e30afbb1dadda08bc78f8c8ee11",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xd5cdced12319e63668d5fbd6e9f14fbae195edf3",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xee3e30da5ee723f367ccb31afcf40822126b7b7a",
+    "name": null,
+    "reason": "two-sided quoting",
+    "voted": true
+   },
+   {
+    "address": "0xf0ae4d359f07fb630a5bcb197ac3beaba4cc2f74",
+    "name": null,
+    "reason": "herd screen: bot_sizes",
+    "voted": false
+   },
+   {
+    "address": "0x0087188d27ac73b715ad38dff9b99554861a2b55",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0x41ade767480d5b1c9ecf606b13622cca3c61d8a6",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0x422f1f07f40f11bac71db4f520dd0ea1ff20f2c4",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0x69369ad76474577121293fcf015a4c90e49b9417",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0x803d77ff0fc1a2be003e74e04b6bec99dc8178f0",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0xa522301c25e833b75b223a21a7f528eef9862d0e",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0xaa44894f7c04c77fcf2807576834b93f6a8cb844",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0xd21d931890d27b6e7e2e668f27931e17698e90f1",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0xd6e56265890b76413d1d527eb9b75e334c0c5b42",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0xdcd62a213d1009992da52d8428b5562adee065b0",
+    "name": null,
+    "reason": "herd screen: fill rate",
+    "voted": false
+   },
+   {
+    "address": "0x114dc2c90b61ef68b6ccb45d8e9902609cb08f9d",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": false
+   },
+   {
+    "address": "0x37b81ab9e3ab04b9e3738e4891621205aaa31fd5",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": false
+   },
+   {
+    "address": "0x4b1c09fa8322548360a76a3747e32a60a864bc38",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": false
+   },
+   {
+    "address": "0x51f63885534cb494f4592a0311551f369bff2b39",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": false
+   },
+   {
+    "address": "0x5f94a51948d2376ad34a6fadfa2544e651b74b96",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": false
+   },
+   {
+    "address": "0x76c2cd1b8a249f465f8445c455cb78e0eed36f1e",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": false
+   },
+   {
+    "address": "0xac26cf5f3c46b5e102048c65b977d2551b72a9c7",
+    "name": null,
+    "reason": "herd screen: hedger",
+    "voted": false
+   },
+   {
+    "address": "0x02745fb27d7cee999fccf295f9d4a897fd22a7f7",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x21ca98106c69bff036a194648ba30388ccbe811d",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x28233e5edddfc9f71f0cecf58ca98f6a2ca11f43",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x369daedbefcb30b82154338c8fd613a70c60d251",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x404ca2035b37bf2e83505134ebcf8d03babb5f03",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x418aa6bf98a2b2bc93779f810330d88cde488888",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x779e5e469d5de3a13e563f736ffcf47ebe5584c5",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x8c830d21e41ad688dbf1727ae4425573849daf41",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x949293812d250fee90414e7f48f47f0e81bc4044",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0xb33b01c9821a99d3d4ec14b1c9a2197524b9af97",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0xbee0000c04ee2efe66234bec57f7eaf38818fbca",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0xc3b972d8dd1d74e1b63d39c14a34757aec9d2507",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0xe06508f3b0c49e42533b891151a2842d30430f85",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0xfb1898bb5955fdd11704e397104c6a0e0725eb17",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0xfbe28a0bb38e52338dd5f1188cd22cebcdc3c8ea",
+    "name": null,
+    "reason": "herd screen: low_human_prob",
+    "voted": false
+   },
+   {
+    "address": "0x708f713637e28c014705fec1bab002992f53d4ea",
+    "name": null,
+    "reason": "herd screen: market_maker",
+    "voted": false
+   },
+   {
+    "address": "0xd4c1f7e8d876c4749228d515473d36f919583d1d",
+    "name": null,
+    "reason": "herd screen: market_maker",
+    "voted": false
+   },
+   {
+    "address": "0xc6877a65349b0fa45cc61a267ee682c7abf2b369",
+    "name": null,
+    "reason": "herd screen: mm_tiny_edge",
+    "voted": false
+   },
+   {
+    "address": "0x5bc43f38c2ddcd85857f218674cd384f172c3b0c",
+    "name": null,
+    "reason": "herd screen: mm_two_sided",
+    "voted": false
+   },
+   {
+    "address": "0x8afacaa08de7189d84db9d87b9c21c2f1ac28113",
+    "name": null,
+    "reason": "herd screen: mm_two_sided",
+    "voted": false
+   },
+   {
+    "address": "0x98e073b579fd483eac8f10d5bd0b32c8c3bbd7e0",
+    "name": null,
+    "reason": "herd screen: mm_two_sided",
+    "voted": false
+   },
+   {
+    "address": "0x21eaaee21905a7b9fbbb093caba2ee27fc1e9352",
+    "name": null,
+    "reason": "herd screen: no sleep gap",
+    "voted": false
+   },
+   {
+    "address": "0xeb0aca00a69a54004bafe0d3d96cd71772697d19",
+    "name": null,
+    "reason": "herd screen: no sleep gap",
+    "voted": false
+   },
+   {
+    "address": "0xf97ad6704baec104d00b88e0c157e2b7b3a1ddd1",
+    "name": "Loco",
+    "reason": "herd screen: no sleep gap",
+    "voted": false
+   },
+   {
+    "address": "0x23e398ab5b467d2f41f61f195ac178c6681b3158",
+    "name": null,
+    "reason": "herd screen: scheduled_bot",
+    "voted": false
+   },
+   {
+    "address": "0x28cee4465f95720cb8464d56faea656751119040",
+    "name": null,
+    "reason": "herd screen: scheduled_bot",
+    "voted": false
+   },
+   {
+    "address": "0x5661a070eb13c7c55ac3210b2447d4bea426cbf5",
+    "name": null,
+    "reason": "herd screen: scheduled_bot",
+    "voted": false
+   },
+   {
+    "address": "0x71038a3e5fd46ba4ca5edc81339a4d1e9e493104",
+    "name": null,
+    "reason": "herd screen: scheduled_bot",
+    "voted": false
+   }
+  ],
+  "added": [
+   {
+    "address": "0xbe281397eebd59101e24e8c132f9795c2db4343b",
+    "name": null,
+    "fastscan": null,
+    "pnl": 25829.63,
+    "buckets": 10,
+    "days": 10
+   },
+   {
+    "address": "0xc16b8ddcef47a74c9b76cd28e6834270090d72dd",
+    "name": null,
+    "fastscan": "probable",
+    "pnl": 18553.4,
+    "buckets": 15,
+    "days": 8
+   },
+   {
+    "address": "0xa68eb8520766ca5eae81e547128d5cc3fa909a1e",
+    "name": null,
+    "fastscan": null,
+    "pnl": 13073.35,
+    "buckets": 33,
+    "days": 5
+   },
+   {
+    "address": "0xc079691cdfd1ee47601d9885aad11ab9e0a6b081",
+    "name": null,
+    "fastscan": "probable",
+    "pnl": 3865.11,
+    "buckets": 10,
+    "days": 5
+   },
+   {
+    "address": "0x3773257803cafa8e48dde50867f6f3723be9a3a6",
+    "name": null,
+    "fastscan": "real_human",
+    "pnl": 3415.17,
+    "buckets": 5,
+    "days": 5
+   },
+   {
+    "address": "0x00620ada30d98ffcf8e3c91e65283127d11c64ce",
+    "name": "NoNoNo",
+    "fastscan": null,
+    "pnl": 1950.1,
+    "buckets": 10,
+    "days": 9
+   },
+   {
+    "address": "0xc27f442f306111824e0bcc16d4595399dae21441",
+    "name": null,
+    "fastscan": "real_human",
+    "pnl": 1875.38,
+    "buckets": 5,
+    "days": 5
+   },
+   {
+    "address": "0x2410e30cd4f630911398a4304529b919656e9a7d",
+    "name": null,
+    "fastscan": null,
+    "pnl": 355.32,
+    "buckets": 7,
+    "days": 5
+   },
+   {
+    "address": "0xf34deb0d82a22cc7e4d955e9417b7bbf327ca90a",
+    "name": null,
+    "fastscan": null,
+    "pnl": 33.68,
+    "buckets": 5,
+    "days": 3
+   }
+  ],
+  "text": "Every wallet the live signal reads, plus the verified humans from the herd-of-top-traders screen and every leaderboard wallet with $10k+ and a green month, was checked. Machines are removed (herd screen verdicts, more than 100 fills a day, two-sided quoting, sub-second fills, metronome timing, churn with no edge). Wallets that are simply unverified stay in and are flagged. New wallets come in only if a human test passes and their own gold/silver fills show a realised profit over 90 days."
+ },
+ "before_after": [
+  {
+   "metal": "Gold",
+   "window": "since listing (2025-12-23 to 2026-11-25)",
+   "old": {
+    "ret": 0.15616576337651145,
+    "sharpe": 0.7070629763499935,
+    "voters": 21,
+    "hold": -0.2629912246349412,
+    "short": 0.24157156482862896,
+    "from": "2025-12-23T00:00Z",
+    "to": "2026-11-25T00:00Z"
+   },
+   "clean": {
+    "ret": -0.06364583560330106,
+    "sharpe": -0.09189406325916212,
+    "voters": 7,
+    "hold": -0.2415745179045926,
+    "short": 0.20908556304828685,
+    "from": "2026-01-02T00:00Z",
+    "to": "2026-11-25T00:00Z"
+   },
+   "hold": -0.2629912246349412,
+   "short": 0.24157156482862896
+  },
+  {
+   "metal": "Gold",
+   "window": "before 7 Sep 2026 (clean for added wallets) (2025-12-23 to 2026-09-07)",
+   "old": {
+    "ret": -0.07504317396528126,
+    "sharpe": -0.24610357960580828,
+    "voters": 17.0,
+    "hold": -0.06677815570684698,
+    "short": -0.0067167440203245166,
+    "from": "2025-12-23T00:00Z",
+    "to": "2026-09-07T00:00Z"
+   },
+   "clean": {
+    "ret": -0.25089705699690723,
+    "sharpe": -1.176582693181685,
+    "voters": 6.0,
+    "hold": -0.0396597017322905,
+    "short": -0.03270622584821559,
+    "from": "2026-01-02T00:00Z",
+    "to": "2026-09-07T00:00Z"
+   },
+   "hold": -0.06677815570684698,
+   "short": -0.0067167440203245166
+  },
+  {
+   "metal": "Silver",
+   "window": "since listing (2025-12-28 to 2026-11-25)",
+   "old": {
+    "ret": 0.021032131834820555,
+    "sharpe": 0.3424648517122289,
+    "voters": 17.0,
+    "hold": -0.528355291091805,
+    "short": 0.35616945326735916,
+    "from": "2025-12-28T00:00Z",
+    "to": "2026-11-25T00:00Z"
+   },
+   "clean": {
+    "ret": 0.8330785063996011,
+    "sharpe": 1.3300721842727663,
+    "voters": 4.0,
+    "hold": -0.48334182707682083,
+    "short": 0.2536678156395693,
+    "from": "2025-12-30T00:00Z",
+    "to": "2026-11-25T00:00Z"
+   },
+   "hold": -0.528355291091805,
+   "short": 0.35616945326735916
+  },
+  {
+   "metal": "Silver",
+   "window": "before 7 Sep 2026 (clean for added wallets) (2025-12-28 to 2026-09-07)",
+   "old": {
+    "ret": -0.04381748221764725,
+    "sharpe": 0.2519109786672902,
+    "voters": 16,
+    "hold": -0.22480211232648994,
+    "short": -0.1370154813905612,
+    "from": "2025-12-28T00:00Z",
+    "to": "2026-09-07T00:00Z"
+   },
+   "clean": {
+    "ret": 0.5007833765595553,
+    "sharpe": 1.1622402428540133,
+    "voters": 3,
+    "hold": -0.1508177305191335,
+    "short": -0.2022413469280725,
+    "from": "2025-12-30T00:00Z",
+    "to": "2026-09-07T00:00Z"
+   },
+   "hold": -0.22480211232648994,
+   "short": -0.1370154813905612
+  }
+ ],
+ "before_after_text": "The original backtest (cohort of 25 Nov 2026, daily bars to 25 Nov) rerun with the 164 audited-out wallets removed and 9 added traders' histories read from userFunding. Added wallets use leaderboard month PnL and equity from 6 Dec 2026 for their weight; days after 7 Sep 2026 are in-sample for them.",
+ "sources": [
+  "Yahoo Finance via yfinance: GC=F, SI=F (daily from Aug 2000, hourly for 730 days), DX-Y.NYB, ^TNX, TIP.",
+  "Hyperliquid public info API: candleSnapshot, fundingHistory, clearinghouseState, userFills, userFunding for xyz:GOLD, xyz:SILVER and PAXG.",
+  "Hyperliquid public leaderboard (stats-data.hyperliquid.xyz).",
+  "herd-of-top-traders fastscan verdicts (real_human, probable, reject reasons), read-only snapshot of 6 Dec 2026.",
+  "amazon/chronos-bolt-small (Apache-2.0) run locally; LightGBM; backtesting.py (AGPL-3.0) for the recovery rules.",
+  "Nothing gated or paid was used."
+ ]
+}

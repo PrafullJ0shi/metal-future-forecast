@@ -105,3 +105,31 @@ profanity, nothing aimed at any group of people.
 No emoji. No glassmorphism. No neon outer glows on text that carries data. No
 gradient-filled charts. No more than two fonts. No icons from a stock set:
 every glyph on the page is drawn for it.
+
+## 10. Research tab (v3): the one place the goo stops
+
+The Research tab is a lab notebook, not a foundry. It follows the research house rules on purpose:
+
+- **One accent.** `--gold-500` marks the headline numbers and the column headers in figures. Nothing else
+  is coloured: no green/red verdict cells, no lava, no mascots, no wobble. Verdict words are plain text.
+- **Flat plates.** `.lab-plate` is a `--choc-800` rectangle with a 1px hairline and an 8px radius. No
+  offset shadow, no asymmetric radii, no hover motion. Headings are Nunito 800, never Luckiest Guy.
+- **Numbers as published.** The tab renders `site/research/research.json`, written by
+  `research/publish.py` from the result files. The page computes nothing.
+- **Honest framing first.** The first line on the tab is the answer (including "no edge"), then the
+  preregistration link and commit, then the pass bar, then the tables. Negative results are not softened.
+- **Labels everywhere.** "Paper / untested, not financial advice; read-only public data" sits above
+  the headline and in every figure footer.
+- **Diagrams.** `scripts/make_research_diagrams.py` draws the schematics (light and dark): 4px grid,
+  straight same-axis connectors, no arrow labels, at most two accented nodes, system fonts so they render
+  inside an `<img>` on GitHub. The README uses `<picture>` to pick the light or dark file.
+
+## 11. What was cut in v3 (decluttering)
+
+- **Scalp corner.** An untested one-hour lean beside the real signal. The research rules say nothing ships
+  without a test; the herd project's own scorecard had scalp setups as the weakest group. Removed from the
+  page, the sweep (`app/scalp.py`) and the tests.
+- **"Who moved since the last sweep".** Repeated what the long-vs-short plates ("last hour: who did what")
+  and the Flows tab already show. The Degen meter now takes the full row.
+- **Long flip-alert copy.** Two bullet paragraphs became one sentence; the feeds and toggle are unchanged.
+- **Horizon citation helper** (`site/js/horizon.js`). Only existed to cite Table 5 inside the scalp corner.

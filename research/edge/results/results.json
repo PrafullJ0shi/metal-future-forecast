@@ -1,0 +1,921 @@
+{
+ "meta": {
+  "costs_per_side": {
+   "gold": 0.0011,
+   "silver": 0.00029
+  },
+  "test_start": "2016-01-01",
+  "label": "paper / untested, not financial advice; read-only public data"
+ },
+ "E1_ratio_mean_reversion": {
+  "instrument": "long SI=F / short GC=F pair (1x each)",
+  "strategy": {
+   "from": "2016-01-04",
+   "to": "2026-12-03",
+   "bars": 2745,
+   "total_return": -0.2412,
+   "cagr": -0.025,
+   "sharpe": -0.012,
+   "max_dd": -0.501,
+   "exposure": 0.434,
+   "trades": 31,
+   "sharpe_diff_vs_hold_ci95": [
+    -0.943,
+    0.569
+   ],
+   "verdict": "does not beat baselines"
+  },
+  "buy_and_hold": {
+   "from": "2016-01-04",
+   "to": "2026-12-03",
+   "bars": 2745,
+   "total_return": -0.0056,
+   "cagr": -0.0005,
+   "sharpe": 0.139,
+   "max_dd": -0.4703,
+   "exposure": 1.0,
+   "trades": 1
+  },
+  "flat": {
+   "from": "2016-01-04",
+   "to": "2026-12-03",
+   "bars": 2745,
+   "total_return": 0.0,
+   "cagr": 0.0,
+   "sharpe": 0.0,
+   "max_dd": 0.0,
+   "exposure": 0.0,
+   "trades": 0
+  },
+  "momentum_20d": {
+   "from": "2016-01-04",
+   "to": "2026-12-03",
+   "bars": 2745,
+   "total_return": -0.5701,
+   "cagr": -0.0746,
+   "sharpe": -0.138,
+   "max_dd": -0.7008,
+   "exposure": 1.0,
+   "trades": 305
+  },
+  "development_2001_2015": {
+   "from": "2000-08-31",
+   "to": "2015-12-31",
+   "bars": 3843,
+   "total_return": -0.1861,
+   "cagr": -0.0134,
+   "sharpe": 0.025,
+   "max_dd": -0.5467,
+   "exposure": 0.324,
+   "trades": 34
+  }
+ },
+ "E3_dollar_real_yield": {
+  "gold": {
+   "strategy": {
+    "from": "2016-01-04",
+    "to": "2026-12-03",
+    "bars": 2745,
+    "total_return": -0.1762,
+    "cagr": -0.0176,
+    "sharpe": -0.036,
+    "max_dd": -0.4987,
+    "exposure": 0.771,
+    "trades": 509,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.642,
+     0.009
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2016-01-05",
+     "to": "2026-12-03",
+     "bars": 2744,
+     "total_return": 2.4911,
+     "cagr": 0.1217,
+     "sharpe": 0.746,
+     "max_dd": -0.3428,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2016-01-04",
+     "to": "2026-12-03",
+     "bars": 2745,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_20d": {
+     "from": "2016-01-04",
+     "to": "2026-12-03",
+     "bars": 2745,
+     "total_return": -0.6048,
+     "cagr": -0.0817,
+     "sharpe": -0.399,
+     "max_dd": -0.7495,
+     "exposure": 1.0,
+     "trades": 304
+    }
+   }
+  },
+  "silver": {
+   "strategy": {
+    "from": "2016-01-04",
+    "to": "2026-12-03",
+    "bars": 2745,
+    "total_return": 0.2158,
+    "cagr": 0.0181,
+    "sharpe": 0.215,
+    "max_dd": -0.6536,
+    "exposure": 0.771,
+    "trades": 509,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.112,
+     0.464
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2016-01-05",
+     "to": "2026-12-03",
+     "bars": 2744,
+     "total_return": 2.3086,
+     "cagr": 0.1161,
+     "sharpe": 0.498,
+     "max_dd": -0.6574,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2016-01-04",
+     "to": "2026-12-03",
+     "bars": 2745,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_20d": {
+     "from": "2016-01-04",
+     "to": "2026-12-03",
+     "bars": 2745,
+     "total_return": -0.7935,
+     "cagr": -0.1348,
+     "sharpe": -0.253,
+     "max_dd": -0.888,
+     "exposure": 1.0,
+     "trades": 299
+    }
+   }
+  }
+ },
+ "E5_ai_forecast": {
+  "folds": [
+   {
+    "test_year": 2016,
+    "train_rows": 7282,
+    "train_end": "2015-12-24",
+    "test_rows": 500
+   },
+   {
+    "test_year": 2017,
+    "train_rows": 7782,
+    "train_end": "2016-12-23",
+    "test_rows": 502
+   },
+   {
+    "test_year": 2018,
+    "train_rows": 8284,
+    "train_end": "2017-12-22",
+    "test_rows": 500
+   },
+   {
+    "test_year": 2019,
+    "train_rows": 8784,
+    "train_end": "2018-12-24",
+    "test_rows": 504
+   },
+   {
+    "test_year": 2020,
+    "train_rows": 9288,
+    "train_end": "2019-12-24",
+    "test_rows": 506
+   },
+   {
+    "test_year": 2021,
+    "train_rows": 9794,
+    "train_end": "2020-12-24",
+    "test_rows": 504
+   },
+   {
+    "test_year": 2022,
+    "train_rows": 10296,
+    "train_end": "2021-12-23",
+    "test_rows": 502
+   },
+   {
+    "test_year": 2023,
+    "train_rows": 10800,
+    "train_end": "2022-12-23",
+    "test_rows": 500
+   },
+   {
+    "test_year": 2024,
+    "train_rows": 11300,
+    "train_end": "2023-12-22",
+    "test_rows": 504
+   },
+   {
+    "test_year": 2025,
+    "train_rows": 11804,
+    "train_end": "2024-12-24",
+    "test_rows": 504
+   },
+   {
+    "test_year": 2026,
+    "train_rows": 12308,
+    "train_end": "2025-12-24",
+    "test_rows": 466
+   }
+  ],
+  "classification_test": {
+   "rows": 5482,
+   "auc_lgbm": 0.5124,
+   "hit_lgbm": 0.5212,
+   "auc_chronos": 0.503,
+   "hit_chronos": 0.5294,
+   "base_rate_up": 0.5471
+  },
+  "gold": {
+   "strategy": {
+    "from": "2016-01-04",
+    "to": "2026-12-03",
+    "bars": 2745,
+    "total_return": -0.0627,
+    "cagr": -0.0059,
+    "sharpe": 0.01,
+    "max_dd": -0.3292,
+    "exposure": 0.447,
+    "trades": 808,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.304,
+     -0.183
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2016-01-05",
+     "to": "2026-12-03",
+     "bars": 2744,
+     "total_return": 2.4911,
+     "cagr": 0.1217,
+     "sharpe": 0.746,
+     "max_dd": -0.3428,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2016-01-04",
+     "to": "2026-12-03",
+     "bars": 2745,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_20d": {
+     "from": "2016-01-04",
+     "to": "2026-12-03",
+     "bars": 2745,
+     "total_return": -0.6048,
+     "cagr": -0.0817,
+     "sharpe": -0.399,
+     "max_dd": -0.7495,
+     "exposure": 1.0,
+     "trades": 304
+    }
+   },
+   "ablation_lgbm_only": {
+    "from": "2016-01-04",
+    "to": "2026-12-03",
+    "bars": 2745,
+    "total_return": -0.3835,
+    "cagr": -0.0434,
+    "sharpe": -0.166,
+    "max_dd": -0.5034,
+    "exposure": 1.0,
+    "trades": 593,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.619,
+     -0.241
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "ablation_chronos_only": {
+    "from": "2016-01-04",
+    "to": "2026-12-03",
+    "bars": 2745,
+    "total_return": 0.8657,
+    "cagr": 0.0589,
+    "sharpe": 0.416,
+    "max_dd": -0.2845,
+    "exposure": 1.0,
+    "trades": 285,
+    "sharpe_diff_vs_hold_ci95": [
+     -0.756,
+     0.082
+    ],
+    "verdict": "does not beat baselines"
+   }
+  },
+  "silver": {
+   "strategy": {
+    "from": "2016-01-04",
+    "to": "2026-12-03",
+    "bars": 2745,
+    "total_return": -0.3225,
+    "cagr": -0.0351,
+    "sharpe": -0.082,
+    "max_dd": -0.6006,
+    "exposure": 0.422,
+    "trades": 774,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.223,
+     0.028
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2016-01-05",
+     "to": "2026-12-03",
+     "bars": 2744,
+     "total_return": 2.3086,
+     "cagr": 0.1161,
+     "sharpe": 0.498,
+     "max_dd": -0.6574,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2016-01-04",
+     "to": "2026-12-03",
+     "bars": 2745,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_20d": {
+     "from": "2016-01-04",
+     "to": "2026-12-03",
+     "bars": 2745,
+     "total_return": -0.7935,
+     "cagr": -0.1348,
+     "sharpe": -0.253,
+     "max_dd": -0.888,
+     "exposure": 1.0,
+     "trades": 299
+    }
+   },
+   "ablation_lgbm_only": {
+    "from": "2016-01-04",
+    "to": "2026-12-03",
+    "bars": 2745,
+    "total_return": -0.7747,
+    "cagr": -0.1279,
+    "sharpe": -0.236,
+    "max_dd": -0.8977,
+    "exposure": 1.0,
+    "trades": 663,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.564,
+     0.03
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "ablation_chronos_only": {
+    "from": "2016-01-04",
+    "to": "2026-12-03",
+    "bars": 2745,
+    "total_return": -0.4202,
+    "cagr": -0.0488,
+    "sharpe": 0.027,
+    "max_dd": -0.7772,
+    "exposure": 1.0,
+    "trades": 317,
+    "sharpe_diff_vs_hold_ci95": [
+     -0.993,
+     0.093
+    ],
+    "verdict": "does not beat baselines"
+   }
+  }
+ },
+ "E2_funding_carry": {
+  "gold": {
+   "strategy": {
+    "from": "2026-01-16",
+    "to": "2026-12-04",
+    "bars": 323,
+    "total_return": -0.0651,
+    "cagr": -0.0732,
+    "sharpe": -0.26,
+    "max_dd": -0.26,
+    "exposure": 0.297,
+    "trades": 112,
+    "sharpe_diff_vs_hold_ci95": [
+     -2.645,
+     3.514
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2026-01-17",
+     "to": "2026-12-04",
+     "bars": 322,
+     "total_return": -0.232,
+     "cagr": -0.2586,
+     "sharpe": -0.799,
+     "max_dd": -0.3965,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2026-01-16",
+     "to": "2026-12-04",
+     "bars": 323,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_20d": {
+     "from": "2026-01-16",
+     "to": "2026-12-04",
+     "bars": 323,
+     "total_return": 0.2858,
+     "cagr": 0.3286,
+     "sharpe": 1.067,
+     "max_dd": -0.152,
+     "exposure": 1.0,
+     "trades": 30
+    }
+   },
+   "share_of_days_trading": 0.296,
+   "mean_funding_annualised": 0.077,
+   "note": "short sample (about one year); funding charged"
+  },
+  "silver": {
+   "strategy": {
+    "from": "2026-01-20",
+    "to": "2026-12-04",
+    "bars": 319,
+    "total_return": 0.44,
+    "cagr": 0.5177,
+    "sharpe": 1.024,
+    "max_dd": -0.3276,
+    "exposure": 0.37,
+    "trades": 116,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.062,
+     4.695
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2026-01-21",
+     "to": "2026-12-04",
+     "bars": 318,
+     "total_return": -0.5519,
+     "cagr": -0.602,
+     "sharpe": -0.973,
+     "max_dd": -0.6778,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2026-01-20",
+     "to": "2026-12-04",
+     "bars": 319,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_20d": {
+     "from": "2026-01-20",
+     "to": "2026-12-04",
+     "bars": 319,
+     "total_return": -0.0015,
+     "cagr": -0.0017,
+     "sharpe": 0.349,
+     "max_dd": -0.4754,
+     "exposure": 1.0,
+     "trades": 26
+    }
+   },
+   "share_of_days_trading": 0.369,
+   "mean_funding_annualised": 0.0902,
+   "note": "short sample (about one year); funding charged"
+  }
+ },
+ "E5_ai_forecast_hl": {
+  "gold": {
+   "strategy": {
+    "from": "2026-01-16",
+    "to": "2026-12-04",
+    "bars": 323,
+    "total_return": -0.0936,
+    "cagr": -0.1051,
+    "sharpe": -0.679,
+    "max_dd": -0.1818,
+    "exposure": 0.31,
+    "trades": 70,
+    "sharpe_diff_vs_hold_ci95": [
+     -2.252,
+     2.517
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2026-01-17",
+     "to": "2026-12-04",
+     "bars": 322,
+     "total_return": -0.232,
+     "cagr": -0.2586,
+     "sharpe": -0.799,
+     "max_dd": -0.3965,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2026-01-16",
+     "to": "2026-12-04",
+     "bars": 323,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_20d": {
+     "from": "2026-01-16",
+     "to": "2026-12-04",
+     "bars": 323,
+     "total_return": 0.2858,
+     "cagr": 0.3286,
+     "sharpe": 1.067,
+     "max_dd": -0.152,
+     "exposure": 1.0,
+     "trades": 30
+    }
+   },
+   "note": "model fitted on Yahoo history only; applied to Hyperliquid closes; short sample"
+  },
+  "silver": {
+   "strategy": {
+    "from": "2026-01-20",
+    "to": "2026-12-04",
+    "bars": 319,
+    "total_return": -0.0401,
+    "cagr": -0.0457,
+    "sharpe": -0.092,
+    "max_dd": -0.1649,
+    "exposure": 0.163,
+    "trades": 45,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.275,
+     3.016
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2026-01-21",
+     "to": "2026-12-04",
+     "bars": 318,
+     "total_return": -0.5519,
+     "cagr": -0.602,
+     "sharpe": -0.973,
+     "max_dd": -0.6778,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2026-01-20",
+     "to": "2026-12-04",
+     "bars": 319,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_20d": {
+     "from": "2026-01-20",
+     "to": "2026-12-04",
+     "bars": 319,
+     "total_return": -0.0015,
+     "cagr": -0.0017,
+     "sharpe": 0.349,
+     "max_dd": -0.4754,
+     "exposure": 1.0,
+     "trades": 26
+    }
+   },
+   "note": "model fitted on Yahoo history only; applied to Hyperliquid closes; short sample"
+  }
+ },
+ "E4_session": {
+  "yahoo_gold": {
+   "strategy": {
+    "from": "2024-10-01",
+    "to": "2026-12-04",
+    "bars": 666,
+    "total_return": -0.6466,
+    "cagr": -0.3253,
+    "sharpe": -1.993,
+    "max_dd": -0.655,
+    "exposure_hours": 0.53,
+    "gross_total_return_before_costs": 0.4267,
+    "position_changes": 1269,
+    "sharpe_diff_vs_hold_ci95": [
+     -4.594,
+     -1.478
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2024-10-01",
+     "to": "2026-12-04",
+     "bars": 666,
+     "total_return": 0.4325,
+     "cagr": 0.1457,
+     "sharpe": 0.698,
+     "max_dd": -0.3596
+    },
+    "flat": {
+     "total_return": 0.0,
+     "sharpe": 0.0
+    }
+   },
+   "last_month_sides": [
+    {
+     "month": "2026-12",
+     "session": "asia",
+     "t": 0.94,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "london",
+     "t": 1.26,
+     "side": 1.0
+    },
+    {
+     "month": "2026-12",
+     "session": "new_york",
+     "t": -0.73,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "late",
+     "t": 2.69,
+     "side": 1.0
+    }
+   ],
+   "mean_hourly_return_bp_by_session_full_span": {
+    "asia": 0.43,
+    "london": 0.672,
+    "new_york": -0.303,
+    "late": 2.009
+   }
+  },
+  "yahoo_silver": {
+   "strategy": {
+    "from": "2024-10-01",
+    "to": "2026-12-04",
+    "bars": 666,
+    "total_return": -0.4651,
+    "cagr": -0.2108,
+    "sharpe": -0.499,
+    "max_dd": -0.4776,
+    "exposure_hours": 0.228,
+    "gross_total_return_before_costs": -0.3382,
+    "position_changes": 735,
+    "sharpe_diff_vs_hold_ci95": [
+     -2.314,
+     -0.236
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2024-10-01",
+     "to": "2026-12-04",
+     "bars": 666,
+     "total_return": 0.4708,
+     "cagr": 0.1572,
+     "sharpe": 0.559,
+     "max_dd": -0.6544
+    },
+    "flat": {
+     "total_return": 0.0,
+     "sharpe": 0.0
+    }
+   },
+   "last_month_sides": [
+    {
+     "month": "2026-12",
+     "session": "asia",
+     "t": 0.78,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "london",
+     "t": 0.49,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "new_york",
+     "t": -0.34,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "late",
+     "t": 1.7,
+     "side": 1.0
+    }
+   ],
+   "mean_hourly_return_bp_by_session_full_span": {
+    "asia": 0.808,
+    "london": 0.52,
+    "new_york": -0.254,
+    "late": 2.409
+   }
+  },
+  "hl_gold": {
+   "strategy": {
+    "from": "2026-08-01",
+    "to": "2026-12-06",
+    "bars": 128,
+    "total_return": -0.0892,
+    "cagr": -0.2339,
+    "sharpe": -2.025,
+    "max_dd": -0.1087,
+    "exposure_hours": 0.163,
+    "gross_total_return_before_costs": 0.0532,
+    "position_changes": 132,
+    "sharpe_diff_vs_hold_ci95": [
+     -8.253,
+     5.49
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2026-08-01",
+     "to": "2026-12-06",
+     "bars": 128,
+     "total_return": -0.0657,
+     "cagr": -0.1762,
+     "sharpe": -0.606,
+     "max_dd": -0.2437
+    },
+    "flat": {
+     "total_return": 0.0,
+     "sharpe": 0.0
+    }
+   },
+   "last_month_sides": [
+    {
+     "month": "2026-12",
+     "session": "asia",
+     "t": -0.62,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "london",
+     "t": -0.2,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "new_york",
+     "t": -2.01,
+     "side": -1.0
+    },
+    {
+     "month": "2026-12",
+     "session": "late",
+     "t": 0.98,
+     "side": 0.0
+    }
+   ],
+   "mean_hourly_return_bp_by_session_full_span": {
+    "asia": -0.42,
+    "london": 0.13,
+    "new_york": -1.169,
+    "late": 0.471
+   },
+   "note": "short sample; funding not charged on hourly session trades"
+  },
+  "hl_silver": {
+   "strategy": {
+    "from": "2026-08-01",
+    "to": "2026-12-06",
+    "bars": 128,
+    "total_return": -0.0396,
+    "cagr": -0.1088,
+    "sharpe": -0.127,
+    "max_dd": -0.1553,
+    "exposure_hours": 0.597,
+    "gross_total_return_before_costs": 0.153,
+    "position_changes": 443,
+    "sharpe_diff_vs_hold_ci95": [
+     -6.118,
+     7.358
+    ],
+    "verdict": "does not beat baselines"
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2026-08-01",
+     "to": "2026-12-06",
+     "bars": 128,
+     "total_return": -0.2013,
+     "cagr": -0.4732,
+     "sharpe": -1.233,
+     "max_dd": -0.4124
+    },
+    "flat": {
+     "total_return": 0.0,
+     "sharpe": 0.0
+    }
+   },
+   "last_month_sides": [
+    {
+     "month": "2026-12",
+     "session": "asia",
+     "t": -0.85,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "london",
+     "t": -0.74,
+     "side": 0.0
+    },
+    {
+     "month": "2026-12",
+     "session": "new_york",
+     "t": -2.43,
+     "side": -1.0
+    },
+    {
+     "month": "2026-12",
+     "session": "late",
+     "t": 1.84,
+     "side": 1.0
+    }
+   ],
+   "mean_hourly_return_bp_by_session_full_span": {
+    "asia": -1.011,
+    "london": -0.742,
+    "new_york": -2.762,
+    "late": 2.069
+   },
+   "note": "short sample; funding not charged on hourly session trades"
+  }
+ }
+}

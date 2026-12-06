@@ -2,6 +2,7 @@ import { usd, px, pct, num, p2, cls, when, ago, esc, short, day, tzLabel } from 
 import { lineChart, gauge } from "./charts.js";
 import { initFlows } from "./flows.js";
 import { initBacktest } from "./backtest.js";
+import { initResearch } from "./research.js";
 import { initV2, redrawV2 } from "./v2.js";
 
 const METALS = ["gold", "silver"];
@@ -145,21 +146,6 @@ export function emptyState(text) {
   return `<div class="empty-state"><svg class="mascot-mini v-NEUTRAL" viewBox="0 0 160 160" aria-hidden="true">${body}</svg><span>${esc(text)}</span></div>`;
 }
 
-function changes(d) {
-  let h = "";
-  for (const k of METALS) {
-    const c = d.metals[k].changes || {};
-    h += `<h3 class="ptitle" style="font-size:19px;margin-top:6px">${esc(d.metals[k].label)}</h3>`;
-    if (!c.available) { h += emptyState(c.reason || "Building history."); continue; }
-    if (!c.items.length) { h += emptyState("Nobody touched their bags. Diamond hands or asleep."); continue; }
-    const ct = c.counts;
-    h += `<p class="psub">Since ${when(Date.parse(c.since_utc))}: ${ct.opened} opened, ${ct.closed} closed, ${ct.flipped} flipped, ${ct.added} added, ${ct.trimmed} trimmed.</p>`;
-    h += `<div class="table-wrap"><table class="data compact"><tr><th>Wallet</th><th>What</th><th class="num">Change</th><th>Now</th></tr>` +
-      c.items.slice(0, 6).map(i => `<tr><td class="addr">${short(i.address)}</td><td>${i.kind}</td><td class="num ${cls(i.delta_usd)}">${usd(i.delta_usd)}</td><td><span class="tag ${i.side_now}">${i.side_now}</span></td></tr>`).join("") + `</table></div>`;
-  }
-  document.getElementById("changes").innerHTML = h;
-}
-
 function risk(d) {
   document.getElementById("risk").innerHTML = `<div class="table-wrap"><table class="data"><tr><th>Reading</th>${METALS.map(k => `<th class="num">${esc(d.metals[k].label)}</th>`).join("")}</tr>` +
     [["Median leverage", r => r.median_leverage ? num(r.median_leverage, 0) + "×" : "–"],
@@ -176,7 +162,7 @@ function stamp(d) {
 }
 
 // Tabs with hash routing.
-const TABS = ["signal", "flows", "backtest"];
+const TABS = ["signal", "flows", "backtest", "research"];
 const inited = {};
 function show(id) {
   if (!TABS.includes(id)) id = "signal";
@@ -187,6 +173,7 @@ function show(id) {
   }
   if (id === "flows" && state.data && !inited.flows) { inited.flows = true; initFlows(state.data); }
   if (id === "backtest" && !inited.backtest) { inited.backtest = true; initBacktest(); }
+  if (id === "research" && !inited.research) { inited.research = true; initResearch(); }
   if (id === "signal") requestAnimationFrame(() => { drawGauges(); drawCharts(); if (state.data) redrawV2(state.data); });
   window.dispatchEvent(new Event("tabshown"));
 }
@@ -214,7 +201,7 @@ async function main() {
       setMascot(k, m.verdict);
       posTable(m, "pos-" + k);
     }
-    stamp(d); marketTable(d); changes(d); risk(d);
+    stamp(d); marketTable(d); risk(d);
     initV2(d);
   } catch (e) {
     document.getElementById("stamp").textContent = "Could not load the latest snapshot. The furnace is cold; try again in a minute.";

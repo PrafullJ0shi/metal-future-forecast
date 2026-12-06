@@ -147,6 +147,7 @@
     <a role="tab" href="#signal" id="tab-signal" aria-controls="panel-signal">Signal</a>
     <a role="tab" href="#flows" id="tab-flows" aria-controls="panel-flows">Flows</a>
     <a role="tab" href="#backtest" id="tab-backtest" aria-controls="panel-backtest">Backtest</a>
+    <a role="tab" href="#research" id="tab-research" aria-controls="panel-research">Research</a>
   </nav>
 </header>
 
@@ -170,16 +171,6 @@
       <article class="blob plate" id="split-silver"><p class="loading">Counting silver longs and shorts&hellip;</p></article>
     </div>
 
-    <article class="blob plate wide scalp" id="scalp">
-      <h2 class="ptitle">Scalp corner</h2>
-      <p class="ribbon">Short-term lean &middot; not advice &middot; not the main signal</p>
-      <p class="psub">A rule-of-thumb read of the last hour only: what the top wallets just did, how price moved, and how crowded funding is. The verdict above is the real signal and this never changes it. It is not backtested here and no hit rate is claimed.</p>
-      <div class="scalp-grid">
-        <div class="scalp-card" id="scalp-gold"><p class="loading">Warming the scalp corner&hellip;</p></div>
-        <div class="scalp-card" id="scalp-silver"><p class="loading">Warming the scalp corner&hellip;</p></div>
-      </div>
-      <div id="scalp-bt"></div>
-    </article>
 
     <div class="row two">
       <article class="blob plate">
@@ -208,18 +199,11 @@
       <article class="blob plate"><h2 class="ptitle">Biggest bags: silver</h2><p class="psub">The ten largest silver positions in the top cohort.</p><div class="table-wrap"><table class="data compact" id="pos-silver"></table></div></article>
     </div>
 
-    <div class="row two">
-      <article class="blob plate"><h2 class="ptitle">Who moved since the last sweep</h2><p class="psub">Opened, closed, flipped, added or trimmed by at least $1,000.</p><div id="changes"></div></article>
-      <article class="blob plate"><h2 class="ptitle">Degen meter</h2><p class="psub">Leverage and distance to liquidation of the cohort's open metal positions.</p><div id="risk"></div></article>
-    </div>
+    <article class="blob plate wide"><h2 class="ptitle">Degen meter</h2><p class="psub">Leverage and distance to liquidation of the cohort's open metal positions.</p><div id="risk"></div></article>
 
     <article class="blob plate wide" id="alerts">
       <h2 class="ptitle">Flip alerts (opt-in)</h2>
-      <p class="psub">A flip is a verdict change. It only pings when the 95% interval also clears 0.50, so wobble around the line stays quiet. This site is static, so there is no server to push from. Two free ways in:</p>
-      <ul class="alert-ways">
-        <li><b>Atom feeds.</b> Add one to any feed reader and it works with this page closed.</li>
-        <li><b>Browser pings.</b> Switch them on below. They check every 5 minutes and only work while this page is open in a tab. Nothing is sent anywhere, and your choice stays in this browser.</li>
-      </ul>
+      <p class="psub">A flip is a verdict change that also clears 0.50 on the 95% interval, so wobble stays quiet. Use an Atom feed (works with this page closed) or browser pings (only while this tab is open; nothing leaves your browser).</p>
       <div id="alert-feeds" class="feedlinks"></div>
       <div id="alert-controls" class="alert-controls"></div>
       <h3 class="ptitle sub">Recent flips</h3>
@@ -310,6 +294,11 @@
       <div class="table-wrap"><table class="data compact" id="bt-inputs"></table></div>
     </article>
     <article class="blob plate wide explain" id="bt-verdict"></article>
+  </section>
+
+  <!-- RESEARCH (v3) -->
+  <section id="panel-research" class="tabpanel" role="tabpanel" aria-labelledby="tab-research" hidden>
+    <div id="research-body"><p class="loading">Opening the lab notebook&hellip;</p></div>
   </section>
 </main>
 

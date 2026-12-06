@@ -1,0 +1,205 @@
+{
+ "note": "Hyperliquid daily, Dec 2025 to 25 Nov 2026; funding charged; short sample, descriptive only",
+ "gold": {
+  "ai_filtered_old": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": 0.0428,
+   "cagr": 0.0501,
+   "sharpe": 0.548,
+   "max_dd": -0.0704,
+   "exposure": 0.16,
+   "trades": 24
+  },
+  "momentum_filtered_old": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": 0.1407,
+   "cagr": 0.1659,
+   "sharpe": 1.148,
+   "max_dd": -0.0627,
+   "exposure": 0.355,
+   "trades": 29
+  },
+  "herd_alone_old": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": 0.1443,
+   "cagr": 0.1702,
+   "sharpe": 0.699,
+   "max_dd": -0.1806,
+   "exposure": 0.751,
+   "trades": 37
+  },
+  "ai_filtered_clean": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": 0.0224,
+   "cagr": 0.0262,
+   "sharpe": 0.383,
+   "max_dd": -0.0604,
+   "exposure": 0.102,
+   "trades": 14
+  },
+  "momentum_filtered_clean": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": 0.2197,
+   "cagr": 0.2606,
+   "sharpe": 1.286,
+   "max_dd": -0.1069,
+   "exposure": 0.597,
+   "trades": 37
+  },
+  "herd_alone_clean": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": -0.0313,
+   "cagr": -0.0364,
+   "sharpe": 0.033,
+   "max_dd": -0.3136,
+   "exposure": 0.968,
+   "trades": 12
+  },
+  "ai_unfiltered": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": -0.0936,
+   "cagr": -0.1083,
+   "sharpe": -0.69,
+   "max_dd": -0.1818,
+   "exposure": 0.319,
+   "trades": 70
+  },
+  "momentum_unfiltered": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": 0.3695,
+   "cagr": 0.4429,
+   "sharpe": 1.33,
+   "max_dd": -0.152,
+   "exposure": 1.0,
+   "trades": 30
+  },
+  "buy_and_hold_unfiltered": {
+   "from": "2026-01-16",
+   "to": "2026-11-24",
+   "bars": 313,
+   "total_return": -0.2789,
+   "cagr": -0.3171,
+   "sharpe": -1.061,
+   "max_dd": -0.3965,
+   "exposure": 1.0,
+   "trades": 1
+  }
+ },
+ "silver": {
+  "ai_filtered_old": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": 0.1643,
+   "cagr": 0.1968,
+   "sharpe": 1.532,
+   "max_dd": -0.0399,
+   "exposure": 0.042,
+   "trades": 16
+  },
+  "momentum_filtered_old": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": -0.0339,
+   "cagr": -0.0399,
+   "sharpe": 0.138,
+   "max_dd": -0.3423,
+   "exposure": 0.392,
+   "trades": 34
+  },
+  "herd_alone_old": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": -0.0433,
+   "cagr": -0.0509,
+   "sharpe": 0.22,
+   "max_dd": -0.3859,
+   "exposure": 0.725,
+   "trades": 26
+  },
+  "ai_filtered_clean": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": -0.0568,
+   "cagr": -0.0667,
+   "sharpe": -0.374,
+   "max_dd": -0.1649,
+   "exposure": 0.084,
+   "trades": 16
+  },
+  "momentum_filtered_clean": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": 0.509,
+   "cagr": 0.6259,
+   "sharpe": 1.208,
+   "max_dd": -0.2531,
+   "exposure": 0.579,
+   "trades": 43
+  },
+  "herd_alone_clean": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": 0.4014,
+   "cagr": 0.4898,
+   "sharpe": 0.914,
+   "max_dd": -0.3275,
+   "exposure": 0.961,
+   "trades": 25
+  },
+  "ai_unfiltered": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": -0.0401,
+   "cagr": -0.0472,
+   "sharpe": -0.094,
+   "max_dd": -0.1649,
+   "exposure": 0.168,
+   "trades": 45
+  },
+  "momentum_unfiltered": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": 0.1277,
+   "cagr": 0.1526,
+   "sharpe": 0.559,
+   "max_dd": -0.4754,
+   "exposure": 1.0,
+   "trades": 26
+  },
+  "buy_and_hold_unfiltered": {
+   "from": "2026-01-20",
+   "to": "2026-11-24",
+   "bars": 309,
+   "total_return": -0.5961,
+   "cagr": -0.6573,
+   "sharpe": -1.178,
+   "max_dd": -0.6778,
+   "exposure": 1.0,
+   "trades": 1
+  }
+ }
+}

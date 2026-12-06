@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://prafullj0shi.github.io/metal-future-forecast/"><img alt="Live site" src="https://img.shields.io/badge/live-site-F5B700?style=for-the-badge&labelColor=140D08"></a>
   <a href="#markets"><img alt="Markets: xyz:GOLD and xyz:SILVER" src="https://img.shields.io/badge/markets-xyz%3AGOLD%20%C2%B7%20xyz%3ASILVER-C0C6CC?style=for-the-badge&labelColor=140D08"></a>
-  <a href="research/backtest"><img alt="Backtest since listing" src="https://img.shields.io/badge/backtest-since%20listing-F5B700?style=for-the-badge&labelColor=140D08"></a>
-  <a href="requirements.txt"><img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-C0C6CC?style=for-the-badge&labelColor=140D08"></a>
+  <a href="research/PREREGISTRATION.md"><img alt="v3 research: preregistered, no edge after costs" src="https://img.shields.io/badge/v3%20research-preregistered%20%C2%B7%20no%20edge%20after%20costs-C0C6CC?style=for-the-badge&labelColor=140D08"></a>
+  <a href="#wallet-audit"><img alt="Wallet audit: market makers and bots removed" src="https://img.shields.io/badge/wallets-MM%20%26%20bots%20removed-C0C6CC?style=for-the-badge&labelColor=140D08"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-C8901A?style=for-the-badge&labelColor=140D08"></a>
 </p>
 
@@ -21,6 +21,7 @@
   <a href="https://prafullj0shi.github.io/metal-future-forecast/"><b>Open the live site</b></a> ·
   <a href="#how-the-call-gets-made">Formula</a> ·
   <a href="#backtest">Backtest</a> ·
+  <a href="#research-v3">Research v3</a> ·
   <a href="#pipeline">Pipeline</a> ·
   <a href="docs/ROADMAP.md">v2 roadmap</a>
 </p>
@@ -32,7 +33,7 @@
 </picture>
 
 <p align="center">
-  <img src="docs/preview.gif" alt="Animated preview of the site: the dripping molten wordmark, the gold and silver blob mascots, the Signal tab with both verdicts, the Flows tab and the Backtest tab." width="100%">
+  <img src="docs/screenshot-desktop.png" alt="The site's Signal tab: the dripping molten wordmark, the gold and silver blob mascots and both verdicts with their intervals." width="100%">
 </p>
 
 ## What it is
@@ -42,6 +43,7 @@ A sibling of [hyperliquid-btc-signal](https://github.com/PrafullJ0shi/hyperliqui
 - **Signal.** Gold and silver side by side: LONG, SHORT or NEUTRAL, the weighted P(long), a 95% bootstrap interval, the biggest bags, recent position changes, a degen meter and the market tape (mark, funding, open interest, EMAs, regime).
 - **Flows.** Who opened, added, closed or trimmed in the last 1h to 1w, the top 500 against the ngmi 500 (the month's biggest losers), a whale tape, and liquidations seen in tracked fills.
 - **Backtest.** The same call rebuilt from each wallet's position history back to the listing of both markets, with baselines, regimes, a threshold grid and an honest verdict.
+- **Research (v3).** Preregistered tests of four edge ideas and a Chronos-Bolt + LightGBM forecast on 26 years of gold and silver futures, his recovery rules in `backtesting.py`, and the wallet audit. Short answer: nothing beat the baselines after costs.
 
 The voice on the site is cheeky (gold is cooking, silver got rekt, touch grass). The numbers are not: every chart and table keeps plain labels.
 
@@ -63,7 +65,7 @@ Hyperliquid's validator dex has no gold or silver perpetual, and the GOLD and SI
 <a id="how-the-call-gets-made"></a>
 ## How the call gets made
 
-1. **Cohort.** Pull the public leaderboard, keep wallets with equity of at least USD 10k, positive month PnL and turnover of at most 100x, re-rank the best 700 on `portfolio.perpMonth`, keep the top 500.
+1. **Cohort.** Pull the public leaderboard, keep wallets with equity of at least USD 10k, positive month PnL and turnover of at most 100x, drop every wallet the [wallet audit](#wallet-audit) flagged as a market maker, bot or hedger, re-rank the best 700 on `portfolio.perpMonth`, keep the top 500, then add the audit's verified gold/silver traders (same equity floor and green month).
 2. **Positions.** Read each wallet's `clearinghouseState` on the validator dex and on `xyz`; note its signed `xyz:GOLD` and `xyz:SILVER` size.
 3. **Weights.** Each holder of a metal gets
 
@@ -159,6 +161,136 @@ Gold, hourly bars: average net per trade is negative at 1h, 4h, 12h, 1d; positiv
 <p align="center"><img src="research/backtest/figures/equity_gold.png" alt="Gold: equity curves of the signal, buy and hold, always short, long-only, short-only and fade since listing" width="49%"> <img src="research/backtest/figures/equity_silver.png" alt="Silver: equity curves of the signal and baselines since listing" width="49%"></p>
 <!-- /BT -->
 
+<a id="research-v3"></a>
+## Research v3: preregistered edges, AI forecast, recovery rules
+
+> Paper / untested, not financial advice; read-only public data.
+
+<!-- v3:headline -->
+**No edge beat the baselines after costs.** 13 preregistered tests across four edge ideas and an AI forecast, on 26 years of Yahoo futures history and about a year of Hyperliquid data. None cleared the pass bar. Gold and silver mostly went up over the test span, and buy-and-hold was the number to beat.
+<!-- /v3:headline -->
+
+Everything below was fixed in [research/PREREGISTRATION.md](research/PREREGISTRATION.md) and committed (`85947be`) before any result was computed. Costs per side are the Hyperliquid taker fee plus 2 bp slippage (gold 11 bp, silver 2.9 bp). An edge **beats the baselines** only if its net Sharpe is above buy-and-hold, flat and 20-day momentum, its return is above buy-and-hold, and the 95% block-bootstrap interval of its Sharpe gap over buy-and-hold sits above zero.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/research-pipeline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/research-pipeline-light.svg">
+  <img src="docs/research-pipeline-light.svg" alt="How every edge was tested: public data, preregistered rules, walk-forward signals, fees and slippage, then a verdict against buy-and-hold, flat and momentum." width="100%">
+</picture>
+
+**Edges against the baselines (test period, after costs)**
+
+<!-- v3:edges -->
+| Edge | Market | Test span | Net return | Sharpe | Buy & hold | Best baseline Sharpe | Sharpe gap vs hold, 95% CI | Verdict |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| E1 Gold/silver ratio mean-reversion | SI=F / GC=F pair | 2016-01-04 to 2026-12-03 | -24.1% | -0.01 | -0.6% | 0.14 (hold) | -0.94 to 0.57 | does not beat |
+| E2 Funding carry | xyz:GOLD (Hyperliquid) | 2026-01-16 to 2026-12-04 | -6.5% | -0.26 | -23.2% | 1.07 (momentum) | -2.65 to 3.51 | does not beat |
+| E2 Funding carry | xyz:SILVER (Hyperliquid) | 2026-01-20 to 2026-12-04 | +44.0% | 1.02 | -55.2% | 0.35 (momentum) | -1.06 to 4.70 | does not beat |
+| E3 Dollar / real-yield proxy | GC=F | 2016-01-04 to 2026-12-03 | -17.6% | -0.04 | +249.1% | 0.75 (hold) | -1.64 to 0.01 | does not beat |
+| E3 Dollar / real-yield proxy | SI=F | 2016-01-04 to 2026-12-03 | +21.6% | 0.21 | +230.9% | 0.50 (hold) | -1.11 to 0.46 | does not beat |
+| E4 Session effect | GC=F hourly | 2024-10-01 to 2026-12-04 | -64.7% | -1.99 | +43.2% | 0.70 (hold) | -4.59 to -1.48 | does not beat |
+| E4 Session effect | SI=F hourly | 2024-10-01 to 2026-12-04 | -46.5% | -0.50 | +47.1% | 0.56 (hold) | -2.31 to -0.24 | does not beat |
+| E4 Session effect | xyz:GOLD hourly | 2026-08-01 to 2026-12-06 | -8.9% | -2.02 | -6.6% | 0.00 (flat) | -8.25 to 5.49 | does not beat |
+| E4 Session effect | xyz:SILVER hourly | 2026-08-01 to 2026-12-06 | -4.0% | -0.13 | -20.1% | 0.00 (flat) | -6.12 to 7.36 | does not beat |
+| E5 Chronos-Bolt + LightGBM | GC=F | 2016-01-04 to 2026-12-03 | -6.3% | 0.01 | +249.1% | 0.75 (hold) | -1.30 to -0.18 | does not beat |
+| E5 Chronos-Bolt + LightGBM | SI=F | 2016-01-04 to 2026-12-03 | -32.2% | -0.08 | +230.9% | 0.50 (hold) | -1.22 to 0.03 | does not beat |
+| E5 on Hyperliquid closes | xyz:GOLD | 2026-01-16 to 2026-12-04 | -9.4% | -0.68 | -23.2% | 1.07 (momentum) | -2.25 to 2.52 | does not beat |
+| E5 on Hyperliquid closes | xyz:SILVER | 2026-01-20 to 2026-12-04 | -4.0% | -0.09 | -55.2% | 0.35 (momentum) | -1.27 to 3.02 | does not beat |
+<!-- /v3:edges -->
+
+E1 ratio z-score of ln(gold/silver) over 250 days, trade at |z| >= 2, exit at 0.5. E2 short when the day's funding runs above +10% a year, long below -10%. E3 score = -z(DXY 20-day) + z(TIP 20-day). E4 trade a session only when its past t-stat clears 1, re-decided monthly from prior data. E5 zero-shot `amazon/chronos-bolt-small` plus a LightGBM trained walk-forward (yearly blocks, 5-day embargo); trade only when both agree.
+
+**Does the AI forecast know anything?** <!-- v3:ai -->
+Out of sample (2016 to 2026, gold and silver pooled), the five-day direction call is close to a coin flip: LightGBM AUC 0.512, Chronos AUC 0.503. Saying 'up' every time would have been right 54.7% of the time, more often than either model.
+<!-- /v3:ai -->
+
+**Smart-money lean as a filter (Hyperliquid, short sample, descriptive)**
+
+<!-- v3:herd -->
+| Metal | Rule | Net return | Sharpe | Trades |
+| :--- | :--- | ---: | ---: | ---: |
+| Gold | AI signal, no filter | -9.4% | -0.69 | 70 |
+| Gold | AI signal + herd filter, old list | +4.3% | 0.55 | 24 |
+| Gold | AI signal + herd filter, cleaned list | +2.2% | 0.38 | 14 |
+| Gold | Momentum, no filter | +37.0% | 1.33 | 30 |
+| Gold | Momentum + herd filter, old list | +14.1% | 1.15 | 29 |
+| Gold | Momentum + herd filter, cleaned list | +22.0% | 1.29 | 37 |
+| Gold | Herd lean alone, old list | +14.4% | 0.70 | 37 |
+| Gold | Herd lean alone, cleaned list | -3.1% | 0.03 | 12 |
+| Gold | Buy and hold | -27.9% | -1.06 | 1 |
+| Silver | AI signal, no filter | -4.0% | -0.09 | 45 |
+| Silver | AI signal + herd filter, old list | +16.4% | 1.53 | 16 |
+| Silver | AI signal + herd filter, cleaned list | -5.7% | -0.37 | 16 |
+| Silver | Momentum, no filter | +12.8% | 0.56 | 26 |
+| Silver | Momentum + herd filter, old list | -3.4% | 0.14 | 34 |
+| Silver | Momentum + herd filter, cleaned list | +50.9% | 1.21 | 43 |
+| Silver | Herd lean alone, old list | -4.3% | 0.22 | 26 |
+| Silver | Herd lean alone, cleaned list | +40.1% | 0.91 | 25 |
+| Silver | Buy and hold | -59.6% | -1.18 | 1 |
+<!-- /v3:herd -->
+
+**His recovery rules** (risk $25, stop 1.5 ATR, half off at +1 ATR then stop to entry, rest to +3 ATR, flat by night 04:00 to 17:00 UTC, `backtesting.py`)
+
+<!-- v3:recovery -->
+| Signal | Bars | Trades | Win rate | Expectancy (R) | 95% CI (R) | Total R | Max DD |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gold: E5 AI signal | Yahoo 1h, 2024-07-16 to 2026-12-04 | 262 | 46% | -0.053 | -0.098 to -0.008 | -13.8 | -37.2% |
+| Gold: E5, no half-off (full size to +3 ATR) | Yahoo 1h, 2024-07-16 to 2026-12-04 | 262 | 46% | -0.051 | -0.097 to -0.007 | -13.4 | -36.3% |
+| Gold: 20-day momentum | Yahoo 1h, 2024-07-16 to 2026-12-04 | 425 | 39% | -0.093 | -0.126 to -0.060 | -39.7 | -99.2% |
+| Silver: E5 AI signal | Yahoo 1h, 2024-07-16 to 2026-12-04 | 252 | 52% | -0.010 | -0.072 to +0.053 | -2.4 | -22.2% |
+| Silver: E5, no half-off (full size to +3 ATR) | Yahoo 1h, 2024-07-16 to 2026-12-04 | 252 | 51% | -0.001 | -0.067 to +0.066 | -0.3 | -19.1% |
+| Silver: 20-day momentum | Yahoo 1h, 2024-07-16 to 2026-12-04 | 593 | 50% | -0.007 | -0.044 to +0.031 | -4.1 | -39.9% |
+| Gold: E5 AI signal | Hyperliquid 1h, 2026-05-11 to 2026-12-06 | 78 | 30% | -0.109 | -0.189 to -0.029 | -8.5 | -21.4% |
+| Gold: 20-day momentum | Hyperliquid 1h, 2026-05-11 to 2026-12-06 | 209 | 36% | -0.063 | -0.117 to -0.017 | -13.2 | -34.8% |
+| Silver: E5 AI signal | Hyperliquid 1h, 2026-05-11 to 2026-12-06 | 29 | 55% | +0.001 | -0.146 to +0.147 | +0.0 | -4.9% |
+| Silver: 20-day momentum | Hyperliquid 1h, 2026-05-11 to 2026-12-06 | 209 | 47% | +0.011 | -0.035 to +0.055 | +2.2 | -12.5% |
+<!-- /v3:recovery -->
+
+<a id="wallet-audit"></a>
+### Wallet audit: market makers and bots out, real metal traders in
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/wallet-audit-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/wallet-audit-light.svg">
+  <img src="docs/wallet-audit-light.svg" alt="How the wallet list was cleaned: a pool of wallets narrowed to metal-active ones, machines removed, verified profitable metal traders added." width="100%">
+</picture>
+
+Rules (fixed before the audit ran). **Remove** if the herd-of-top-traders screen calls the wallet a market maker, bot or hedger; or its own latest fills show more than 100 fills a day, two-sided quoting (maker share above 70% with buys and sells balanced), more than half of fills under a second apart, no 4-hour quiet stretch, metronome timing or API-like repeated sizes; or its gold/silver trading churns more than 30x equity at under 1 bp of edge. **Add** only verified humans (herd `real_human` / `probable`, or passing the human test on their own fills) with a realised gold/silver profit over 90 days, at least 5 hours with closed PnL on 3 days, no single hour above half the profit, $10k+ equity and a green month. The live sweep reads [`data/wallet_screen.json`](data/wallet_screen.json); the full old-vs-new list with a reason per wallet is [`research/wallets/WALLET_LIST.md`](research/wallets/WALLET_LIST.md) (raw: [`audit.json`](research/wallets/audit.json)) and on the Research tab.
+
+<!-- v3:wallets -->
+- Screened **6,121** wallets (live cohort, herd-verified humans, leaderboard $10k+ with a green month); **443** metal-active wallets had their latest fills read.
+- **Removed 160** of the live 500 (114 of them had held gold or silver). Backtest cohort: 170 removed, 142 of them past metal voters.
+- **Added 9** verified human traders with a realised gold/silver profit over 90 days.
+- Kept but flagged as unverified (not machine-like, just not proven): 297. Kept and verified: 43.
+
+| Removal reason (live cohort) | Wallets |
+| :--- | ---: |
+| fill rate > 100/day | 40 |
+| two-sided quoting | 24 |
+| herd screen: low_human_prob | 22 |
+| herd screen: fill rate | 18 |
+| sub-second fills | 12 |
+| herd screen: hedger | 11 |
+| no sleep gap | 10 |
+| API-like sizes | 5 |
+| herd screen: market_maker | 4 |
+| herd screen: scheduled_bot | 4 |
+| herd screen: mm_two_sided | 4 |
+| herd screen: no sleep gap | 3 |
+| herd screen: bot_sizes | 1 |
+| herd screen: mm_tiny_edge | 1 |
+| herd screen: API-like sizes | 1 |
+
+| Metal | Window | Signal, old list | Signal, cleaned list | Sharpe old / clean | Voters old / clean | Buy & hold | Always short |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gold | since listing (2025-12-23 to 2026-11-25) | +15.6% | -6.4% | 0.71 / -0.09 | 21 / 7 | -26.3% | +24.2% |
+| Gold | before 7 Sep 2026 (clean for added wallets) (2025-12-23 to 2026-09-07) | -7.5% | -25.1% | -0.25 / -1.18 | 17 / 6 | -6.7% | -0.7% |
+| Silver | since listing (2025-12-28 to 2026-11-25) | +2.1% | +83.3% | 0.34 / 1.33 | 17 / 4 | -52.8% | +35.6% |
+| Silver | before 7 Sep 2026 (clean for added wallets) (2025-12-28 to 2026-09-07) | -4.4% | +50.1% | 0.25 / 1.16 | 16 / 3 | -22.5% | -13.7% |
+<!-- /v3:wallets -->
+
+Reproduce: `python research/edge/fetch.py && python research/edge/chronos_feats.py && python research/edge/run.py && python research/edge/run_recovery.py`, then `python research/wallets/collect.py && python research/wallets/audit.py && python research/wallets/compare.py && python research/edge/e6.py && python research/publish.py`. Extra packages: `research/requirements.txt`.
+
 ## Alerts, pair check and crowd check (v2)
 
 The Signal tab has three extra panels. None of them changes a verdict.
@@ -237,23 +369,6 @@ tests/          pytest suite
 ## Roadmap
 
 v2 is planned in [docs/ROADMAP.md](docs/ROADMAP.md): a forward test from stored live snapshots, a gold-silver tilt view, more markets, a fill archive and alerts.
-
-## V2 roadmap: product and developer track
-
-The [v2 plan](docs/ROADMAP.md) covers the forecast research. This track lists ten planned features for people who read the site and developers who build on it. Planned, not shipped. None of them changes how a verdict is made.
-
-1. **Crypto wallets against COMEX funds.** Put the cohort's lean next to managed-money net positions from the CFTC Commitments of Traders report (free, weekly, gold and silver) and say plainly when the two disagree. *Users:* on-chain positioning in the context of the much larger futures market.
-2. **Tokenised gold basis.** Track the gap between `xyz:GOLD`, PAXG and other tokenised gold against a reference price, and flag unusual spreads. *Users and arbitrage-minded developers:* see where gold trades rich or cheap on-chain.
-3. **Local units and currencies.** Show prices and bag sizes per gram, per 10 grams, per ounce and per kilogram, in the reader's currency, using public reference FX rates. *Users:* numbers that match how people actually buy metal.
-4. **Macro event overlays.** Mark CPI, central-bank decisions and payroll releases on the charts, with how the cohort was positioned before and after each one. *Users:* see whether the top wallets lean into or away from scheduled risk.
-5. **Verifiable call log.** Hash each issued call and timestamp the hash publicly, with a script that proves an old call was not edited. *Users:* a history that cannot be quietly rewritten.
-6. **Telegram and Discord bot with the mascots.** Flip messages and on-demand readings in the site's voice, always carrying the interval and the not-advice line. *Revenue:* free in public groups; private communities pay for their own instance.
-7. **Daily share card and embed.** An auto-drawn cartoon card of the day's two calls and a small embeddable widget. *Users and writers:* share the reading with its interval attached. *Revenue:* free with a link back; white-label embeds are paid.
-8. **Versioned API and webhooks.** A documented schema for the signal, flow and alerts files, plus signed webhooks. *Developers:* a stable contract to build on. *Revenue:* static files stay free; hosted history queries and webhooks are a paid tier.
-9. **Shared core for any HIP-3 market.** Extract the cohort, signal and flow code shared with [hyperliquid-btc-signal](https://github.com/PrafullJ0shi/hyperliquid-btc-signal) into one package, so a new market (oil, copper, an equity perp) is a config file and a theme. *Developers:* stand up a positioning site for any market. *Revenue:* HIP-3 market deployers can sponsor a maintained site for their markets, labelled as sponsored.
-10. **Builder-code trade ticket.** An optional, off-by-default order form for the gold and silver perps using Hyperliquid's official builder-code mechanism; the user approves a maximum fee in their own wallet and sees it before every order. *Developers:* an open reference integration. *Revenue:* the builder fee on routed fills.
-
-**Order.** V2.0: items 1, 3, 5, 7 and 8. V2.1: items 2, 4, 6, 9 and 10.
 
 ## Credits and licence
 
