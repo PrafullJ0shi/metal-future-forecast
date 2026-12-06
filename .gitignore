@@ -6,3 +6,4 @@ __pycache__/
 data/cache/
 *.log
 research/backtest/raw/
+research/wallets/raw/
