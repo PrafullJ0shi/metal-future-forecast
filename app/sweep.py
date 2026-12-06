@@ -283,7 +283,9 @@ async def run_sweep(*, force_portfolio: bool = False) -> dict[str, Any]:
                  len(rows), n_before, n_before - len(filtered), len(extra))
 
         cohort = None if force_portfolio else previous
-        if cohort_is_fresh(cohort):
+        have = {t["address"] for t in (cohort or {}).get("traders", [])}
+        # a cached cohort that predates the audit lacks the added traders (and still holds removed ones): rebuild once
+        if cohort_is_fresh(cohort) and all(e["address"] in have for e in extra):
             log.info("Reusing cohort built %s (%s traders)", cohort.get("built_at_utc"), len(cohort["traders"]))
             timings["portfolio_sec"] = 0.0
         else:
