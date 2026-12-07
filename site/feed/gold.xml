@@ -3,10 +3,18 @@
   <title>Metal Future Forecast: gold verdict flips</title>
   <subtitle>A confirmed flip: the verdict changed and the 95% bootstrap interval no longer crosses 0.50. Not financial advice.</subtitle>
   <id>tag:prafullj0shi.github.io,2026:mff:feed:gold</id>
-  <updated>2026-12-07T18:58:06Z</updated>
+  <updated>2026-12-07T20:51:22Z</updated>
   <link rel="self" type="application/atom+xml" href="https://prafullj0shi.github.io/metal-future-forecast/feed/gold.xml" />
   <link rel="alternate" type="text/html" href="https://prafullj0shi.github.io/metal-future-forecast/" />
   <author>
     <name>Metal Future Forecast</name>
   </author>
+  <entry>
+    <title>Gold SHORT is now firmly held</title>
+    <id>tag:prafullj0shi.github.io,2026:mff:gold-20261207T205122Z</id>
+    <updated>2026-12-07T20:51:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://prafullj0shi.github.io/metal-future-forecast/#signal" />
+    <category term="gold" />
+    <summary>P(long) 0.18, 95% interval 0.03 to 0.50. Mark $3,777.0. 7 long and 7 short wallets in the top 500. A descriptive reading of public positions, not financial advice and not a prediction.</summary>
+  </entry>
 </feed>
