@@ -2,6 +2,16 @@
 
 All notable changes. Dates are UTC.
 
+## v4 (2026-12-08)
+
+Paper / untested, not financial advice; read-only public data.
+
+- **Herd tab.** The herd method from herd-of-top-traders, for metals: good / verified / persistent tiers, the persistent herd's side (70% rule, 3+ holders), entry-copy (2+ wallets on one side inside 60 minutes), an eight-input meter with hysteresis (enter at +-30 held for an hour, leave inside +-15) and an automatic plan for every BUY or SELL (stop, TP1 at 2R for half with the stop to entry, TP2 at 4R), graded on a scorecard. Written by the sweep into `signal.json` and `data/herd_state.json`.
+- **More data.** A full year of every gold and silver fill with wallet address (Hydromancer Reservoir), longer HL candles and funding for every metal market including delisted HIP-3 venues, rebuilt open interest checked against Ironflow, and COMEX, dollar, VIX, copper, real-yield context.
+- **More wallets.** 152,660 metal wallets screened by week; 38 on the live herd list (33 new), 14 v3 crowd wallets newly removed as machines, 14 herd traders added to the crowd list.
+- **Honest test.** Preregistered walk-forward with costs: the meter does not beat random entries, the trend-only meter or buy-and-hold. Best variant (persistent herd) is not significant after correction. Daily models with outside context do not beat the baselines either.
+- **Fixes.** Header no longer says "top 500"; the alert test uses a frozen snapshot; data tables stack into rows on phones instead of scrolling sideways.
+
 ## v3 (2026-12-06)
 
 Paper / untested, not financial advice; read-only public data.

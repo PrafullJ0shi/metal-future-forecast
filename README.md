@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<h1 align="center">Metal Future Forecast: a Hyperliquid gold and silver positioning signal from the top 500 traders</h1>
+<h1 align="center">Metal Future Forecast: a Hyperliquid gold and silver positioning signal from the top traders</h1>
 <p align="center">Reads how the 500 most profitable Hyperliquid wallets are positioned in the gold and silver perpetuals (<code>xyz:GOLD</code>, <code>xyz:SILVER</code>) and turns it into one LONG, SHORT or NEUTRAL reading per metal, with a 95% interval, flows and a backtest. Public data only, Python and a static site.</p>
 
 <p align="center">
@@ -41,8 +41,10 @@
 A sibling of [hyperliquid-btc-signal](https://github.com/PrafullJ0shi/hyperliquid-btc-signal) pointed at metals. Same cohort, same weights, same thresholds, same pipeline. The only change is the market: instead of BTC, it reads every cohort wallet's position in Hyperliquid's gold and silver perpetuals and turns them into one call per metal.
 
 - **Signal.** Gold and silver side by side: LONG, SHORT or NEUTRAL, the weighted P(long), a 95% bootstrap interval, the biggest bags, recent position changes, a degen meter and the market tape (mark, funding, open interest, EMAs, regime).
+- **Herd (v4).** A second reading next to the crowd: 38 screened gold and silver traders (7 verified, 14 persistent), a meter from -100 to +100 that only flips after holding for an hour, the persistent herd's side, fresh entry-copy, and a trade plan (entry, stop, two targets) for every BUY or SELL, graded on a public scorecard.
 - **Flows.** Who opened, added, closed or trimmed in the last 1h to 1w, the top 500 against the ngmi 500 (the month's biggest losers), a whale tape, and liquidations seen in tracked fills.
 - **Backtest.** The same call rebuilt from each wallet's position history back to the listing of both markets, with baselines, regimes, a threshold grid and an honest verdict.
+- **Research (v4 and v3).** The herd method tested walk-forward on a full year of every gold and silver fill, plus daily models with outside context. Short answer again: nothing beat the baselines after costs.
 - **Research (v3).** Preregistered tests of four edge ideas and a Chronos-Bolt + LightGBM forecast on 26 years of gold and silver futures, his recovery rules in `backtesting.py`, and the wallet audit. Short answer: nothing beat the baselines after costs.
 
 The voice on the site is cheeky (gold is cooking, silver got rekt, touch grass). The numbers are not: every chart and table keeps plain labels.
@@ -162,6 +164,30 @@ Gold, hourly bars: average net per trade is negative at 1h, 4h, 12h, 1d; positiv
 <!-- /BT -->
 
 <a id="research-v3"></a>
+## Research v4: the herd method on a full year of metal fills
+
+Paper / untested, not financial advice; read-only public data. Rules were committed first in [`research/v4/PREREGISTRATION.md`](research/v4/PREREGISTRATION.md) (commit `ae0d93e`); changes after locking are listed at its end.
+
+**Data.** Every gold and silver fill with wallet address from the Hydromancer Reservoir archive (Hugging Face, CC BY 4.0), 18 Nov 2025 to 17 Nov 2026: `xyz:GOLD`, `xyz:SILVER` and the delisted HIP-3 metal markets (`flx`, `km`, `cash`, `hyna`, `vntl`). Hyperliquid candles and hourly funding for the xyz metals (gold, silver, copper, platinum, palladium), `PAXG` and the delisted venues. Yahoo daily COMEX gold, silver and copper, dollar index, 10-year yield, TIP, VIX, GLD, SLV, GDX; FRED real yield, broad dollar and breakeven. Open interest is rebuilt from the fills; it matches the Ironflow series (CC BY-NC 4.0) with correlation 1.000 over 2,236 hours.
+
+**Wallets.** 152,660 wallets traded gold or silver in the year. Each Monday, the 60 days before are screened: more than 100 fills a day, two-sided quoting, sub-second fills, no sleep gap, metronome timing, API-like sizes or near-zero-edge churn removes a wallet. Good = made money over 5+ hourly buckets on 3+ days without one lucky hour, $100k+ volume. Verified = good with $10k+ realised and half the days green. Persistent = good four weeks earlier and still in profit. Today (8 Dec 2026): 31,935 screened, 1,510 machine-flagged, 132 good by the rules, 38 left after the live checks (account of $10k+ including spot stablecoins, no machine flag in the herd fastscan table): 7 verified, 14 persistent. 33 of the 38 are new against the v3 list; 14 wallets of the v3 crowd were newly flagged as machines and are now dropped; 14 herd wallets on the leaderboard join the crowd list. The list is in `data/herd_wallets.json` and `research/v4/data/wallets_v4.csv`.
+
+**Herd signals, hourly, 1 Apr to 17 Nov 2026, costs and funding included.** Entry at the next bar's open; stop 3 hourly ATRs capped by liquidation at 10x; half off at 2R with the stop moved to entry; rest at 4R; 48 hour time stop.
+
+| Signal | Trades | Mean R | 95% CI | Random entries | p | Holm p | 1st / 2nd half |
+| :--- | ---: | ---: | :--- | ---: | ---: | ---: | :--- |
+| S1 herd meter (primary) | 94 | -0.24 | -0.47 to +0.01 | -0.28 | 0.39 | 0.77 | -0.14 / -0.37 |
+| S2 persistent herd | 78 | +0.03 | -0.27 to +0.32 | -0.26 | 0.026 | 0.11 | -0.13 / +0.24 |
+| S3 entry-copy | 250 | -0.20 | -0.35 to -0.03 | -0.27 | 0.18 | 0.55 | +0.01 / -0.42 |
+| S4 fade the meter | 95 | -0.07 | -0.33 to +0.19 | -0.07 | 0.49 | 0.77 | -0.36 / +0.28 |
+| Trend-only meter (baseline) | 187 | -0.12 | -0.32 to +0.09 | -0.21 | 0.18 | – | +0.10 / -0.34 |
+
+Buy-and-hold over the test: gold -22.7%, silver -41.6%. The meter failed four of the five pass conditions (only "30+ trades" held). The best honest variant is the persistent herd (S2): slightly positive and better than random entries before correction, but not after it (Holm p 0.11), with a losing first half. It is a lead to watch on the live scorecard, not an edge.
+
+**Daily models.** M1 (v3 LightGBM plus real yield, dollar, VIX, copper and the gold/silver ratio, 2016 to 2026) lost money in both metals with and without the new features (gold -80% / -58%, silver -77% / -82%) and does not beat buy-and-hold. M2 (herd inputs, Jun to Nov 2026) made +21% in gold and +43% in silver, but it was mostly short in a falling market and a plain always-short did +18% and +52%; as locked, it carries no claim.
+
+Rerun: `python research/v4/fetch_market.py`, `research/v4/fetch_fills.py`, `research/v4/build_panel.py`, then `python -m research.v4.build_tiers`, `research.v4.herd_backtest`, `research.v4.daily_models`, `research.v4.live_wallets`, `research.v4.screen_file`, `research.v4.publish`.
+
 ## Research v3: preregistered edges, AI forecast, recovery rules
 
 > Paper / untested, not financial advice; read-only public data.
