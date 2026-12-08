@@ -31,7 +31,7 @@ function render() {
   const color = metal === "gold" ? "var(--gold-500)" : "var(--silver-300)";
   if (s.available) {
     const max = Math.max(s.longs_in, s.longs_out, s.shorts_in, s.shorts_out, 1);
-    fb.innerHTML = `<h2 class="ptitle">Past ${esc(tf)} in ${esc(m.label)}: what the top 500 did</h2>
+    fb.innerHTML = `<h2 class="ptitle">Past ${esc(tf)} in ${esc(m.label)}: what the top wallets did</h2>
       <div class="flow-grid">
         <div>
           <p class="headline">${esc(W.smart_headline)}</p>
@@ -61,7 +61,7 @@ function render() {
 
   const cs = fl.cohorts.smart, cc = fl.cohorts.contrast;
   const crow = (lab, f) => `<tr><td class="lbl">${lab}</td><td class="num">${f(cs, s)}</td><td class="num">${f(cc, c)}</td></tr>`;
-  co.innerHTML = `<h2 class="ptitle">Top 500 vs the ngmi 500</h2>
+  co.innerHTML = `<h2 class="ptitle">Top wallets vs the ngmi wallets</h2>
     <p class="psub">${esc(W.compare || "")}</p>
     <div class="table-wrap"><table class="data compact"><tr><th></th><th class="num">Top cohort</th><th class="num">Ngmi cohort</th></tr>
     ${crow("Long notional now", x => usd(x.long_ntl))}

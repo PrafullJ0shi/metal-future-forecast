@@ -123,7 +123,7 @@ export function renderCrowd(d) {
     const m = d.metals?.[k], c = m?.crowding;
     const head = `<h2 class="ptitle">Crowd check: ${NAME[k].toLowerCase()}</h2>`;
     if (!c) { el.innerHTML = head + empty("The crowd check shows up with the next sweep."); continue; }
-    if (!c.voters) { el.innerHTML = head + empty(`Nobody in the top 500 holds ${NAME[k].toLowerCase()} right now. Nothing to crowd.`); continue; }
+    if (!c.voters) { el.innerHTML = head + empty(`Nobody in the crowd list holds ${NAME[k].toLowerCase()} right now. Nothing to crowd.`); continue; }
     const kTxt = c.k_to_neutral == null ? "–" : c.k_to_neutral === 0 ? "Already neutral" : `${c.k_to_neutral} of ${c.voters}`;
     const kSub = c.k_to_neutral ? `carrying ${pct(c.k_weight_share, 0, false)} of the vote` : "";
     el.innerHTML = `${head}
@@ -174,10 +174,10 @@ export function renderSplit(d) {
     const m = d.metals?.[k]; if (!m) continue;
     const h = m.hour;
     let body = `<h2 class="ptitle">Long vs short: ${NAME[k].toLowerCase()}</h2>
-      <p class="psub">The top 500 wallets that hold ${NAME[k].toLowerCase()} right now, by head count and by dollars.</p>
+      <p class="psub">The crowd-list wallets that hold ${NAME[k].toLowerCase()} right now, by head count and by dollars.</p>
       ${twoSide("Wallets", m.n_short, m.n_long, v => num(v, 0), "wallets")}
       ${twoSide("USD notional", m.notional_short, m.notional_long, v => usd(v), "")}
-      <p class="note">${num(m.n_flat, 0)} of the top 500 hold none and do not vote.</p>
+      <p class="note">${num(m.n_flat, 0)} of the crowd list hold none and do not vote.</p>
       <h3 class="ptitle sub">Last hour: who did what</h3>`;
     if (!h || !h.available) {
       body += empty(h?.reason || "The last-hour view shows up with the next sweep. The furnace is warming.");

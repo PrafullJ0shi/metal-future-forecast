@@ -4,6 +4,8 @@ import { initFlows } from "./flows.js";
 import { initBacktest } from "./backtest.js";
 import { initResearch } from "./research.js";
 import { initV2, redrawV2 } from "./v2.js";
+import { initHerd } from "./herd.js";
+import { stackTables } from "./stack.js";
 
 const METALS = ["gold", "silver"];
 const COLOR = { gold: "#F5B700", silver: "#C0C6CC" };
@@ -49,7 +51,7 @@ function card(m) {
   const voters = m.n_long + m.n_short;
   const notes = [];
   if (weak) notes.push("The 95% interval crosses 0.50, so this call is weakly held.");
-  if (voters < 20) notes.push(`Only ${voters} wallets in the top 500 hold ${name.toLowerCase()} right now; a few bags can swing it.`);
+  if (voters < 20) notes.push(`Only ${voters} wallets in the crowd list hold ${name.toLowerCase()} right now; a few bags can swing it.`);
   return `
   <div class="mc-head">
     <svg viewBox="0 0 160 160" aria-hidden="true"><use href="#${m.metal === "gold" ? "nugget" : "quick"}"/></svg>
@@ -134,7 +136,7 @@ function marketTable(d) {
 function posTable(m, id) {
   const rows = (m.top_positions || []).slice(0, 10);
   const el = document.getElementById(id);
-  if (!rows.length) { el.outerHTML = emptyState(`Nobody in the top 500 holds ${m.label.toLowerCase()} right now. Ghost town.`); return; }
+  if (!rows.length) { el.outerHTML = emptyState(`Nobody in the crowd list holds ${m.label.toLowerCase()} right now. Ghost town.`); return; }
   el.innerHTML = `<tr><th>Wallet</th><th>Side</th><th class="num">Notional</th><th class="num">Lev.</th><th class="num">uPnL</th><th class="num">Weight</th></tr>` +
     rows.map(r => `<tr><td><a class="addr" href="https://app.hyperliquid.xyz/explorer/address/${r.address}" rel="noopener">${esc(r.display_name || short(r.address))}</a></td>
     <td><span class="tag ${r.side}">${r.side}</span></td><td class="num">${usd(r.notional)}</td><td class="num">${r.leverage ? num(r.leverage, 0) + "×" : "–"}</td>
@@ -162,7 +164,7 @@ function stamp(d) {
 }
 
 // Tabs with hash routing.
-const TABS = ["signal", "flows", "backtest", "research"];
+const TABS = ["signal", "herd", "flows", "backtest", "research"];
 const inited = {};
 function show(id) {
   if (!TABS.includes(id)) id = "signal";
@@ -171,6 +173,7 @@ function show(id) {
     const a = document.getElementById("tab-" + t);
     a.setAttribute("aria-selected", String(t === id)); a.tabIndex = t === id ? 0 : -1;
   }
+  if (id === "herd" && state.data && !inited.herd) { inited.herd = true; initHerd(state.data); }
   if (id === "flows" && state.data && !inited.flows) { inited.flows = true; initFlows(state.data); }
   if (id === "backtest" && !inited.backtest) { inited.backtest = true; initBacktest(); }
   if (id === "research" && !inited.research) { inited.research = true; initResearch(); }
@@ -209,4 +212,7 @@ async function main() {
   }
   show(location.hash.slice(1) || "signal");
 }
+// Every table that renders later gets the same stacked layout on phones.
+let st;
+new MutationObserver(() => { clearTimeout(st); st = setTimeout(() => stackTables(document), 60); }).observe(document.getElementById("main"), { childList: true, subtree: true });
 main();

@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Metal Future Forecast (Hyperliquid): gold and silver long/short signal</title>
   <!-- seo -->
-  <meta name="description" content="Are Hyperliquid&#x27;s top 500 traders long or short gold and silver right now? A weighted P(long), a 95% interval, flows, whales, liquidations and an honest backtest.">
+  <meta name="description" content="Are HyperliquidHyperliquid&#x27;s top 500 traders long#x27;s top traders long or short gold and silver right now? A weighted P(long), a 95% interval, flows, whales, liquidations and an honest backtest.">
   <meta name="author" content="Prafull Joshi">
   <link rel="canonical" href="https://prafullj0shi.github.io/metal-future-forecast/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="metal-future-forecast">
   <meta property="og:title" content="Metal Future Forecast (Hyperliquid): gold and silver long/short signal">
-  <meta property="og:description" content="Are Hyperliquid&#x27;s top 500 traders long or short gold and silver right now? A weighted P(long), a 95% interval, flows, whales, liquidations and an honest backtest.">
+  <meta property="og:description" content="Are HyperliquidHyperliquid&#x27;s top 500 traders long#x27;s top traders long or short gold and silver right now? A weighted P(long), a 95% interval, flows, whales, liquidations and an honest backtest.">
   <meta property="og:url" content="https://prafullj0shi.github.io/metal-future-forecast/">
   <meta property="og:image" content="https://raw.githubusercontent.com/PrafullJ0shi/metal-future-forecast/main/docs/screenshot-desktop.png">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="900">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Metal Future Forecast (Hyperliquid): gold and silver long/short signal">
-  <meta name="twitter:description" content="Are Hyperliquid&#x27;s top 500 traders long or short gold and silver right now? A weighted P(long), a 95% interval, flows, whales, liquidations and an honest backtest.">
+  <meta name="twitter:description" content="Are HyperliquidHyperliquid&#x27;s top 500 traders long#x27;s top traders long or short gold and silver right now? A weighted P(long), a 95% interval, flows, whales, liquidations and an honest backtest.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/PrafullJ0shi/metal-future-forecast/main/docs/screenshot-desktop.png">
   <!-- /seo -->
 <meta name="theme-color" content="#140D08">
@@ -137,7 +137,7 @@
           </g>
         </svg>
       </h1>
-      <p class="tagline">Where the top 500 Hyperliquid wallets park their gold and silver. <em>Long, short, or just vibing.</em></p>
+      <p class="tagline">Where Hyperliquid&#x27;s best gold and silver wallets park their money. <em>Long, short, or just vibing.</em></p>
       <p class="stamp" id="stamp">Loading the latest pour&hellip;</p>
     </div>
     <svg class="mascot mascot-silver" id="mascot-silver" viewBox="0 0 160 160" role="img" aria-label="Quicksilver, the silver mascot"><use href="#quick"/></svg>
@@ -145,6 +145,7 @@
   <svg class="lava" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path class="lava-path" d="M0 30 Q 90 6 180 30 T 360 30 T 540 30 T 720 30 T 900 30 T 1080 30 T 1260 30 T 1440 30 V60 H0Z" fill="url(#lava-wave)"/></svg>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <a role="tab" href="#signal" id="tab-signal" aria-controls="panel-signal">Signal</a>
+    <a role="tab" href="#herd" id="tab-herd" aria-controls="panel-herd">Herd</a>
     <a role="tab" href="#flows" id="tab-flows" aria-controls="panel-flows">Flows</a>
     <a role="tab" href="#backtest" id="tab-backtest" aria-controls="panel-backtest">Backtest</a>
     <a role="tab" href="#research" id="tab-research" aria-controls="panel-research">Research</a>
@@ -220,6 +221,23 @@
         <li><b>Call it.</b> LONG at 0.60 or above, SHORT at 0.40 or below, NEUTRAL in between. The 95% bootstrap interval resamples wallets 5,000 times; if it straddles 0.5, the call is weak.</li>
         <li><b>Stay humble.</b> This describes positions at one moment. It is not a forecast and not advice. Leaders hedge, copy each other and get liquidated too.</li>
       </ol>
+    </article>
+  </section>
+
+  <!-- HERD (v4) -->
+  <section id="panel-herd" class="tabpanel" role="tabpanel" aria-labelledby="tab-herd" hidden>
+    <div id="herd-body"><p class="loading">Rounding up the herd&hellip;</p></div>
+    <article class="blob plate wide explain">
+      <h2 class="ptitle">How the herd call gets made</h2>
+      <ol class="steps">
+        <li><b>Screen the wallets.</b> Market makers and bots are removed by rule: more than 100 fills a day, two-sided quoting, sub-second fills, no sleep gap, metronome timing, repeated API-like sizes and near-zero-edge churn. What is left must have made money, over at least 5 hourly buckets on 3 days, without one hit making half of it.</li>
+        <li><b>Tier them.</b> <em>Good</em> passed the screen. <em>Verified</em> is good with at least $10,000 realised and half the days green, and an account of at least $10,000 today. <em>Persistent</em> was good four weeks ago and has stayed profitable since.</li>
+        <li><b>Find the herd.</b> The persistent herd leans a side only when at least 3 persistent wallets hold the metal and 70% or more are on one side. Fresh entries are wallets going from flat into a position; two or more on the same side within 60 minutes, with nobody on the other, is entry-copy.</li>
+        <li><b>Score it.</b> Eight inputs, each between −1 and +1: head counts for the whole list, the verified and the persistent, dollars capped at $500k a wallet, fresh entries, the 24 hour trend, funding (the crowded side counts against) and open interest flow. The meter is 100 times their average and needs at least four inputs.</li>
+        <li><b>Stop it flip-flopping.</b> The label turns BUY or SELL only after the meter holds beyond ±30 for 60 minutes, and returns to WAIT only inside ±15.</li>
+        <li><b>Write the plan.</b> Stop at 3 hourly ATRs, never farther than 60% of the way to liquidation at 10×. TP1 at 2R takes half and moves the stop to entry. TP2 at 4R. A 48 hour time stop and a 4 hour cooldown. Every call is logged and graded on 15 minute candles.</li>
+      </ol>
+      <p class="note">Paper / untested. Not financial advice. The test of this method is on the Research tab, with the result either way.</p>
     </article>
   </section>
 

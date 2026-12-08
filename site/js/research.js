@@ -1,6 +1,7 @@
 // Research tab (v3): preregistered edge tests, AI forecast, recovery rules, wallet audit.
 // Plain lab plates: one accent colour, numbers as published in research/research.json. Nothing computed here.
 import { pct, num, esc, short } from "./fmt.js";
+import { v4Html } from "./research4.js";
 
 const p = (x, d = 1) => pct(x, d);
 const n2 = x => num(x, 2);
@@ -49,7 +50,9 @@ export async function initResearch() {
     return;
   }
   const c = R.wallets.counts;
-  root.innerHTML = `
+  let V4 = "";
+  try { const r4 = await fetch("research/v4.json", { cache: "no-store" }); if (r4.ok) V4 = v4Html(await r4.json()); } catch (e) { console.error(e); }
+  root.innerHTML = V4 + `
   <article class="lab-plate wide">
     <p class="lab-label">${esc(R.label)}</p>
     <h2 class="lab-h">${esc(R.headline)}</h2>
