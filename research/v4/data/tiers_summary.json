@@ -1,0 +1,648 @@
+[
+ {
+  "date": "2026-03-02",
+  "screened": 54485,
+  "machine": 5008,
+  "good": 997,
+  "verified": 82,
+  "persistent": 127,
+  "reasons": {
+   "fill rate > 100/day": 1573,
+   "no sleep gap": 1269,
+   "two-sided quoting": 838,
+   "near-zero edge churn": 716,
+   "sub-second fills": 361,
+   "API-like sizes": 195,
+   "metronome timing": 56
+  }
+ },
+ {
+  "date": "2026-03-09",
+  "screened": 57416,
+  "machine": 5406,
+  "good": 985,
+  "verified": 85,
+  "persistent": 144,
+  "reasons": {
+   "fill rate > 100/day": 1587,
+   "no sleep gap": 1442,
+   "two-sided quoting": 904,
+   "near-zero edge churn": 789,
+   "sub-second fills": 428,
+   "API-like sizes": 204,
+   "metronome timing": 52
+  }
+ },
+ {
+  "date": "2026-03-16",
+  "screened": 58891,
+  "machine": 5488,
+  "good": 989,
+  "verified": 88,
+  "persistent": 148,
+  "reasons": {
+   "fill rate > 100/day": 1596,
+   "no sleep gap": 1495,
+   "two-sided quoting": 900,
+   "near-zero edge churn": 802,
+   "sub-second fills": 430,
+   "API-like sizes": 204,
+   "metronome timing": 61
+  }
+ },
+ {
+  "date": "2026-03-23",
+  "screened": 60990,
+  "machine": 5545,
+  "good": 940,
+  "verified": 80,
+  "persistent": 147,
+  "reasons": {
+   "fill rate > 100/day": 1576,
+   "no sleep gap": 1552,
+   "two-sided quoting": 881,
+   "near-zero edge churn": 846,
+   "sub-second fills": 427,
+   "API-like sizes": 203,
+   "metronome timing": 60
+  }
+ },
+ {
+  "date": "2026-03-30",
+  "screened": 60132,
+  "machine": 5375,
+  "good": 809,
+  "verified": 84,
+  "persistent": 132,
+  "reasons": {
+   "fill rate > 100/day": 1589,
+   "no sleep gap": 1458,
+   "two-sided quoting": 856,
+   "near-zero edge churn": 758,
+   "sub-second fills": 446,
+   "API-like sizes": 212,
+   "metronome timing": 56
+  }
+ },
+ {
+  "date": "2026-04-06",
+  "screened": 50084,
+  "machine": 4385,
+  "good": 642,
+  "verified": 52,
+  "persistent": 117,
+  "reasons": {
+   "fill rate > 100/day": 1358,
+   "no sleep gap": 1182,
+   "two-sided quoting": 713,
+   "near-zero edge churn": 517,
+   "sub-second fills": 367,
+   "API-like sizes": 185,
+   "metronome timing": 63
+  }
+ },
+ {
+  "date": "2026-04-13",
+  "screened": 48388,
+  "machine": 4078,
+  "good": 585,
+  "verified": 49,
+  "persistent": 100,
+  "reasons": {
+   "fill rate > 100/day": 1206,
+   "no sleep gap": 1157,
+   "two-sided quoting": 672,
+   "near-zero edge churn": 468,
+   "sub-second fills": 337,
+   "API-like sizes": 174,
+   "metronome timing": 64
+  }
+ },
+ {
+  "date": "2026-04-20",
+  "screened": 49065,
+  "machine": 4134,
+  "good": 582,
+  "verified": 53,
+  "persistent": 101,
+  "reasons": {
+   "fill rate > 100/day": 1269,
+   "no sleep gap": 1176,
+   "two-sided quoting": 652,
+   "near-zero edge churn": 448,
+   "sub-second fills": 345,
+   "API-like sizes": 170,
+   "metronome timing": 74
+  }
+ },
+ {
+  "date": "2026-04-27",
+  "screened": 48514,
+  "machine": 4508,
+  "good": 550,
+  "verified": 53,
+  "persistent": 93,
+  "reasons": {
+   "fill rate > 100/day": 1839,
+   "no sleep gap": 1072,
+   "two-sided quoting": 619,
+   "near-zero edge churn": 403,
+   "sub-second fills": 345,
+   "API-like sizes": 145,
+   "metronome timing": 85
+  }
+ },
+ {
+  "date": "2026-05-04",
+  "screened": 43387,
+  "machine": 3900,
+  "good": 483,
+  "verified": 40,
+  "persistent": 102,
+  "reasons": {
+   "fill rate > 100/day": 1658,
+   "no sleep gap": 960,
+   "two-sided quoting": 524,
+   "near-zero edge churn": 336,
+   "sub-second fills": 246,
+   "API-like sizes": 115,
+   "metronome timing": 61
+  }
+ },
+ {
+  "date": "2026-05-11",
+  "screened": 42119,
+  "machine": 3774,
+  "good": 488,
+  "verified": 42,
+  "persistent": 85,
+  "reasons": {
+   "fill rate > 100/day": 1586,
+   "no sleep gap": 937,
+   "two-sided quoting": 496,
+   "near-zero edge churn": 324,
+   "sub-second fills": 260,
+   "API-like sizes": 110,
+   "metronome timing": 61
+  }
+ },
+ {
+  "date": "2026-05-18",
+  "screened": 41582,
+  "machine": 3843,
+  "good": 480,
+  "verified": 35,
+  "persistent": 87,
+  "reasons": {
+   "fill rate > 100/day": 1586,
+   "no sleep gap": 956,
+   "two-sided quoting": 510,
+   "near-zero edge churn": 329,
+   "sub-second fills": 286,
+   "API-like sizes": 120,
+   "metronome timing": 56
+  }
+ },
+ {
+  "date": "2026-05-25",
+  "screened": 36635,
+  "machine": 3474,
+  "good": 400,
+  "verified": 23,
+  "persistent": 69,
+  "reasons": {
+   "fill rate > 100/day": 1484,
+   "no sleep gap": 826,
+   "two-sided quoting": 457,
+   "near-zero edge churn": 280,
+   "sub-second fills": 276,
+   "API-like sizes": 101,
+   "metronome timing": 50
+  }
+ },
+ {
+  "date": "2026-06-01",
+  "screened": 35366,
+  "machine": 3299,
+  "good": 347,
+  "verified": 18,
+  "persistent": 62,
+  "reasons": {
+   "fill rate > 100/day": 1422,
+   "no sleep gap": 792,
+   "two-sided quoting": 423,
+   "near-zero edge churn": 266,
+   "sub-second fills": 247,
+   "API-like sizes": 95,
+   "metronome timing": 54
+  }
+ },
+ {
+  "date": "2026-06-08",
+  "screened": 34079,
+  "machine": 3214,
+  "good": 327,
+  "verified": 14,
+  "persistent": 60,
+  "reasons": {
+   "fill rate > 100/day": 1366,
+   "no sleep gap": 780,
+   "two-sided quoting": 378,
+   "near-zero edge churn": 284,
+   "sub-second fills": 259,
+   "API-like sizes": 95,
+   "metronome timing": 52
+  }
+ },
+ {
+  "date": "2026-06-15",
+  "screened": 34039,
+  "machine": 3267,
+  "good": 301,
+  "verified": 16,
+  "persistent": 69,
+  "reasons": {
+   "fill rate > 100/day": 1382,
+   "no sleep gap": 810,
+   "two-sided quoting": 382,
+   "near-zero edge churn": 285,
+   "sub-second fills": 279,
+   "API-like sizes": 76,
+   "metronome timing": 53
+  }
+ },
+ {
+  "date": "2026-06-22",
+  "screened": 33538,
+  "machine": 3202,
+  "good": 282,
+  "verified": 12,
+  "persistent": 61,
+  "reasons": {
+   "fill rate > 100/day": 1344,
+   "no sleep gap": 776,
+   "two-sided quoting": 370,
+   "sub-second fills": 308,
+   "near-zero edge churn": 271,
+   "API-like sizes": 82,
+   "metronome timing": 51
+  }
+ },
+ {
+  "date": "2026-06-29",
+  "screened": 32340,
+  "machine": 2584,
+  "good": 286,
+  "verified": 7,
+  "persistent": 42,
+  "reasons": {
+   "no sleep gap": 798,
+   "fill rate > 100/day": 694,
+   "two-sided quoting": 364,
+   "sub-second fills": 314,
+   "near-zero edge churn": 285,
+   "API-like sizes": 75,
+   "metronome timing": 54
+  }
+ },
+ {
+  "date": "2026-07-06",
+  "screened": 31923,
+  "machine": 2545,
+  "good": 272,
+  "verified": 5,
+  "persistent": 47,
+  "reasons": {
+   "no sleep gap": 763,
+   "fill rate > 100/day": 677,
+   "two-sided quoting": 356,
+   "sub-second fills": 326,
+   "near-zero edge churn": 292,
+   "API-like sizes": 74,
+   "metronome timing": 57
+  }
+ },
+ {
+  "date": "2026-07-13",
+  "screened": 30728,
+  "machine": 2378,
+  "good": 251,
+  "verified": 7,
+  "persistent": 50,
+  "reasons": {
+   "no sleep gap": 750,
+   "fill rate > 100/day": 636,
+   "sub-second fills": 319,
+   "two-sided quoting": 317,
+   "near-zero edge churn": 245,
+   "API-like sizes": 62,
+   "metronome timing": 49
+  }
+ },
+ {
+  "date": "2026-07-20",
+  "screened": 29271,
+  "machine": 2165,
+  "good": 236,
+  "verified": 12,
+  "persistent": 37,
+  "reasons": {
+   "no sleep gap": 675,
+   "fill rate > 100/day": 576,
+   "two-sided quoting": 299,
+   "sub-second fills": 287,
+   "near-zero edge churn": 227,
+   "API-like sizes": 61,
+   "metronome timing": 40
+  }
+ },
+ {
+  "date": "2026-07-27",
+  "screened": 29237,
+  "machine": 2091,
+  "good": 244,
+  "verified": 16,
+  "persistent": 44,
+  "reasons": {
+   "no sleep gap": 635,
+   "fill rate > 100/day": 556,
+   "sub-second fills": 293,
+   "two-sided quoting": 282,
+   "near-zero edge churn": 212,
+   "API-like sizes": 62,
+   "metronome timing": 51
+  }
+ },
+ {
+  "date": "2026-08-03",
+  "screened": 28940,
+  "machine": 2126,
+  "good": 242,
+  "verified": 20,
+  "persistent": 40,
+  "reasons": {
+   "no sleep gap": 661,
+   "fill rate > 100/day": 585,
+   "sub-second fills": 300,
+   "two-sided quoting": 261,
+   "near-zero edge churn": 203,
+   "API-like sizes": 60,
+   "metronome timing": 56
+  }
+ },
+ {
+  "date": "2026-08-10",
+  "screened": 29165,
+  "machine": 2114,
+  "good": 283,
+  "verified": 16,
+  "persistent": 44,
+  "reasons": {
+   "no sleep gap": 633,
+   "fill rate > 100/day": 601,
+   "sub-second fills": 294,
+   "two-sided quoting": 271,
+   "near-zero edge churn": 189,
+   "API-like sizes": 69,
+   "metronome timing": 57
+  }
+ },
+ {
+  "date": "2026-08-17",
+  "screened": 29416,
+  "machine": 2088,
+  "good": 281,
+  "verified": 15,
+  "persistent": 48,
+  "reasons": {
+   "no sleep gap": 620,
+   "fill rate > 100/day": 575,
+   "sub-second fills": 298,
+   "two-sided quoting": 269,
+   "near-zero edge churn": 208,
+   "API-like sizes": 60,
+   "metronome timing": 58
+  }
+ },
+ {
+  "date": "2026-08-24",
+  "screened": 30176,
+  "machine": 2104,
+  "good": 289,
+  "verified": 19,
+  "persistent": 37,
+  "reasons": {
+   "no sleep gap": 628,
+   "fill rate > 100/day": 598,
+   "sub-second fills": 303,
+   "two-sided quoting": 253,
+   "near-zero edge churn": 193,
+   "API-like sizes": 75,
+   "metronome timing": 54
+  }
+ },
+ {
+  "date": "2026-08-31",
+  "screened": 31375,
+  "machine": 2153,
+  "good": 329,
+  "verified": 19,
+  "persistent": 40,
+  "reasons": {
+   "no sleep gap": 650,
+   "fill rate > 100/day": 604,
+   "sub-second fills": 296,
+   "two-sided quoting": 271,
+   "near-zero edge churn": 219,
+   "API-like sizes": 59,
+   "metronome timing": 54
+  }
+ },
+ {
+  "date": "2026-09-07",
+  "screened": 32863,
+  "machine": 2169,
+  "good": 318,
+  "verified": 25,
+  "persistent": 48,
+  "reasons": {
+   "no sleep gap": 667,
+   "fill rate > 100/day": 579,
+   "sub-second fills": 295,
+   "two-sided quoting": 273,
+   "near-zero edge churn": 231,
+   "API-like sizes": 65,
+   "metronome timing": 59
+  }
+ },
+ {
+  "date": "2026-09-14",
+  "screened": 33782,
+  "machine": 2131,
+  "good": 323,
+  "verified": 25,
+  "persistent": 52,
+  "reasons": {
+   "no sleep gap": 683,
+   "fill rate > 100/day": 476,
+   "sub-second fills": 306,
+   "two-sided quoting": 286,
+   "near-zero edge churn": 244,
+   "API-like sizes": 68,
+   "metronome timing": 68
+  }
+ },
+ {
+  "date": "2026-09-21",
+  "screened": 34465,
+  "machine": 2126,
+  "good": 335,
+  "verified": 29,
+  "persistent": 53,
+  "reasons": {
+   "no sleep gap": 696,
+   "fill rate > 100/day": 480,
+   "two-sided quoting": 299,
+   "sub-second fills": 287,
+   "near-zero edge churn": 234,
+   "metronome timing": 66,
+   "API-like sizes": 64
+  }
+ },
+ {
+  "date": "2026-09-28",
+  "screened": 35312,
+  "machine": 2163,
+  "good": 317,
+  "verified": 29,
+  "persistent": 37,
+  "reasons": {
+   "no sleep gap": 692,
+   "fill rate > 100/day": 484,
+   "sub-second fills": 290,
+   "two-sided quoting": 286,
+   "near-zero edge churn": 255,
+   "API-like sizes": 92,
+   "metronome timing": 64
+  }
+ },
+ {
+  "date": "2026-10-05",
+  "screened": 36808,
+  "machine": 2202,
+  "good": 283,
+  "verified": 26,
+  "persistent": 39,
+  "reasons": {
+   "no sleep gap": 706,
+   "fill rate > 100/day": 478,
+   "near-zero edge churn": 292,
+   "sub-second fills": 289,
+   "two-sided quoting": 286,
+   "API-like sizes": 92,
+   "metronome timing": 59
+  }
+ },
+ {
+  "date": "2026-10-12",
+  "screened": 36978,
+  "machine": 2120,
+  "good": 238,
+  "verified": 20,
+  "persistent": 35,
+  "reasons": {
+   "no sleep gap": 687,
+   "fill rate > 100/day": 471,
+   "near-zero edge churn": 282,
+   "two-sided quoting": 276,
+   "sub-second fills": 255,
+   "API-like sizes": 86,
+   "metronome timing": 63
+  }
+ },
+ {
+  "date": "2026-10-19",
+  "screened": 36729,
+  "machine": 2004,
+  "good": 214,
+  "verified": 20,
+  "persistent": 35,
+  "reasons": {
+   "no sleep gap": 669,
+   "fill rate > 100/day": 432,
+   "near-zero edge churn": 289,
+   "two-sided quoting": 251,
+   "sub-second fills": 223,
+   "API-like sizes": 80,
+   "metronome timing": 60
+  }
+ },
+ {
+  "date": "2026-10-26",
+  "screened": 35964,
+  "machine": 1960,
+  "good": 178,
+  "verified": 10,
+  "persistent": 31,
+  "reasons": {
+   "no sleep gap": 677,
+   "fill rate > 100/day": 413,
+   "near-zero edge churn": 288,
+   "two-sided quoting": 241,
+   "sub-second fills": 213,
+   "API-like sizes": 71,
+   "metronome timing": 57
+  }
+ },
+ {
+  "date": "2026-11-02",
+  "screened": 36262,
+  "machine": 1858,
+  "good": 173,
+  "verified": 15,
+  "persistent": 30,
+  "reasons": {
+   "no sleep gap": 660,
+   "fill rate > 100/day": 379,
+   "near-zero edge churn": 276,
+   "two-sided quoting": 212,
+   "sub-second fills": 198,
+   "API-like sizes": 75,
+   "metronome timing": 58
+  }
+ },
+ {
+  "date": "2026-11-09",
+  "screened": 38288,
+  "machine": 1905,
+  "good": 194,
+  "verified": 13,
+  "persistent": 24,
+  "reasons": {
+   "no sleep gap": 709,
+   "fill rate > 100/day": 364,
+   "near-zero edge churn": 288,
+   "two-sided quoting": 226,
+   "sub-second fills": 198,
+   "API-like sizes": 62,
+   "metronome timing": 58
+  }
+ },
+ {
+  "date": "2026-11-16",
+  "screened": 40212,
+  "machine": 2069,
+  "good": 205,
+  "verified": 12,
+  "persistent": 30,
+  "reasons": {
+   "no sleep gap": 763,
+   "fill rate > 100/day": 382,
+   "near-zero edge churn": 329,
+   "two-sided quoting": 235,
+   "sub-second fills": 234,
+   "API-like sizes": 71,
+   "metronome timing": 55
+  }
+ }
+]

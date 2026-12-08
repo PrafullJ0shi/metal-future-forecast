@@ -74,6 +74,7 @@ jobs:
             data/history_gold.json
             data/history_silver.json
             data/cohort.json
+            data/herd_state.json
             site/data/signal.json
             site/data/history_gold.json
             site/data/history_silver.json

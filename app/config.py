@@ -16,7 +16,10 @@ LEADERBOARD_CACHE = CACHE_DIR / "leaderboard.json"
 LEADERBOARD_META = CACHE_DIR / "leaderboard_meta.json"
 # v3 wallet audit (research/wallets/audit.py): market makers / bots dropped, verified metal traders added
 WALLET_SCREEN_JSON = DATA_DIR / "wallet_screen.json"
-MAX_ADDED = 100
+MAX_ADDED = 250
+# v4 herd method: tiered metal wallets (research/v4/live_wallets.py) and the meter's own state (hysteresis, entries, call log)
+HERD_WALLETS_JSON = DATA_DIR / "herd_wallets.json"
+HERD_STATE_JSON = DATA_DIR / "herd_state.json"
 
 LEADERBOARD_URL = "https://stats-data.hyperliquid.xyz/Mainnet/leaderboard"
 INFO_URL = "https://api.hyperliquid.xyz/info"

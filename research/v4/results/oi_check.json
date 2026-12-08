@@ -1,0 +1,22 @@
+{
+ "xyz:GOLD": {
+  "hours": 2236,
+  "level_corr": 1.0,
+  "change24_corr": 1.0,
+  "slope": 2.001,
+  "offset_oz": -0.1,
+  "offset_sd_oz": 7.68,
+  "mean_oi_oz": 14446.2,
+  "max_abs_err_pct": 2.2037
+ },
+ "xyz:SILVER": {
+  "hours": 2236,
+  "level_corr": 1.0,
+  "change24_corr": 1.0,
+  "slope": 2.0,
+  "offset_oz": 20.3,
+  "offset_sd_oz": 597.42,
+  "mean_oi_oz": 645502.0,
+  "max_abs_err_pct": 2.1855
+ }
+}

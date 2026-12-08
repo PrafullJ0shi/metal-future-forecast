@@ -1,0 +1,398 @@
+{
+ "label": "paper / untested, not financial advice",
+ "M1": {
+  "rows": 12006,
+  "last_row": "2026-12-04",
+  "variants": {
+   "v3_features": {
+    "auc": 0.5144,
+    "hit": 0.5137,
+    "rows": 5486,
+    "base_rate_up": 0.5474,
+    "gold": {
+     "strategy": {
+      "from": "2016-01-04",
+      "to": "2026-12-07",
+      "bars": 2747,
+      "total_return": -0.5818,
+      "cagr": -0.0769,
+      "sharpe": -0.484,
+      "max_dd": -0.6366,
+      "exposure": 0.636,
+      "trades": 970,
+      "sharpe_diff_vs_hold_ci95": [
+       -1.932,
+       -0.596
+      ],
+      "verdict": "does not beat baselines"
+     },
+     "baselines": {
+      "buy_and_hold": {
+       "from": "2016-01-05",
+       "to": "2026-12-07",
+       "bars": 2746,
+       "total_return": 2.5528,
+       "cagr": 0.1234,
+       "sharpe": 0.755,
+       "max_dd": -0.3428,
+       "exposure": 1.0,
+       "trades": 1
+      },
+      "flat": {
+       "from": "2016-01-04",
+       "to": "2026-12-07",
+       "bars": 2747,
+       "total_return": 0.0,
+       "cagr": 0.0,
+       "sharpe": 0.0,
+       "max_dd": 0.0,
+       "exposure": 0.0,
+       "trades": 0
+      },
+      "momentum_20d": {
+       "from": "2016-01-04",
+       "to": "2026-12-07",
+       "bars": 2747,
+       "total_return": -0.6118,
+       "cagr": -0.0832,
+       "sharpe": -0.408,
+       "max_dd": -0.7495,
+       "exposure": 1.0,
+       "trades": 304
+      }
+     }
+    },
+    "silver": {
+     "strategy": {
+      "from": "2016-01-04",
+      "to": "2026-12-07",
+      "bars": 2747,
+      "total_return": -0.8163,
+      "cagr": -0.144,
+      "sharpe": -0.432,
+      "max_dd": -0.8712,
+      "exposure": 0.637,
+      "trades": 1043,
+      "sharpe_diff_vs_hold_ci95": [
+       -1.667,
+       -0.245
+      ],
+      "verdict": "does not beat baselines"
+     },
+     "baselines": {
+      "buy_and_hold": {
+       "from": "2016-01-05",
+       "to": "2026-12-07",
+       "bars": 2746,
+       "total_return": 2.3412,
+       "cagr": 0.1171,
+       "sharpe": 0.501,
+       "max_dd": -0.6574,
+       "exposure": 1.0,
+       "trades": 1
+      },
+      "flat": {
+       "from": "2016-01-04",
+       "to": "2026-12-07",
+       "bars": 2747,
+       "total_return": 0.0,
+       "cagr": 0.0,
+       "sharpe": 0.0,
+       "max_dd": 0.0,
+       "exposure": 0.0,
+       "trades": 0
+      },
+      "momentum_20d": {
+       "from": "2016-01-04",
+       "to": "2026-12-07",
+       "bars": 2747,
+       "total_return": -0.7954,
+       "cagr": -0.1355,
+       "sharpe": -0.256,
+       "max_dd": -0.888,
+       "exposure": 1.0,
+       "trades": 299
+      }
+     }
+    }
+   },
+   "v3_plus_outside_context": {
+    "auc": 0.5184,
+    "hit": 0.5224,
+    "rows": 5486,
+    "base_rate_up": 0.5474,
+    "gold": {
+     "strategy": {
+      "from": "2016-01-04",
+      "to": "2026-12-07",
+      "bars": 2747,
+      "total_return": -0.8001,
+      "cagr": -0.1373,
+      "sharpe": -0.913,
+      "max_dd": -0.8244,
+      "exposure": 0.703,
+      "trades": 983,
+      "sharpe_diff_vs_hold_ci95": [
+       -2.284,
+       -1.058
+      ],
+      "verdict": "does not beat baselines"
+     },
+     "baselines": {
+      "buy_and_hold": {
+       "from": "2016-01-05",
+       "to": "2026-12-07",
+       "bars": 2746,
+       "total_return": 2.5528,
+       "cagr": 0.1234,
+       "sharpe": 0.755,
+       "max_dd": -0.3428,
+       "exposure": 1.0,
+       "trades": 1
+      },
+      "flat": {
+       "from": "2016-01-04",
+       "to": "2026-12-07",
+       "bars": 2747,
+       "total_return": 0.0,
+       "cagr": 0.0,
+       "sharpe": 0.0,
+       "max_dd": 0.0,
+       "exposure": 0.0,
+       "trades": 0
+      },
+      "momentum_20d": {
+       "from": "2016-01-04",
+       "to": "2026-12-07",
+       "bars": 2747,
+       "total_return": -0.6118,
+       "cagr": -0.0832,
+       "sharpe": -0.408,
+       "max_dd": -0.7495,
+       "exposure": 1.0,
+       "trades": 304
+      }
+     }
+    },
+    "silver": {
+     "strategy": {
+      "from": "2016-01-04",
+      "to": "2026-12-07",
+      "bars": 2747,
+      "total_return": -0.7686,
+      "cagr": -0.1256,
+      "sharpe": -0.359,
+      "max_dd": -0.8212,
+      "exposure": 0.664,
+      "trades": 1055,
+      "sharpe_diff_vs_hold_ci95": [
+       -1.606,
+       -0.109
+      ],
+      "verdict": "does not beat baselines"
+     },
+     "baselines": {
+      "buy_and_hold": {
+       "from": "2016-01-05",
+       "to": "2026-12-07",
+       "bars": 2746,
+       "total_return": 2.3412,
+       "cagr": 0.1171,
+       "sharpe": 0.501,
+       "max_dd": -0.6574,
+       "exposure": 1.0,
+       "trades": 1
+      },
+      "flat": {
+       "from": "2016-01-04",
+       "to": "2026-12-07",
+       "bars": 2747,
+       "total_return": 0.0,
+       "cagr": 0.0,
+       "sharpe": 0.0,
+       "max_dd": 0.0,
+       "exposure": 0.0,
+       "trades": 0
+      },
+      "momentum_20d": {
+       "from": "2016-01-04",
+       "to": "2026-12-07",
+       "bars": 2747,
+       "total_return": -0.7954,
+       "cagr": -0.1355,
+       "sharpe": -0.256,
+       "max_dd": -0.888,
+       "exposure": 1.0,
+       "trades": 299
+      }
+     }
+    }
+   }
+  },
+  "feature_gain_share": {
+   "ratio_z": 0.0974,
+   "macro": 0.0897,
+   "vix": 0.0785,
+   "usd_chg5": 0.0662,
+   "cu_ret20": 0.0592,
+   "atr_pct": 0.0579,
+   "real_chg5": 0.0505,
+   "c_sma50": 0.0481,
+   "ret_20": 0.0481,
+   "c_sma200": 0.0478,
+   "chr_spread5": 0.0445,
+   "chr_pup5": 0.0407,
+   "vix_chg5": 0.038,
+   "chr_med1": 0.0366,
+   "ret_3": 0.0306,
+   "rsi14": 0.0294,
+   "chr_med5": 0.0286,
+   "pos20": 0.0255,
+   "ret_5": 0.0252,
+   "ret_10": 0.022,
+   "c_sma20": 0.0211,
+   "ret_1": 0.01,
+   "metal_id": 0.0044
+  }
+ },
+ "M2": {
+  "note": "short sample, descriptive only; no 'beats' claim",
+  "test_from": "2026-06-01",
+  "rows_scored": 340,
+  "auc": 0.5613,
+  "hit": 0.5385,
+  "base_rate_up": 0.4349,
+  "gold": {
+   "strategy": {
+    "from": "2026-06-01",
+    "to": "2026-11-16",
+    "bars": 169,
+    "total_return": 0.207,
+    "cagr": 0.5014,
+    "sharpe": 1.845,
+    "max_dd": -0.0947,
+    "exposure": 0.864,
+    "trades": 65,
+    "sharpe_diff_vs_hold_ci95": [
+     -1.248,
+     7.874
+    ],
+    "verdict": "descriptive only (the locked rules allow no claim on this sample)",
+    "net_exposure": -0.541,
+    "short_days_share": 0.706
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2026-06-02",
+     "to": "2026-11-16",
+     "bars": 168,
+     "total_return": -0.1703,
+     "cagr": -0.3334,
+     "sharpe": -1.46,
+     "max_dd": -0.1977,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2026-06-01",
+     "to": "2026-11-16",
+     "bars": 169,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_5d": {
+     "from": "2026-06-01",
+     "to": "2026-11-16",
+     "bars": 169,
+     "total_return": -0.2243,
+     "cagr": -0.4222,
+     "sharpe": -2.021,
+     "max_dd": -0.3122,
+     "exposure": 1.0,
+     "trades": 38
+    },
+    "always_short": {
+     "from": "2026-06-01",
+     "to": "2026-11-16",
+     "bars": 169,
+     "total_return": 0.1824,
+     "cagr": 0.436,
+     "sharpe": 1.546,
+     "max_dd": -0.1474,
+     "exposure": 1.0,
+     "trades": 1
+    }
+   }
+  },
+  "silver": {
+   "strategy": {
+    "from": "2026-06-01",
+    "to": "2026-11-16",
+    "bars": 169,
+    "total_return": 0.4347,
+    "cagr": 1.1804,
+    "sharpe": 2.108,
+    "max_dd": -0.1601,
+    "exposure": 0.817,
+    "trades": 95,
+    "sharpe_diff_vs_hold_ci95": [
+     0.792,
+     7.782
+    ],
+    "verdict": "descriptive only (the locked rules allow no claim on this sample)",
+    "net_exposure": -0.259,
+    "short_days_share": 0.541
+   },
+   "baselines": {
+    "buy_and_hold": {
+     "from": "2026-06-02",
+     "to": "2026-11-16",
+     "bars": 168,
+     "total_return": -0.3961,
+     "cagr": -0.6657,
+     "sharpe": -2.199,
+     "max_dd": -0.3939,
+     "exposure": 1.0,
+     "trades": 1
+    },
+    "flat": {
+     "from": "2026-06-01",
+     "to": "2026-11-16",
+     "bars": 169,
+     "total_return": 0.0,
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "max_dd": 0.0,
+     "exposure": 0.0,
+     "trades": 0
+    },
+    "momentum_5d": {
+     "from": "2026-06-01",
+     "to": "2026-11-16",
+     "bars": 169,
+     "total_return": -0.1059,
+     "cagr": -0.2148,
+     "sharpe": -0.308,
+     "max_dd": -0.3121,
+     "exposure": 1.0,
+     "trades": 43
+    },
+    "always_short": {
+     "from": "2026-06-01",
+     "to": "2026-11-16",
+     "bars": 169,
+     "total_return": 0.517,
+     "cagr": 1.4597,
+     "sharpe": 2.226,
+     "max_dd": -0.2094,
+     "exposure": 1.0,
+     "trades": 1
+    }
+   }
+  }
+ }
+}

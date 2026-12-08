@@ -47,6 +47,8 @@ def main():
     workers = int(sys.argv[3]) if len(sys.argv) > 3 else 4
     days = [(a + dt.timedelta(d)).isoformat() for d in range((b - a).days + 1)]
     tasks = [("xyz", d) for d in days] + [(dx, d) for dx in COINS if dx != "xyz" for d in days]
+    # flx, km, vntl stop in June 2026 and io, mkts never had metal fills: skip them after 30 Jun
+    tasks = [t for t in tasks if (t[1] <= '2026-06-30' or t[0] in ('xyz', 'cash', 'hyna'))]
     tasks = [t for t in tasks if not (OUT / t[0] / f"{t[1]}.parquet").exists() and not (OUT / t[0] / f"{t[1]}.none").exists()]
     print(len(tasks), "files to fetch", flush=True)
     t0 = time.time(); n = 0

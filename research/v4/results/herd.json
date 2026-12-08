@@ -1,0 +1,519 @@
+{
+ "generated_utc": "2026-12-08T12:32:13.434183+00:00",
+ "label": "paper / untested, not financial advice",
+ "test": [
+  "2026-04-01 00:00:00+00:00",
+  "2026-11-17 23:00:00+00:00"
+ ],
+ "metals": {
+  "gold": {
+   "buy_hold": {
+    "return_pct": -22.65,
+    "start": 4694.6,
+    "end": 3853.0
+   },
+   "inputs_coverage": {
+    "in_count_all": 1.0,
+    "in_count_verified": 0.882,
+    "in_count_persistent": 0.975,
+    "in_size_capped": 1.0,
+    "in_fresh_entries": 0.152,
+    "in_trend_24h": 1.0,
+    "in_funding": 1.0,
+    "in_oi_flow": 0.998
+   },
+   "meter": {
+    "label_counts": {
+     "raw_buy": 904,
+     "raw_sell": 407,
+     "hours": 5544
+    },
+    "raw_label_flips": 464,
+    "stable_label_changes": 53
+   },
+   "voters_median": {
+    "all": 38.0,
+    "verified": 4.0,
+    "persistent": 8.0
+   }
+  },
+  "silver": {
+   "buy_hold": {
+    "return_pct": -41.59,
+    "start": 74.924,
+    "end": 47.49
+   },
+   "inputs_coverage": {
+    "in_count_all": 1.0,
+    "in_count_verified": 0.887,
+    "in_count_persistent": 0.962,
+    "in_size_capped": 1.0,
+    "in_fresh_entries": 0.429,
+    "in_trend_24h": 1.0,
+    "in_funding": 1.0,
+    "in_oi_flow": 1.0
+   },
+   "meter": {
+    "label_counts": {
+     "raw_buy": 1580,
+     "raw_sell": 58,
+     "hours": 5544
+    },
+    "raw_label_flips": 761,
+    "stable_label_changes": 81
+   },
+   "voters_median": {
+    "all": 51.0,
+    "verified": 6.0,
+    "persistent": 10.0
+   }
+  }
+ },
+ "signals": {
+  "S1": {
+   "all": {
+    "trades": 94,
+    "win_rate": 0.351,
+    "mean_R": -0.2424,
+    "total_R": -22.78,
+    "ci_low": -0.4738,
+    "ci_high": 0.0079,
+    "tp1_share": 0.17,
+    "median_hours": 34.5,
+    "sum_ret_pct": -26.18
+   },
+   "gold": {
+    "trades": 41,
+    "win_rate": 0.366,
+    "mean_R": -0.325,
+    "total_R": -13.33,
+    "ci_low": -0.6605,
+    "ci_high": 0.0309,
+    "tp1_share": 0.171,
+    "median_hours": 36.0,
+    "sum_ret_pct": -12.26
+   },
+   "silver": {
+    "trades": 53,
+    "win_rate": 0.34,
+    "mean_R": -0.1784,
+    "total_R": -9.46,
+    "ci_low": -0.4842,
+    "ci_high": 0.1552,
+    "tp1_share": 0.17,
+    "median_hours": 33.0,
+    "sum_ret_pct": -13.92
+   },
+   "first_half": {
+    "trades": 52,
+    "win_rate": 0.365,
+    "mean_R": -0.136,
+    "total_R": -7.07,
+    "ci_low": -0.4818,
+    "ci_high": 0.2216,
+    "tp1_share": 0.212,
+    "median_hours": 33.5,
+    "sum_ret_pct": -6.04
+   },
+   "second_half": {
+    "trades": 42,
+    "win_rate": 0.333,
+    "mean_R": -0.3741,
+    "total_R": -15.71,
+    "ci_low": -0.6596,
+    "ci_high": -0.0624,
+    "tp1_share": 0.119,
+    "median_hours": 36.5,
+    "sum_ret_pct": -20.14
+   },
+   "random_mean_R": -0.2775,
+   "random_p": 0.3866,
+   "holm_p": 0.7732
+  },
+  "S2": {
+   "all": {
+    "trades": 78,
+    "win_rate": 0.449,
+    "mean_R": 0.0273,
+    "total_R": 2.13,
+    "ci_low": -0.2655,
+    "ci_high": 0.3225,
+    "tp1_share": 0.282,
+    "median_hours": 35.5,
+    "sum_ret_pct": 8.19
+   },
+   "gold": {
+    "trades": 36,
+    "win_rate": 0.472,
+    "mean_R": 0.1141,
+    "total_R": 4.11,
+    "ci_low": -0.3462,
+    "ci_high": 0.5879,
+    "tp1_share": 0.333,
+    "median_hours": 44.0,
+    "sum_ret_pct": 8.43
+   },
+   "silver": {
+    "trades": 42,
+    "win_rate": 0.429,
+    "mean_R": -0.0472,
+    "total_R": -1.98,
+    "ci_low": -0.3974,
+    "ci_high": 0.3377,
+    "tp1_share": 0.238,
+    "median_hours": 25.0,
+    "sum_ret_pct": -0.25
+   },
+   "first_half": {
+    "trades": 44,
+    "win_rate": 0.409,
+    "mean_R": -0.1334,
+    "total_R": -5.87,
+    "ci_low": -0.479,
+    "ci_high": 0.2409,
+    "tp1_share": 0.25,
+    "median_hours": 38.0,
+    "sum_ret_pct": -2.39
+   },
+   "second_half": {
+    "trades": 34,
+    "win_rate": 0.5,
+    "mean_R": 0.2352,
+    "total_R": 8.0,
+    "ci_low": -0.2255,
+    "ci_high": 0.7094,
+    "tp1_share": 0.324,
+    "median_hours": 31.0,
+    "sum_ret_pct": 10.58
+   },
+   "random_mean_R": -0.259,
+   "random_p": 0.0263,
+   "holm_p": 0.1052
+  },
+  "S3": {
+   "all": {
+    "trades": 250,
+    "win_rate": 0.372,
+    "mean_R": -0.1966,
+    "total_R": -49.16,
+    "ci_low": -0.3538,
+    "ci_high": -0.032,
+    "tp1_share": 0.2,
+    "median_hours": 25.5,
+    "sum_ret_pct": -44.69
+   },
+   "gold": {
+    "trades": 112,
+    "win_rate": 0.366,
+    "mean_R": -0.3335,
+    "total_R": -37.36,
+    "ci_low": -0.5699,
+    "ci_high": -0.0882,
+    "tp1_share": 0.196,
+    "median_hours": 26.5,
+    "sum_ret_pct": -26.17
+   },
+   "silver": {
+    "trades": 138,
+    "win_rate": 0.377,
+    "mean_R": -0.0855,
+    "total_R": -11.8,
+    "ci_low": -0.2957,
+    "ci_high": 0.1309,
+    "tp1_share": 0.203,
+    "median_hours": 25.0,
+    "sum_ret_pct": -18.52
+   },
+   "first_half": {
+    "trades": 130,
+    "win_rate": 0.431,
+    "mean_R": 0.0071,
+    "total_R": 0.92,
+    "ci_low": -0.2228,
+    "ci_high": 0.248,
+    "tp1_share": 0.238,
+    "median_hours": 29.0,
+    "sum_ret_pct": -3.19
+   },
+   "second_half": {
+    "trades": 120,
+    "win_rate": 0.308,
+    "mean_R": -0.4174,
+    "total_R": -50.09,
+    "ci_low": -0.6215,
+    "ci_high": -0.2009,
+    "tp1_share": 0.158,
+    "median_hours": 23.0,
+    "sum_ret_pct": -41.5
+   },
+   "random_mean_R": -0.2679,
+   "random_p": 0.1834,
+   "holm_p": 0.5502
+  },
+  "S4": {
+   "all": {
+    "trades": 95,
+    "win_rate": 0.389,
+    "mean_R": -0.0703,
+    "total_R": -6.68,
+    "ci_low": -0.3267,
+    "ci_high": 0.1934,
+    "tp1_share": 0.253,
+    "median_hours": 40.0,
+    "sum_ret_pct": -17.36
+   },
+   "gold": {
+    "trades": 43,
+    "win_rate": 0.419,
+    "mean_R": -0.0644,
+    "total_R": -2.77,
+    "ci_low": -0.4416,
+    "ci_high": 0.3521,
+    "tp1_share": 0.256,
+    "median_hours": 41.0,
+    "sum_ret_pct": -5.82
+   },
+   "silver": {
+    "trades": 52,
+    "win_rate": 0.365,
+    "mean_R": -0.0752,
+    "total_R": -3.91,
+    "ci_low": -0.409,
+    "ci_high": 0.2724,
+    "tp1_share": 0.25,
+    "median_hours": 31.0,
+    "sum_ret_pct": -11.55
+   },
+   "first_half": {
+    "trades": 52,
+    "win_rate": 0.288,
+    "mean_R": -0.3599,
+    "total_R": -18.72,
+    "ci_low": -0.6475,
+    "ci_high": -0.0366,
+    "tp1_share": 0.173,
+    "median_hours": 31.5,
+    "sum_ret_pct": -34.18
+   },
+   "second_half": {
+    "trades": 43,
+    "win_rate": 0.512,
+    "mean_R": 0.28,
+    "total_R": 12.04,
+    "ci_low": -0.1226,
+    "ci_high": 0.6919,
+    "tp1_share": 0.349,
+    "median_hours": 44.0,
+    "sum_ret_pct": 16.81
+   },
+   "random_mean_R": -0.0728,
+   "random_p": 0.4895,
+   "holm_p": 0.7732
+  },
+  "TREND": {
+   "all": {
+    "trades": 187,
+    "win_rate": 0.358,
+    "mean_R": -0.1157,
+    "total_R": -21.63,
+    "ci_low": -0.3167,
+    "ci_high": 0.0921,
+    "tp1_share": 0.262,
+    "median_hours": 28.0,
+    "sum_ret_pct": -14.22
+   },
+   "gold": {
+    "trades": 97,
+    "win_rate": 0.33,
+    "mean_R": -0.2896,
+    "total_R": -28.09,
+    "ci_low": -0.575,
+    "ci_high": 0.0108,
+    "tp1_share": 0.258,
+    "median_hours": 28.0,
+    "sum_ret_pct": -18.18
+   },
+   "silver": {
+    "trades": 90,
+    "win_rate": 0.389,
+    "mean_R": 0.0718,
+    "total_R": 6.46,
+    "ci_low": -0.201,
+    "ci_high": 0.3522,
+    "tp1_share": 0.267,
+    "median_hours": 33.5,
+    "sum_ret_pct": 3.96
+   },
+   "first_half": {
+    "trades": 97,
+    "win_rate": 0.433,
+    "mean_R": 0.0952,
+    "total_R": 9.23,
+    "ci_low": -0.1908,
+    "ci_high": 0.3861,
+    "tp1_share": 0.33,
+    "median_hours": 35.0,
+    "sum_ret_pct": 11.61
+   },
+   "second_half": {
+    "trades": 90,
+    "win_rate": 0.278,
+    "mean_R": -0.3429,
+    "total_R": -30.86,
+    "ci_low": -0.6152,
+    "ci_high": -0.0492,
+    "tp1_share": 0.189,
+    "median_hours": 23.5,
+    "sum_ret_pct": -25.83
+   },
+   "random_mean_R": -0.2059,
+   "random_p": 0.1752
+  }
+ },
+ "s1_pass_rule": {
+  "a_mean_ci_above_zero": false,
+  "b_holm_p_below_005": false,
+  "c_beats_trend_only": false,
+  "d_both_halves_positive": false,
+  "e_at_least_30_trades": true,
+  "beats_the_baselines": false
+ },
+ "best_honest_variant": {
+  "name": "S2",
+  "trades": 78,
+  "win_rate": 0.449,
+  "mean_R": 0.0273,
+  "total_R": 2.13,
+  "ci_low": -0.2655,
+  "ci_high": 0.3225,
+  "tp1_share": 0.282,
+  "median_hours": 35.5,
+  "sum_ret_pct": 8.19,
+  "holm_p": 0.1052
+ },
+ "sensitivity_descriptive": {
+  "25.0": {
+   "trades": 127,
+   "win_rate": 0.323,
+   "mean_R": -0.2938,
+   "total_R": -37.31,
+   "ci_low": -0.5025,
+   "ci_high": -0.0752,
+   "tp1_share": 0.142,
+   "median_hours": 34.0,
+   "sum_ret_pct": -38.42
+  },
+  "30.0": {
+   "trades": 94,
+   "win_rate": 0.351,
+   "mean_R": -0.2424,
+   "total_R": -22.78,
+   "ci_low": -0.4738,
+   "ci_high": 0.0079,
+   "tp1_share": 0.17,
+   "median_hours": 34.5,
+   "sum_ret_pct": -26.18
+  },
+  "35.0": {
+   "trades": 66,
+   "win_rate": 0.303,
+   "mean_R": -0.279,
+   "total_R": -18.41,
+   "ci_low": -0.5573,
+   "ci_high": 0.0191,
+   "tp1_share": 0.167,
+   "median_hours": 34.0,
+   "sum_ret_pct": -18.44
+  }
+ },
+ "ablation_descriptive": {
+  "count_all": {
+   "trades": 112,
+   "win_rate": 0.321,
+   "mean_R": -0.3205,
+   "total_R": -35.89,
+   "ci_low": -0.5227,
+   "ci_high": -0.1101,
+   "tp1_share": 0.143,
+   "median_hours": 33.5,
+   "sum_ret_pct": -41.73
+  },
+  "count_verified": {
+   "trades": 101,
+   "win_rate": 0.307,
+   "mean_R": -0.3316,
+   "total_R": -33.49,
+   "ci_low": -0.5507,
+   "ci_high": -0.1046,
+   "tp1_share": 0.139,
+   "median_hours": 33.0,
+   "sum_ret_pct": -43.09
+  },
+  "count_persistent": {
+   "trades": 112,
+   "win_rate": 0.268,
+   "mean_R": -0.3885,
+   "total_R": -43.51,
+   "ci_low": -0.5893,
+   "ci_high": -0.1782,
+   "tp1_share": 0.134,
+   "median_hours": 28.5,
+   "sum_ret_pct": -51.98
+  },
+  "size_capped": {
+   "trades": 103,
+   "win_rate": 0.34,
+   "mean_R": -0.2056,
+   "total_R": -21.18,
+   "ci_low": -0.4347,
+   "ci_high": 0.0389,
+   "tp1_share": 0.175,
+   "median_hours": 33.0,
+   "sum_ret_pct": -20.0
+  },
+  "fresh_entries": {
+   "trades": 76,
+   "win_rate": 0.342,
+   "mean_R": -0.2714,
+   "total_R": -20.62,
+   "ci_low": -0.5239,
+   "ci_high": -0.0004,
+   "tp1_share": 0.145,
+   "median_hours": 35.5,
+   "sum_ret_pct": -20.9
+  },
+  "trend_24h": {
+   "trades": 101,
+   "win_rate": 0.317,
+   "mean_R": -0.2723,
+   "total_R": -27.5,
+   "ci_low": -0.5059,
+   "ci_high": -0.0305,
+   "tp1_share": 0.149,
+   "median_hours": 36.0,
+   "sum_ret_pct": -10.29
+  },
+  "funding": {
+   "trades": 101,
+   "win_rate": 0.386,
+   "mean_R": -0.2437,
+   "total_R": -24.61,
+   "ci_low": -0.4696,
+   "ci_high": -0.012,
+   "tp1_share": 0.188,
+   "median_hours": 36.0,
+   "sum_ret_pct": -17.16
+  },
+  "oi_flow": {
+   "trades": 73,
+   "win_rate": 0.301,
+   "mean_R": -0.3602,
+   "total_R": -26.3,
+   "ci_low": -0.6189,
+   "ci_high": -0.084,
+   "tp1_share": 0.137,
+   "median_hours": 34.0,
+   "sum_ret_pct": -14.36
+  }
+ }
+}

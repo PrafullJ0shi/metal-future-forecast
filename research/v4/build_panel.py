@@ -18,7 +18,7 @@ MACHINE_FPD = 400          # wallet-days with more fills than this skip the timi
 
 def con():
     c = duckdb.connect(str(OUT / "work.duckdb"))
-    c.execute("pragma threads=6; pragma memory_limit='5GB'; pragma temp_directory='/workspace/mff-v4/tmp'")
+    c.execute("pragma threads=6; pragma memory_limit='5GB'; pragma temp_directory='/workspace/mff-v4/tmp'; set TimeZone='UTC'")
     return c
 
 

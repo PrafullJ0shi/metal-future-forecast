@@ -139,4 +139,9 @@ No result here is a forecast or advice. A pass would still be one regime and 7.5
 
 ## Changes after locking
 
-(none yet)
+All four were made on 8 Dec 2026 (IST). None of them changes a rule, a threshold or a baseline that was locked above.
+
+1. **Hour and day buckets in UTC.** The first build of the derived tables ran in the box's local time zone, so hourly bars sat on half-hour boundaries. This was found while checking the rebuilt open interest, before any signal was run. All tables were rebuilt with UTC.
+2. **Open interest check.** Reported in `research/v4/results/oi_check.json`. The rebuilt long-side sum times two equals the Ironflow series (correlation 1.000 on levels and on 24 hour changes, 29 Apr to 31 Jul 2026).
+3. **M2 gets a plain-short yardstick.** After the first M2 run the window turned out to be a falling market, so an "always short" baseline was added beside the three locked baselines, and M2's verdict text was set to "descriptive only", as locked. This only makes M2 harder to flatter.
+4. **Live list.** The live wallet list refreshes the last archive window with fills from the public API for wallets that were good on 18 Nov or four weeks before (and the v3 cohort), then applies the same rules. Wallets that first became good after 18 Nov and were not in that set are not found until the next archive refresh. The live-only checks (account value of at least $10,000 and no machine flag in the herd fastscan table) can only remove wallets.

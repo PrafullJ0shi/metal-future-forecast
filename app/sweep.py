@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import logging
 import sys
@@ -22,6 +23,7 @@ from . import alerts as AL
 from . import config
 from . import enrich as ENRICH
 from . import flow as FL
+from . import herd_live as HL
 from . import market as MK
 from . import store as ST
 from . import tape as TP
@@ -72,13 +74,28 @@ def filter_leaderboard(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return kept
 
 
+class Exclusions(set):
+    """Addresses to drop. Some are kept only as SHA-256 hashes, so the list can hide who they are but still exclude them."""
+    hashes: set = frozenset()
+
+    def __contains__(self, a: object) -> bool:
+        if super().__contains__(a):
+            return True
+        return bool(self.hashes) and isinstance(a, str) and hashlib.sha256(a.lower().encode()).hexdigest() in self.hashes
+
+    def __len__(self) -> int:
+        return super().__len__() + len(self.hashes)
+
+
 def load_screen() -> tuple[set[str], list[str]]:
     """v3 wallet audit: addresses to drop (market makers, bots, hedgers, wash) and verified metal traders to add."""
     try:
         d = json.loads(config.WALLET_SCREEN_JSON.read_text())
     except (OSError, ValueError):
         return set(), []
-    return {a.lower() for a in d.get("exclude", {})}, [r["address"].lower() for r in d.get("include", [])][: config.MAX_ADDED]
+    ex = Exclusions(a.lower() for a in d.get("exclude", {}))
+    ex.hashes = set(d.get("exclude_sha256", []))
+    return ex, [r["address"].lower() for r in d.get("include", [])][: config.MAX_ADDED]
 
 
 def added_rows(rows: list[dict[str, Any]], include: list[str], exclude: set[str]) -> list[dict[str, Any]]:
@@ -318,6 +335,9 @@ async def run_sweep(*, force_portfolio: bool = False) -> dict[str, Any]:
         prev_verdicts: dict[str, Optional[str]] = {}
         prev_metals = previous.get("metals") or {}
         new_metals_state: dict[str, Any] = {}
+        herd_markets: dict[str, Any] = {}
+        herd_summaries: dict[str, Any] = {}
+        herd_histories: dict[str, Any] = {}
         for key, m in config.METALS.items():
             t3 = time.monotonic()
             ctx = ctx_from_ctxs(ctxs.get(m["dex"] or ""), m["coin"]) or {}
@@ -328,6 +348,7 @@ async def run_sweep(*, force_portfolio: bool = False) -> dict[str, Any]:
             mk = await MK.fetch_market(client, m["coin"], now_ms)
             summary = MK.summarise(mk, ctx, mark, now_ms)
             history = ST.load_history(key)
+            herd_markets[key], herd_summaries[key], herd_histories[key] = mk, summary, list(history)
             state = dict(prev_metals.get(key) or {})
             tracker_block, tracker_state = None, {}
             try:
@@ -391,6 +412,13 @@ async def run_sweep(*, force_portfolio: bool = False) -> dict[str, Any]:
             log.info("%s: %s P(long)=%s CI=[%s, %s] L %s / S %s / F %s mark %s", m["label"], body["verdict"],
                      body["p_long"], body["ci_low"], body["ci_high"], body["n_long"], body["n_short"], body["n_flat"], mark)
 
+        herd_block = None
+        try:  # v4 herd reading; it must never stop a snapshot from publishing
+            herd_block = await HL.run_herd(client, accounts=accounts, ctxs=ctxs, markets=herd_markets, summaries=herd_summaries,
+                                           histories=herd_histories, now_ms=now_ms)
+        except Exception as exc:  # noqa: BLE001
+            log.exception("herd reading failed: %s", exc)
+
         reference = {}
         for coin, meta in config.REFERENCE_COINS.items():
             ctx = ctx_from_ctxs(ctxs.get(meta["dex"] or ""), coin) or {}
@@ -429,6 +457,7 @@ async def run_sweep(*, force_portfolio: bool = False) -> dict[str, Any]:
             "equity": "validator-dex account value + xyz builder-dex account value",
         },
         "metals": metals_out,
+        "herd": herd_block,
         "reference": reference,
         "leaderboard": {"url": config.LEADERBOARD_URL, "etag": lb_meta.get("etag"),
                         "last_modified": lb_meta.get("last_modified")},
