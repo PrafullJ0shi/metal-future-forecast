@@ -162,7 +162,7 @@ def test_write_outputs_creates_json_and_three_feeds(tmp_path):
 
 
 def test_enrich_apply_adds_crowding_tilt_and_alert_summary():
-    payload = json.loads(open("data/signal.json").read())
+    payload = json.loads(open("tests/fixtures/signal_frozen.json").read())
     out, state = enrich.apply(payload, {"gold": "LONG", "silver": "SHORT"}, AL.empty_state())
     assert set(out["metals"]["gold"]["crowding"]) >= {"level", "score", "k_to_neutral", "top_shares"}
     assert out["tilt"]["ratio"]["now"] and out["tilt"]["read"]
@@ -181,7 +181,7 @@ def test_enrich_cli_runs_offline_on_a_copy_of_the_site(tmp_path):
 
 
 def test_enrich_uses_stored_voters_and_reports_exact():
-    payload = json.loads(open("data/signal.json").read())
+    payload = json.loads(open("tests/fixtures/signal_frozen.json").read())
     g = payload["metals"]["gold"]
     g["voters"] = [["SHORT", 5.0, 1e6]] * 4 + [["LONG", 1.0, 1e5]] * 2   # 20 short weight, 2 long weight
     out, _ = enrich.apply(payload, None, AL.empty_state())
