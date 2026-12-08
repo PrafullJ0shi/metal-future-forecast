@@ -87,23 +87,19 @@ def detect_entries(prev: dict[str, float], cur: dict[str, float], members: set[s
 def entry_copy(entries: Sequence[dict], now_ms: int, window_ms: int = ENTRY_WINDOW_MS, latest_ms: int | None = None) -> dict:
     """entries: {address, side, t_ms}. Fires when two or more distinct wallets opened the same side inside one window
     and no wallet opened the other side inside it. `latest_ms` bounds how stale the newest entry may be (default: one window)."""
-    horizon = now_ms - (latest_ms if latest_ms is not None else window_ms)
-    recent = [e for e in entries if e["t_ms"] >= horizon]
-    if not recent:
+    if not entries:
         return {"side": None, "n": 0, "entries": []}
-    best = None
-    for anchor in recent:                      # slide a window ending at each recent entry
-        lo = anchor["t_ms"] - window_ms
-        win = [e for e in entries if lo <= e["t_ms"] <= anchor["t_ms"]]
-        by_side: dict[str, set[str]] = {"LONG": set(), "SHORT": set()}
-        for e in win:
-            by_side[e["side"]].add(e["address"])
-        for side, other in (("LONG", "SHORT"), ("SHORT", "LONG")):
-            if len(by_side[side]) >= 2 and not by_side[other]:
-                cand = {"side": side, "n": len(by_side[side]), "entries": [e for e in win if e["side"] == side]}
-                if best is None or cand["n"] > best["n"]:
-                    best = cand
-    return best or {"side": None, "n": 0, "entries": []}
+    newest = max(e["t_ms"] for e in entries)
+    if now_ms - newest > (latest_ms if latest_ms is not None else window_ms):
+        return {"side": None, "n": 0, "entries": []}
+    win = [e for e in entries if newest - window_ms <= e["t_ms"] <= newest]
+    by_side: dict[str, set[str]] = {"LONG": set(), "SHORT": set()}
+    for e in win:
+        by_side[e["side"]].add(e["address"])
+    for side, other in (("LONG", "SHORT"), ("SHORT", "LONG")):
+        if len(by_side[side]) >= 2 and not by_side[other]:
+            return {"side": side, "n": len(by_side[side]), "entries": [e for e in win if e["side"] == side]}
+    return {"side": None, "n": 0, "entries": []}
 
 
 # ---------------------------------------------------------------- the meter
@@ -210,12 +206,12 @@ def make_plan(label: str, mark: float, atr_1h: float, max_leverage: float = 25.0
 
 
 def grade_plan(side: str, entry: float, stop_frac: float, bars: Sequence[Sequence[float]], cost_frac: float = 0.0,
-               funding_per_bar: Sequence[float] | None = None) -> dict:
+               funding_per_bar: Sequence[float] | None = None, bars_per_hour: int = 1) -> dict:
     """Walk a plan over bars [(high, low, close), ...] that start AFTER the entry. Returns {R, exit, tp1, bars, complete}.
 
     One bar that touches both a stop and a target counts the stop first (the pessimistic order).
     cost_frac is the per-side cost as a fraction of price (taker fee + slippage), paid on the whole position going in and going out;
-    funding_per_bar is the signed hourly funding rate for each bar (positive = longs pay), charged on the open share.
+    funding_per_bar is the signed funding rate charged per bar (positive = longs pay), on the open share; bars_per_hour is 4 for 15-minute bars.
     """
     d = 1 if side == "LONG" else -1
     r = stop_frac * entry
@@ -246,7 +242,7 @@ def grade_plan(side: str, entry: float, stop_frac: float, bars: Sequence[Sequenc
             banked += open_share * TP2_R
             exit_px, why, open_share = tp2, "TP2", 0.0
             break
-        if k + 1 >= TIME_STOP_H:
+        if k + 1 >= TIME_STOP_H * bars_per_hour:
             banked += open_share * d * (cl - entry) / r
             exit_px, why, open_share = cl, "time stop", 0.0
             break
