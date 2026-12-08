@@ -29,6 +29,7 @@ MACHINE_FLAGS = {"market_maker", "fill rate", "no sleep gap", "regular timing", 
 PRIVATE_FILE = Path("/workspace/mff-v4/private_prefixes.txt")   # addresses the owner keeps out of every public file; not in the repo
 PRIVATE_PREFIXES = tuple(p.strip().lower() for p in PRIVATE_FILE.read_text().split() if p.strip()) if PRIVATE_FILE.exists() else ()
 MIN_EQUITY = 10_000.0
+STABLES = {"USDC", "USDH", "USDT0", "USDE"}
 
 
 async def fetch_fills(client: HyperliquidClient, addr: str, start_ms: int) -> list[dict]:
@@ -118,10 +119,13 @@ async def main(today: dt.date | None = None):
                 except Exception as exc:  # noqa: BLE001
                     print("fills failed", a[:8], exc)
                     got[a] = []
-        await asyncio.gather(*(one(a) for a in cand))
-        print("fills fetched", sum(len(v) for v in got.values()), f"{time.time() - t0:.0f}s", flush=True)
-        wd, wh, sz = to_tables(got)
-        wd.to_parquet(DER / "wd_api.parquet"); wh.to_parquet(DER / "wh_api.parquet"); sz.to_parquet(DER / "sz_api.parquet")
+        if "--reuse" in sys.argv and (DER / "wd_api.parquet").exists():
+            print("reusing the API fills already fetched", flush=True)
+        else:
+            await asyncio.gather(*(one(a) for a in cand))
+            print("fills fetched", sum(len(v) for v in got.values()), f"{time.time() - t0:.0f}s", flush=True)
+            wd, wh, sz = to_tables(got)
+            wd.to_parquet(DER / "wd_api.parquet"); wh.to_parquet(DER / "wh_api.parquet"); sz.to_parquet(DER / "sz_api.parquet")
         t = W.tiers_at(today)
         keep = sorted(t["good"])
         flags = fastscan_flags(keep)
@@ -131,7 +135,10 @@ async def main(today: dt.date | None = None):
                 try:
                     m = account_value(await client.clearinghouse_state(a))
                     x = account_value(await client.clearinghouse_state(a, dex="xyz"))
-                    eq[a] = m + x
+                    # unified accounts keep collateral as spot stablecoins, so those count toward equity too
+                    sp = await client.info({"type": "spotClearinghouseState", "user": a}, 2)
+                    st = sum(float(b.get("total") or 0) for b in (sp or {}).get("balances", []) if b.get("coin") in STABLES)
+                    eq[a] = m + x + st
                 except Exception:  # noqa: BLE001
                     eq[a] = None
         await asyncio.gather(*(equity(a) for a in keep))

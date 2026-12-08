@@ -1,0 +1,22 @@
+{
+ "wallets_with_gold_or_silver_fills_in_year": 152660,
+ "screened_in_last_60d": 31935,
+ "machine_flagged_last_60d": 1510,
+ "good_by_rules": 132,
+ "herd_list": 38,
+ "verified": 7,
+ "persistent": 14,
+ "dropped_live_checks": {
+  "equity under $10k or unreadable": 80,
+  "herd machine flag": 14
+ },
+ "v3_cohort": 508,
+ "v3_cohort_with_metal_fills_last_60d": 34,
+ "v3_cohort_in_herd_list": 5,
+ "herd_added_vs_v3": 33,
+ "herd_kept_from_v3": 5,
+ "v3_cohort_removed_by_v4_machine_rules": 14,
+ "v3_cohort_already_excluded_in_v3": 0,
+ "crowd_include_list": 14,
+ "crowd_exclude_list": 861
+}

@@ -1,0 +1,771 @@
+{
+ "label": "Paper / untested, not financial advice; read-only public data",
+ "headline": "The herd meter did not beat the baselines.",
+ "summary": "Preregistered walk-forward on hourly gold and silver, 1 Apr to 17 Nov 2026, with costs and funding. The meter (S1) made 94 trades and averaged -0.24 R per trade against -0.28 R for random entries (p 0.39, Holm 0.77). The closest variant was the persistent herd (S2): +0.03 R over 78 trades against -0.26 R for random entries; its raw p of 0.026 is 0.11 after the correction for four signals, and its first half lost. That is a lead, not a result.",
+ "prereg_url": "https://github.com/PrafullJ0shi/metal-future-forecast/blob/main/research/v4/PREREGISTRATION.md",
+ "prereg_commit": "ae0d93e",
+ "test": {
+  "from": "2026-04-01",
+  "to": "2026-11-17",
+  "hours": 5544,
+  "costs": {
+   "gold": 0.0011,
+   "silver": 0.00029
+  }
+ },
+ "buy_hold": {
+  "gold": -22.65,
+  "silver": -41.59
+ },
+ "signals": [
+  {
+   "id": "S1",
+   "name": "Herd meter (primary)",
+   "desc": "Enter when the debounced meter turns BUY or SELL; trade plan as above.",
+   "trades": 94,
+   "win_rate": 0.351,
+   "mean_R": -0.2424,
+   "ci": [
+    -0.4738,
+    0.0079
+   ],
+   "total_R": -22.78,
+   "tp1_share": 0.17,
+   "random_mean_R": -0.2775,
+   "p": 0.3866,
+   "holm_p": 0.7732,
+   "first_half": -0.136,
+   "second_half": -0.3741,
+   "n_first": 52,
+   "n_second": 42,
+   "gold": [
+    41,
+    -0.325
+   ],
+   "silver": [
+    53,
+    -0.1784
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "Persistent herd",
+   "desc": "Enter with the persistent herd when 70% or more of 3+ persistent wallets are on one side.",
+   "trades": 78,
+   "win_rate": 0.449,
+   "mean_R": 0.0273,
+   "ci": [
+    -0.2655,
+    0.3225
+   ],
+   "total_R": 2.13,
+   "tp1_share": 0.282,
+   "random_mean_R": -0.259,
+   "p": 0.0263,
+   "holm_p": 0.1052,
+   "first_half": -0.1334,
+   "second_half": 0.2352,
+   "n_first": 44,
+   "n_second": 34,
+   "gold": [
+    36,
+    0.1141
+   ],
+   "silver": [
+    42,
+    -0.0472
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "Entry-copy",
+   "desc": "Enter with 2+ tiered wallets that opened the same side inside 60 minutes, nobody on the other side.",
+   "trades": 250,
+   "win_rate": 0.372,
+   "mean_R": -0.1966,
+   "ci": [
+    -0.3538,
+    -0.032
+   ],
+   "total_R": -49.16,
+   "tp1_share": 0.2,
+   "random_mean_R": -0.2679,
+   "p": 0.1834,
+   "holm_p": 0.5502,
+   "first_half": 0.0071,
+   "second_half": -0.4174,
+   "n_first": 130,
+   "n_second": 120,
+   "gold": [
+    112,
+    -0.3335
+   ],
+   "silver": [
+    138,
+    -0.0855
+   ]
+  },
+  {
+   "id": "S4",
+   "name": "Fade the meter",
+   "desc": "The opposite side of every S1 call.",
+   "trades": 95,
+   "win_rate": 0.389,
+   "mean_R": -0.0703,
+   "ci": [
+    -0.3267,
+    0.1934
+   ],
+   "total_R": -6.68,
+   "tp1_share": 0.253,
+   "random_mean_R": -0.0728,
+   "p": 0.4895,
+   "holm_p": 0.7732,
+   "first_half": -0.3599,
+   "second_half": 0.28,
+   "n_first": 52,
+   "n_second": 43,
+   "gold": [
+    43,
+    -0.0644
+   ],
+   "silver": [
+    52,
+    -0.0752
+   ]
+  },
+  {
+   "id": "TREND",
+   "name": "Trend-only meter",
+   "desc": "The same meter with only the 24 hour trend input (baseline).",
+   "trades": 187,
+   "win_rate": 0.358,
+   "mean_R": -0.1157,
+   "ci": [
+    -0.3167,
+    0.0921
+   ],
+   "total_R": -21.63,
+   "tp1_share": 0.262,
+   "random_mean_R": -0.2059,
+   "p": 0.1752,
+   "holm_p": null,
+   "first_half": 0.0952,
+   "second_half": -0.3429,
+   "n_first": 97,
+   "n_second": 90,
+   "gold": [
+    97,
+    -0.2896
+   ],
+   "silver": [
+    90,
+    0.0718
+   ]
+  }
+ ],
+ "pass_rule": {
+  "a_mean_ci_above_zero": false,
+  "b_holm_p_below_005": false,
+  "c_beats_trend_only": false,
+  "d_both_halves_positive": false,
+  "e_at_least_30_trades": true,
+  "beats_the_baselines": false
+ },
+ "best_honest": {
+  "name": "S2",
+  "trades": 78,
+  "win_rate": 0.449,
+  "mean_R": 0.0273,
+  "total_R": 2.13,
+  "ci_low": -0.2655,
+  "ci_high": 0.3225,
+  "tp1_share": 0.282,
+  "median_hours": 35.5,
+  "sum_ret_pct": 8.19,
+  "holm_p": 0.1052
+ },
+ "sensitivity": {
+  "25.0": {
+   "trades": 127,
+   "win_rate": 0.323,
+   "mean_R": -0.2938,
+   "total_R": -37.31,
+   "ci_low": -0.5025,
+   "ci_high": -0.0752,
+   "tp1_share": 0.142,
+   "median_hours": 34.0,
+   "sum_ret_pct": -38.42
+  },
+  "30.0": {
+   "trades": 94,
+   "win_rate": 0.351,
+   "mean_R": -0.2424,
+   "total_R": -22.78,
+   "ci_low": -0.4738,
+   "ci_high": 0.0079,
+   "tp1_share": 0.17,
+   "median_hours": 34.5,
+   "sum_ret_pct": -26.18
+  },
+  "35.0": {
+   "trades": 66,
+   "win_rate": 0.303,
+   "mean_R": -0.279,
+   "total_R": -18.41,
+   "ci_low": -0.5573,
+   "ci_high": 0.0191,
+   "tp1_share": 0.167,
+   "median_hours": 34.0,
+   "sum_ret_pct": -18.44
+  }
+ },
+ "ablation": {
+  "count_all": {
+   "trades": 112,
+   "win_rate": 0.321,
+   "mean_R": -0.3205,
+   "total_R": -35.89,
+   "ci_low": -0.5227,
+   "ci_high": -0.1101,
+   "tp1_share": 0.143,
+   "median_hours": 33.5,
+   "sum_ret_pct": -41.73
+  },
+  "count_verified": {
+   "trades": 101,
+   "win_rate": 0.307,
+   "mean_R": -0.3316,
+   "total_R": -33.49,
+   "ci_low": -0.5507,
+   "ci_high": -0.1046,
+   "tp1_share": 0.139,
+   "median_hours": 33.0,
+   "sum_ret_pct": -43.09
+  },
+  "count_persistent": {
+   "trades": 112,
+   "win_rate": 0.268,
+   "mean_R": -0.3885,
+   "total_R": -43.51,
+   "ci_low": -0.5893,
+   "ci_high": -0.1782,
+   "tp1_share": 0.134,
+   "median_hours": 28.5,
+   "sum_ret_pct": -51.98
+  },
+  "size_capped": {
+   "trades": 103,
+   "win_rate": 0.34,
+   "mean_R": -0.2056,
+   "total_R": -21.18,
+   "ci_low": -0.4347,
+   "ci_high": 0.0389,
+   "tp1_share": 0.175,
+   "median_hours": 33.0,
+   "sum_ret_pct": -20.0
+  },
+  "fresh_entries": {
+   "trades": 76,
+   "win_rate": 0.342,
+   "mean_R": -0.2714,
+   "total_R": -20.62,
+   "ci_low": -0.5239,
+   "ci_high": -0.0004,
+   "tp1_share": 0.145,
+   "median_hours": 35.5,
+   "sum_ret_pct": -20.9
+  },
+  "trend_24h": {
+   "trades": 101,
+   "win_rate": 0.317,
+   "mean_R": -0.2723,
+   "total_R": -27.5,
+   "ci_low": -0.5059,
+   "ci_high": -0.0305,
+   "tp1_share": 0.149,
+   "median_hours": 36.0,
+   "sum_ret_pct": -10.29
+  },
+  "funding": {
+   "trades": 101,
+   "win_rate": 0.386,
+   "mean_R": -0.2437,
+   "total_R": -24.61,
+   "ci_low": -0.4696,
+   "ci_high": -0.012,
+   "tp1_share": 0.188,
+   "median_hours": 36.0,
+   "sum_ret_pct": -17.16
+  },
+  "oi_flow": {
+   "trades": 73,
+   "win_rate": 0.301,
+   "mean_R": -0.3602,
+   "total_R": -26.3,
+   "ci_low": -0.6189,
+   "ci_high": -0.084,
+   "tp1_share": 0.137,
+   "median_hours": 34.0,
+   "sum_ret_pct": -14.36
+  }
+ },
+ "meter": {
+  "gold": {
+   "label_counts": {
+    "raw_buy": 904,
+    "raw_sell": 407,
+    "hours": 5544
+   },
+   "raw_label_flips": 464,
+   "stable_label_changes": 53
+  },
+  "silver": {
+   "label_counts": {
+    "raw_buy": 1580,
+    "raw_sell": 58,
+    "hours": 5544
+   },
+   "raw_label_flips": 761,
+   "stable_label_changes": 81
+  }
+ },
+ "voters_median": {
+  "gold": {
+   "all": 38.0,
+   "verified": 4.0,
+   "persistent": 8.0
+  },
+  "silver": {
+   "all": 51.0,
+   "verified": 6.0,
+   "persistent": 10.0
+  }
+ },
+ "coverage": {
+  "gold": {
+   "in_count_all": 1.0,
+   "in_count_verified": 0.882,
+   "in_count_persistent": 0.975,
+   "in_size_capped": 1.0,
+   "in_fresh_entries": 0.152,
+   "in_trend_24h": 1.0,
+   "in_funding": 1.0,
+   "in_oi_flow": 0.998
+  },
+  "silver": {
+   "in_count_all": 1.0,
+   "in_count_verified": 0.887,
+   "in_count_persistent": 0.962,
+   "in_size_capped": 1.0,
+   "in_fresh_entries": 0.429,
+   "in_trend_24h": 1.0,
+   "in_funding": 1.0,
+   "in_oi_flow": 1.0
+  }
+ },
+ "daily": [
+  {
+   "model": "M1 v3 features",
+   "metal": "gold",
+   "span": "2016 to 2026",
+   "ret": -0.5818,
+   "sharpe": -0.484,
+   "hold_ret": 2.5528,
+   "best_base": "buy_and_hold",
+   "best_base_sharpe": 0.755,
+   "trades": 970,
+   "verdict": "does not beat baselines"
+  },
+  {
+   "model": "M1 v3 features",
+   "metal": "silver",
+   "span": "2016 to 2026",
+   "ret": -0.8163,
+   "sharpe": -0.432,
+   "hold_ret": 2.3412,
+   "best_base": "buy_and_hold",
+   "best_base_sharpe": 0.501,
+   "trades": 1043,
+   "verdict": "does not beat baselines"
+  },
+  {
+   "model": "M1 v3 plus outside context",
+   "metal": "gold",
+   "span": "2016 to 2026",
+   "ret": -0.8001,
+   "sharpe": -0.913,
+   "hold_ret": 2.5528,
+   "best_base": "buy_and_hold",
+   "best_base_sharpe": 0.755,
+   "trades": 983,
+   "verdict": "does not beat baselines"
+  },
+  {
+   "model": "M1 v3 plus outside context",
+   "metal": "silver",
+   "span": "2016 to 2026",
+   "ret": -0.7686,
+   "sharpe": -0.359,
+   "hold_ret": 2.3412,
+   "best_base": "buy_and_hold",
+   "best_base_sharpe": 0.501,
+   "trades": 1055,
+   "verdict": "does not beat baselines"
+  },
+  {
+   "model": "M2 herd inputs",
+   "metal": "gold",
+   "span": "Jun to Nov 2026",
+   "ret": 0.207,
+   "sharpe": 1.845,
+   "hold_ret": -0.1703,
+   "best_base": "always short",
+   "best_base_sharpe": 1.546,
+   "trades": 65,
+   "verdict": "descriptive only (the locked rules allow no claim on this sample)",
+   "always_short_ret": 0.1824,
+   "net_exposure": -0.541
+  },
+  {
+   "model": "M2 herd inputs",
+   "metal": "silver",
+   "span": "Jun to Nov 2026",
+   "ret": 0.4347,
+   "sharpe": 2.108,
+   "hold_ret": -0.3961,
+   "best_base": "always short",
+   "best_base_sharpe": 2.226,
+   "trades": 95,
+   "verdict": "descriptive only (the locked rules allow no claim on this sample)",
+   "always_short_ret": 0.517,
+   "net_exposure": -0.259
+  }
+ ],
+ "m1_verdicts": {
+  "v3_features": {
+   "gold": "does not beat baselines",
+   "silver": "does not beat baselines"
+  },
+  "v3_plus_outside_context": {
+   "gold": "does not beat baselines",
+   "silver": "does not beat baselines"
+  }
+ },
+ "m2_auc": 0.5613,
+ "m2_base_rate_up": 0.4349,
+ "m2_rows": 340,
+ "wallets": {
+  "wallets_with_gold_or_silver_fills_in_year": 152660,
+  "screened_in_last_60d": 31935,
+  "machine_flagged_last_60d": 1510,
+  "good_by_rules": 132,
+  "herd_list": 38,
+  "verified": 7,
+  "persistent": 14,
+  "dropped_live_checks": {
+   "equity under $10k or unreadable": 80,
+   "herd machine flag": 14
+  },
+  "v3_cohort": 508,
+  "v3_cohort_with_metal_fills_last_60d": 34,
+  "v3_cohort_in_herd_list": 5,
+  "herd_added_vs_v3": 33,
+  "herd_kept_from_v3": 5,
+  "v3_cohort_removed_by_v4_machine_rules": 14,
+  "v3_cohort_already_excluded_in_v3": 0,
+  "crowd_include_list": 14,
+  "crowd_exclude_list": 861
+ },
+ "tiers_weekly": [
+  {
+   "date": "2026-03-02",
+   "good": 997,
+   "verified": 82,
+   "persistent": 127,
+   "machine": 5008
+  },
+  {
+   "date": "2026-03-09",
+   "good": 985,
+   "verified": 85,
+   "persistent": 144,
+   "machine": 5406
+  },
+  {
+   "date": "2026-03-16",
+   "good": 989,
+   "verified": 88,
+   "persistent": 148,
+   "machine": 5488
+  },
+  {
+   "date": "2026-03-23",
+   "good": 940,
+   "verified": 80,
+   "persistent": 147,
+   "machine": 5545
+  },
+  {
+   "date": "2026-03-30",
+   "good": 809,
+   "verified": 84,
+   "persistent": 132,
+   "machine": 5375
+  },
+  {
+   "date": "2026-04-06",
+   "good": 642,
+   "verified": 52,
+   "persistent": 117,
+   "machine": 4385
+  },
+  {
+   "date": "2026-04-13",
+   "good": 585,
+   "verified": 49,
+   "persistent": 100,
+   "machine": 4078
+  },
+  {
+   "date": "2026-04-20",
+   "good": 582,
+   "verified": 53,
+   "persistent": 101,
+   "machine": 4134
+  },
+  {
+   "date": "2026-04-27",
+   "good": 550,
+   "verified": 53,
+   "persistent": 93,
+   "machine": 4508
+  },
+  {
+   "date": "2026-05-04",
+   "good": 483,
+   "verified": 40,
+   "persistent": 102,
+   "machine": 3900
+  },
+  {
+   "date": "2026-05-11",
+   "good": 488,
+   "verified": 42,
+   "persistent": 85,
+   "machine": 3774
+  },
+  {
+   "date": "2026-05-18",
+   "good": 480,
+   "verified": 35,
+   "persistent": 87,
+   "machine": 3843
+  },
+  {
+   "date": "2026-05-25",
+   "good": 400,
+   "verified": 23,
+   "persistent": 69,
+   "machine": 3474
+  },
+  {
+   "date": "2026-06-01",
+   "good": 347,
+   "verified": 18,
+   "persistent": 62,
+   "machine": 3299
+  },
+  {
+   "date": "2026-06-08",
+   "good": 327,
+   "verified": 14,
+   "persistent": 60,
+   "machine": 3214
+  },
+  {
+   "date": "2026-06-15",
+   "good": 301,
+   "verified": 16,
+   "persistent": 69,
+   "machine": 3267
+  },
+  {
+   "date": "2026-06-22",
+   "good": 282,
+   "verified": 12,
+   "persistent": 61,
+   "machine": 3202
+  },
+  {
+   "date": "2026-06-29",
+   "good": 286,
+   "verified": 7,
+   "persistent": 42,
+   "machine": 2584
+  },
+  {
+   "date": "2026-07-06",
+   "good": 272,
+   "verified": 5,
+   "persistent": 47,
+   "machine": 2545
+  },
+  {
+   "date": "2026-07-13",
+   "good": 251,
+   "verified": 7,
+   "persistent": 50,
+   "machine": 2378
+  },
+  {
+   "date": "2026-07-20",
+   "good": 236,
+   "verified": 12,
+   "persistent": 37,
+   "machine": 2165
+  },
+  {
+   "date": "2026-07-27",
+   "good": 244,
+   "verified": 16,
+   "persistent": 44,
+   "machine": 2091
+  },
+  {
+   "date": "2026-08-03",
+   "good": 242,
+   "verified": 20,
+   "persistent": 40,
+   "machine": 2126
+  },
+  {
+   "date": "2026-08-10",
+   "good": 283,
+   "verified": 16,
+   "persistent": 44,
+   "machine": 2114
+  },
+  {
+   "date": "2026-08-17",
+   "good": 281,
+   "verified": 15,
+   "persistent": 48,
+   "machine": 2088
+  },
+  {
+   "date": "2026-08-24",
+   "good": 289,
+   "verified": 19,
+   "persistent": 37,
+   "machine": 2104
+  },
+  {
+   "date": "2026-08-31",
+   "good": 329,
+   "verified": 19,
+   "persistent": 40,
+   "machine": 2153
+  },
+  {
+   "date": "2026-09-07",
+   "good": 318,
+   "verified": 25,
+   "persistent": 48,
+   "machine": 2169
+  },
+  {
+   "date": "2026-09-14",
+   "good": 323,
+   "verified": 25,
+   "persistent": 52,
+   "machine": 2131
+  },
+  {
+   "date": "2026-09-21",
+   "good": 335,
+   "verified": 29,
+   "persistent": 53,
+   "machine": 2126
+  },
+  {
+   "date": "2026-09-28",
+   "good": 317,
+   "verified": 29,
+   "persistent": 37,
+   "machine": 2163
+  },
+  {
+   "date": "2026-10-05",
+   "good": 283,
+   "verified": 26,
+   "persistent": 39,
+   "machine": 2202
+  },
+  {
+   "date": "2026-10-12",
+   "good": 238,
+   "verified": 20,
+   "persistent": 35,
+   "machine": 2120
+  },
+  {
+   "date": "2026-10-19",
+   "good": 214,
+   "verified": 20,
+   "persistent": 35,
+   "machine": 2004
+  },
+  {
+   "date": "2026-10-26",
+   "good": 178,
+   "verified": 10,
+   "persistent": 31,
+   "machine": 1960
+  },
+  {
+   "date": "2026-11-02",
+   "good": 173,
+   "verified": 15,
+   "persistent": 30,
+   "machine": 1858
+  },
+  {
+   "date": "2026-11-09",
+   "good": 194,
+   "verified": 13,
+   "persistent": 24,
+   "machine": 1905
+  },
+  {
+   "date": "2026-11-16",
+   "good": 205,
+   "verified": 12,
+   "persistent": 30,
+   "machine": 2069
+  }
+ ],
+ "oi_check": {
+  "xyz:GOLD": {
+   "hours": 2236,
+   "level_corr": 1.0,
+   "change24_corr": 1.0,
+   "slope": 2.001,
+   "offset_oz": -0.1,
+   "offset_sd_oz": 7.68,
+   "mean_oi_oz": 14446.2,
+   "max_abs_err_pct": 2.2037
+  },
+  "xyz:SILVER": {
+   "hours": 2236,
+   "level_corr": 1.0,
+   "change24_corr": 1.0,
+   "slope": 2.0,
+   "offset_oz": 20.3,
+   "offset_sd_oz": 597.42,
+   "mean_oi_oz": 645502.0,
+   "max_abs_err_pct": 2.1855
+  }
+ },
+ "sources_fetched_utc": "2026-12-08T12:03:04.013848+00:00"
+}

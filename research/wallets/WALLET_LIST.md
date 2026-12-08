@@ -54,7 +54,6 @@ Paper / untested, not financial advice; read-only public data. Rules: `research/
 | `0x7d5c17cddaabc227c7d1a34ac7f6cdfda6985d48` | fill rate > 100/day | 458 | yes | $485,566 |
 | `0x74c8b2b012b161c3f2b52ebb2b142944c79b86af` | fill rate > 100/day | 351 | no | $444,064 |
 | `0x617eb09d7869de4ea8a9768c5c657ff7c2d80f97` | fill rate > 100/day | 2000 | yes | $401,451 |
-| `0x0fd6f65d35cf13ae51795036d0ae9af42f3cbcb4` | herd screen: API-like sizes | 19 | yes | $4,102,563 |
 | `0xf0ae4d359f07fb630a5bcb197ac3beaba4cc2f74` | herd screen: bot_sizes |  | no | $3,353,798 |
 | `0xec85bc052ec5b6d6cb2b40f5caa45e39b61a77fe` | herd screen: fill rate | 2000 | yes | $11,227,383 |
 | `0xd6e56265890b76413d1d527eb9b75e334c0c5b42` | herd screen: fill rate |  | no | $8,161,195 |

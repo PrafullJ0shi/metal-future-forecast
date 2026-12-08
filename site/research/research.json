@@ -543,7 +543,7 @@
    "pool_screened": 6121,
    "metal_active_with_fills": 443,
    "live_cohort": 500,
-   "live_removed": 160,
+   "live_removed": 159,
    "live_removed_by_reason": {
     "fill rate > 100/day": 40,
     "two-sided quoting": 24,
@@ -558,10 +558,9 @@
     "herd screen: mm_two_sided": 4,
     "herd screen: no sleep gap": 3,
     "herd screen: bot_sizes": 1,
-    "herd screen: mm_tiny_edge": 1,
-    "herd screen: API-like sizes": 1
+    "herd screen: mm_tiny_edge": 1
    },
-   "live_removed_metal_voters": 114,
+   "live_removed_metal_voters": 113,
    "backtest_cohort": 500,
    "backtest_removed": 170,
    "backtest_removed_metal_voters": 142,
@@ -838,12 +837,6 @@
     "address": "0xfe7ce058edc7cfcde9ef8262ba51f8d4796ab7ae",
     "name": null,
     "reason": "fill rate > 100/day",
-    "voted": true
-   },
-   {
-    "address": "0x0fd6f65d35cf13ae51795036d0ae9af42f3cbcb4",
-    "name": null,
-    "reason": "herd screen: API-like sizes",
     "voted": true
    },
    {
