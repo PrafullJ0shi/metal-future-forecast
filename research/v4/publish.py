@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RES, DATA = HERE / "results", HERE / "data"
-PREREG_COMMIT = "ae0d93e"
+PREREG_COMMIT = "412ec21"
 
 SIGNALS = [
     ("S1", "Herd meter (primary)", "Enter when the debounced meter turns BUY or SELL; trade plan as above."),

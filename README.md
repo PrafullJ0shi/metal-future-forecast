@@ -166,7 +166,7 @@ Gold, hourly bars: average net per trade is negative at 1h, 4h, 12h, 1d; positiv
 <a id="research-v3"></a>
 ## Research v4: the herd method on a full year of metal fills
 
-Paper / untested, not financial advice; read-only public data. Rules were committed first in [`research/v4/PREREGISTRATION.md`](research/v4/PREREGISTRATION.md) (commit `ae0d93e`); changes after locking are listed at its end.
+Paper / untested, not financial advice; read-only public data. Rules were committed first in [`research/v4/PREREGISTRATION.md`](research/v4/PREREGISTRATION.md) (commit `412ec21`); changes after locking are listed at its end.
 
 **Data.** Every gold and silver fill with wallet address from the Hydromancer Reservoir archive (Hugging Face, CC BY 4.0), 18 Nov 2025 to 17 Nov 2026: `xyz:GOLD`, `xyz:SILVER` and the delisted HIP-3 metal markets (`flx`, `km`, `cash`, `hyna`, `vntl`). Hyperliquid candles and hourly funding for the xyz metals (gold, silver, copper, platinum, palladium), `PAXG` and the delisted venues. Yahoo daily COMEX gold, silver and copper, dollar index, 10-year yield, TIP, VIX, GLD, SLV, GDX; FRED real yield, broad dollar and breakeven. Open interest is rebuilt from the fills; it matches the Ironflow series (CC BY-NC 4.0) with correlation 1.000 over 2,236 hours.
 

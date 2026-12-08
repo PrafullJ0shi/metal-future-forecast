@@ -3,7 +3,7 @@
  "headline": "The herd meter did not beat the baselines.",
  "summary": "Preregistered walk-forward on hourly gold and silver, 1 Apr to 17 Nov 2026, with costs and funding. The meter (S1) made 94 trades and averaged -0.24 R per trade against -0.28 R for random entries (p 0.39, Holm 0.77). The closest variant was the persistent herd (S2): +0.03 R over 78 trades against -0.26 R for random entries; its raw p of 0.026 is 0.11 after the correction for four signals, and its first half lost. That is a lead, not a result.",
  "prereg_url": "https://github.com/PrafullJ0shi/metal-future-forecast/blob/main/research/v4/PREREGISTRATION.md",
- "prereg_commit": "ae0d93e",
+ "prereg_commit": "412ec21",
  "test": {
   "from": "2026-04-01",
   "to": "2026-11-17",
